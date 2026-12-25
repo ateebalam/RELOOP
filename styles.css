@@ -284,3 +284,18 @@ table.t th{background:var(--forest-tint);color:var(--forest-deep);font-size:.82r
   .stepper li.now span.l{display:inline}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* directory */
+.dirnote{margin:12px 0 20px;color:var(--ink-soft)}
+.tabs [data-dtab][aria-pressed="true"]{background:var(--forest);color:#fff}
+[data-dtab]{border:1.5px solid var(--forest);border-radius:999px;background:transparent;padding:9px 16px;font-weight:700}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.filters label{display:grid;gap:6px;font-weight:700;font-size:.9rem}
+.filters input,.filters select{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);color:var(--ink)}
+.provgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.prov{display:grid;gap:8px;align-content:start;overflow-wrap:anywhere}
+.ptype{text-transform:capitalize;color:var(--forest-mid);font-weight:700}
+.plinks{display:flex;gap:16px;flex-wrap:wrap}
+#dir-results h2{font-size:1.3rem;margin:28px 0 8px}
+@media (max-width:960px){.filters{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.filters{grid-template-columns:1fr}}

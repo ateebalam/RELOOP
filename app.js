@@ -303,7 +303,7 @@ function buildChecklist(path, a) {
 /* ---------- state ---------- */
 var state = { a: {}, path: null, checks: {} };
 var view = 'home';
-var VIEWS = ['home', 'device', 'condition', 'details', 'results', 'checklist', 'learn', 'about'];
+var VIEWS = ['home', 'device', 'condition', 'details', 'results', 'checklist', 'learn', 'about', 'directory'];
 var learnTab = 'phone';
 var toastTimer = null;
 
@@ -356,15 +356,15 @@ var LOGO = '<svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width
 
 /* ---------- views ---------- */
 function header() {
-  var cur = (view === 'learn' || view === 'about') ? view : (view === 'home' ? 'home' : 'assess');
+  var cur = (view === 'learn' || view === 'about' || view === 'directory') ? view : (view === 'home' ? 'home' : 'assess');
   function nb(v, label, extra) { return '<button type="button" data-go="' + v + '"' + (cur === (extra || v) ? ' aria-current="page"' : '') + '>' + label + '</button>'; }
   return '<a class="skip" href="#main" data-skip>Skip to content</a><header class="top"><div class="wrap">' +
     '<button type="button" class="brand" data-go="home" aria-label="ReLoop home">' + LOGO + 'ReLoop</button>' +
-    '<nav class="nav" aria-label="Main">' + nb('home', 'Home') + nb('learn', 'Learn') + nb('about', 'About') +
+    '<nav class="nav" aria-label="Main">' + nb('home', 'Home') + nb('directory', 'Find a Service') + nb('learn', 'Learn') + nb('about', 'About') +
     '<button type="button" class="cta" data-go="device">' + (state.a.device ? 'My assessment' : 'Start assessment') + '</button></nav></div></header>';
 }
 function footer() {
-  return '<footer class="foot"><div class="wrap"><p><b>ReLoop</b> is a student design project from Jamia Millia Islamia. It gives general guidance only. It does not diagnose hardware, quote repair costs or certify recyclers, and every example here uses demonstration data.</p><p>Give Your Old Technology a New Life.</p></div></footer>';
+  return '<footer class="foot"><div class="wrap"><p><b>ReLoop</b> is a student design project from Jamia Millia Islamia. It gives general guidance only. It does not diagnose hardware, quote repair costs or certify recyclers, and assessment examples use demonstration data.</p><p>Give Your Old Technology a New Life.</p></div></footer>';
 }
 
 function homeView() {
@@ -531,7 +531,7 @@ function aboutView() {
     '<h2>Mission</h2><p>Make the choice between repair, reuse, resell, donate and recycle clear, so fewer devices sit unused in drawers or end up in the wrong waste stream.</p>' +
     '<h2>How the options are ranked</h2><p>The ranking is a set of plain rules, not machine learning. Each answer adds or removes points for each path, and every card on the results page lists the reasons.</p>' +
     '<div class="tscroll"><table class="t"><thead><tr><th>Input</th><th>How it affects the ranking</th></tr></thead><tbody>' + rows.map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-    '<h2>What this prototype is</h2><ul><li>A clickable design prototype that runs in your browser, with nothing sent to a server.</li><li>Built with demonstration data. Resale values, repair costs and local recycler names are not included.</li><li>A tool for education and guidance. It does not inspect devices.</li></ul>' +
+    '<h2>What this prototype is</h2><ul><li>A clickable design prototype that runs in your browser, with nothing sent to a server.</li><li>Built with demonstration data. Resale values and repair costs are not included. Provider listings are kept separately under Find a Service.</li><li>A tool for education and guidance. It does not inspect devices.</li></ul>' +
     '<h2>Research and validation</h2><p>The design draws on published secondary sources, listed on the Learn page. No interviews, surveys or usability tests were run for this prototype because of the project timeline. The ranking rules are design assumptions and should be validated with real users before any wider use.</p>' +
     '<h2>Project</h2><p>An individual Design Thinking project by a first-year B.Tech Computer Science and Engineering (Data Science) student at Jamia Millia Islamia.</p>' +
     '<p><button type="button" class="btn btn-primary" data-go="device">Start assessment ' + ico('arrow') + '</button></p></div></div></div>';
@@ -557,10 +557,11 @@ function go(v) {
 function render() {
   view = guard(view);
   var app = document.getElementById('app');
-  var body = ({ home: homeView, device: deviceView, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, learn: learnView, about: aboutView })[view]();
+  var body = ({ home: homeView, device: deviceView, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, learn: learnView, about: aboutView, directory: window.ReLoopDirectory.view })[view]();
   app.innerHTML = header() + '<main id="main">' + body + '</main>' + footer();
-  document.title = view === 'home' ? 'ReLoop' : 'ReLoop · ' + ({ device: 'Choose device', condition: 'Condition', details: 'Details', results: 'Your options', checklist: 'Checklist', learn: 'Learn', about: 'About' })[view];
+  document.title = view === 'home' ? 'ReLoop' : 'ReLoop · ' + ({ device: 'Choose device', condition: 'Condition', details: 'Details', results: 'Your options', checklist: 'Checklist', learn: 'Learn', about: 'About', directory: 'Find a Service' })[view];
   if (view === 'checklist') { updateProgress(); }
+  if (view === 'directory') { window.ReLoopDirectory.mount(); }
   var f = app.querySelector('[data-focus]');
   if (f && window.__navigated) { try { f.focus({ preventScroll: true }); } catch (e) {} }
   if (window.__navigated) { window.scrollTo(0, 0); }
