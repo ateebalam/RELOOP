@@ -33,18 +33,50 @@ var TEXT = {
   donate: 'Ask a known school or charity whether it needs this device. Back up, sign out and erase it first. No donation listings are verified yet.',
   reuse: 'Try it as a media player, offline study device, spare or home-control screen, only if the battery is healthy.'
 };
-function next(a, path) {
+var PARTS = { phone: ['Display', 'Camera modules', 'Main board', 'Speakers and microphone', 'Frame and back', 'Battery'], tablet: ['Display', 'Camera modules', 'Main board', 'Speakers', 'Casing', 'Battery'], laptop: ['Display', 'Memory and storage (if removable)', 'Keyboard and trackpad', 'Main board', 'Charger', 'Battery'], audio: ['Drivers', 'Charging case', 'Casing', 'Battery'], watch: ['Display', 'Sensors', 'Straps', 'Charger', 'Battery'], charger: ['Plug', 'Cable', 'Circuit board'] };
+function status(part, a) {
+  if (part === 'Battery') return a.battery === 'bad' ? 'Hazard: do not reuse' : 'Safety test needed';
+  if (a.fault === 'liquid') return 'Doubtful until tested (liquid exposure)';
+  if ((a.fault === 'screen' && /Display|Frame|Casing/.test(part)) || (a.fault === 'port' && /board|Charg/.test(part))) return 'May be damaged';
+  return /storage/.test(part) ? 'Test, and erase securely first' : 'Possibly reusable after testing';
+}
+function parts(a) {
+  return '<h3>Parts a refurbisher could assess</h3><p>General guide for this device type, based on your answers. It is not a test or valuation of your ' + esc(a.model || 'device') + '.</p><ul>' + (PARTS[a.device] || []).map(function (p) { return '<li><b>' + p + ':</b> ' + status(p, a) + '</li>'; }).join('') + '</ul><p>Only a registered handler should open the device.</p>';
+}
+var myPin = '';
+function places(a) {
+  var score = function (p) { var n = 0; while (n < myPin.length && String(p.collectionAddress ? (p.collectionAddress.match(/\d{6}/) || [p.pincode])[0] : p.pincode).charAt(n) === myPin.charAt(n)) n++; return n; };
+  var ok = listed.filter(function (p) { var d = p.acceptedDevices || []; return !d.length || d.indexOf(a.device) >= 0; }).sort(function (x, y) { return score(y) - score(x); });
+  return ok.slice(0, 3).map(function (p) {
+    var where = p.collectionAddress || p.address;
+    return '<p><b>' + esc(p.name) + '</b> (' + esc(p.category.replace('-', ' ')) + ', ' + (p.registrationStatus === 'verified' ? 'verified' : 'pending verification') + ')<br>' + ((p.acceptedDevices || []).length ? 'Accepts your device type' : 'Not confirmed that it accepts your device') + '<br>' + esc(where) + '<br><a href="tel:' + esc(p.phone) + '">' + esc(p.phone) + '</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + where) + '">Map</a></p>';
+  }).join('') || '<p>No listed provider fits this device.</p>';
+}
+document.addEventListener('input', function (e) {
+  if (e.target.id !== 'my-pin') return;
+  myPin = e.target.value.replace(/\D/g, '');
+  var box = document.getElementById('places');
+  if (box) box.innerHTML = places(window.ReLoopFlow.answers);
+});
+function why(rows) {
+  if (!rows || rows.length < 2) return '';
+  var second = rows[1], con = second.neg[0];
+  return '<p><b>Why the top option leads:</b> it scores ' + rows[0].score + ' against ' + second.score + ' for the next one.' + (con ? ' ' + esc(con.text) : '') + ' These are rule-based suitability scores, not scientific measurements.</p>';
+}
+function next(a, path, rows) {
+  window.ReLoopFlow.answers = a;
+  var name = esc([a.brand, a.model].filter(function (v) { return v && !/^(Other|I don|My model)/.test(v); }).join(' ') || 'device');
   var mine = db.models.filter(function (m) { return m.manufacturer === a.brand && m.category === a.device; });
   var exact = mine.filter(function (m) { return m.model === a.model; })[0];
-  var pick = exact || mine[0] || {};
+  var pick = exact || { supportUrl: (mine[0] || {}).supportUrl, eraseUrl: a.brand === 'Apple' && /phone|tablet/.test(a.device) ? (mine[0] || {}).eraseUrl : '' };
   var link = function (u, t) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + t + '</a> ' : ''; };
   var erase = a.cond === 'dead' ? '<p><b>Your data may still be on this device.</b> It cannot be factory reset without power. Consider repair, data recovery, professional sanitisation or storage destruction.</p>'
     : (path === 'resell' || path === 'donate' || path === 'recycle') && pick.eraseUrl ? '<p>' + link(pick.eraseUrl, 'Official ' + esc(a.brand) + ' erase instructions') + '</p>' : '';
-  var who = path === 'recycle' && listed.length ? '<h3>Where you can take it</h3><p>Phone numbers and addresses come from an official list. Pending entries are not confirmed, so call first.</p>' + listed.slice(0, 3).map(function (p) {
-    return '<p><b>' + esc(p.name) + '</b> (' + esc(p.category.replace('-', ' ')) + ', ' + (p.registrationStatus === 'verified' ? 'verified' : 'pending verification') + ')<br>' + esc(p.collectionAddress || p.address) + '<br><a href="tel:' + esc(p.phone) + '">' + esc(p.phone) + '</a></p>';
-  }).join('') : path === 'repair' ? '<h3>Where to repair it</h3><p>Use the maker’s official locator for an authorised centre’s address and number. No repair shops are listed in ReLoop yet.</p>' : '';
-  return '<div class="card nextsteps"><h2>Your Next Practical Steps</h2><p>' + TEXT[path] + '</p>' + erase + who + '<p>' + link(pick.supportUrl, esc(a.brand) + ' service and support') + '</p>' +
-    (path === 'repair' || path === 'recycle' ? '<button type="button" class="btn btn-primary" data-action="find" data-for="' + path + '">Find a Service for My Device</button>' : '') + '</div>';
+  var who = path === 'recycle' ? '<h3>Where you can take your ' + name + '</h3><label for="my-pin">Your PIN code (puts similar PINs first; not a distance)</label><input id="my-pin" class="modelbox" inputmode="numeric" maxlength="6" value="' + myPin + '"><div id="places">' + places(a) + '</div>'
+    : path === 'repair' ? '<h3>Where to repair your ' + name + '</h3><p>Use the maker’s official locator. No repair shops are listed in ReLoop yet.</p>' : '';
+  var other = '<h3>Other routes for your ' + name + '</h3><p><b>Resell:</b> ' + (a.cond === 'dead' ? 'Sell only as faulty or for parts, and say so.' : 'State the exact model, storage and faults, and compare several offers.') + '</p><p><b>Reuse:</b> ' + (a.battery === 'bad' ? 'Not advised with a damaged battery.' : a.cond === 'dead' ? 'Needs repair first.' : TEXT.reuse) + '</p><p><b>Recycle:</b> ' + TEXT.recycle + '</p>';
+  return '<div class="card nextsteps"><h2>Next steps for your ' + name + '</h2>' + why(rows) + '<p>' + TEXT[path] + '</p>' + erase + who + '<p>' + link(pick.supportUrl, esc(a.brand) + ' service and support') + '</p>' +
+    (path === 'repair' || path === 'recycle' ? '<button type="button" class="btn btn-primary" data-action="find" data-for="' + path + '">Find a Service for My Device</button>' : '') + other + parts(a) + '</div>';
 }
 window.ReLoopFlow = { brand: brand, model: model, next: next };
 })();

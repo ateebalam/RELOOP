@@ -316,6 +316,7 @@ function load(d) {
   var s = d && d.a ? d : null;
   if (!s) { try { var raw = localStorage.getItem('reloop-demo'); if (raw) { s = JSON.parse(raw); } } catch (e) {} }
   if (s && s.a) { state = { a: s.a || {}, path: s.path || null, checks: s.checks || {} }; }
+  if ((state.a.device && !DEV[state.a.device]) || (state.a.cond && !COND[state.a.cond])) { state = { a: {}, path: null, checks: {} }; }
 }
 function sampleAnswers() { return { device: 'phone', cond: 'partly', age: '2to4', fault: 'screen', battery: 'ok', data: 'backed', priority: 'planet' }; }
 
@@ -471,7 +472,7 @@ function resultsView() {
     '<div class="res-head"><div><h1 tabindex="-1" data-focus>Your options</h1>' + summaryChips(a) + '</div><div><button type="button" class="btn btn-ghost btn-sm" data-go="details">Edit answers</button> <button type="button" class="btn btn-ghost btn-sm" data-action="restart">' + ico('restart') + 'Start over</button></div></div>' +
     alert + '<div class="best">' + bestCard + '<div class="loopcard">' + ring({ best: best.id, fit: fitMap }) + '<small>Brighter circles fit your answers better. Guidance, not a measurement.</small></div></div>' +
     '<h2 style="font-size:1.5rem;margin-bottom:14px">Compare all five paths</h2><div class="optlist">' + opts + '</div>' +
-    window.ReLoopFlow.next(a, best.id) + '<div class="disclaimer">' + ico('info') + '<p>These rankings come from simple rules built on design assumptions. ReLoop does not inspect your device, estimate its value, quote repair costs or certify any recycler. Check details with the manufacturer or a qualified technician.</p></div></div></div>';
+    window.ReLoopFlow.next(a, best.id, r.rows) + '<div class="disclaimer">' + ico('info') + '<p>These rankings come from simple rules built on design assumptions. ReLoop does not inspect your device, estimate its value, quote repair costs or certify any recycler. Check details with the manufacturer or a qualified technician.</p></div></div></div>';
 }
 
 function checklistView() {

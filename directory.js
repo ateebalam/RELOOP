@@ -1,7 +1,7 @@
 /* ReLoop: Delhi service provider directory. Data lives in data/*.json. */
 (function () {
 'use strict';
-var TABS = { recycler: ['Find a Recycler', ['recycler', 'dismantler']], collection: ['Find a Collection Centre', ['collection-centre']], repair: ['Find a Repair Centre', ['repair-authorised', 'repair-independent', 'refurbisher']] };
+var TABS = { recycler: ['Recyclers & Dismantlers', ['recycler', 'dismantler']], collection: ['Find a Collection Centre', ['collection-centre']], repair: ['Find a Repair Centre', ['repair-authorised', 'repair-independent', 'refurbisher']] };
 var DEVICES = { phone: 'Smartphone', laptop: 'Laptop', tablet: 'Tablet', audio: 'Earphones & headphones', watch: 'Smartwatch & band', charger: 'Chargers & cables' };
 var ACT = { collection: 'Collection', dismantling: 'Dismantling', refurbishing: 'Refurbishing', recycling: 'Recycling', repair: 'Repair' };
 var tab = 'recycler', f = { area: '', pin: '', name: '', device: '' }, data = null, failed = false, loading = false, ctx = null;
@@ -15,18 +15,18 @@ function load() {
   Promise.all(['recyclers', 'collection-centres', 'companies', 'repair-centres'].map(function (n) {
     return fetch('data/' + n + '.json').then(function (r) { if (!r.ok) throw new Error(n); return r.json(); });
   })).then(function (d) {
-    data = { list: d[0].concat(d[1], d[2], d[3].providers), locators: d[3].officialLocators };
+    data = { list: d[0].concat(d[1], d[2], d[3].providers).filter(function (p) { return p && typeof p.name === 'string' && typeof p.category === 'string'; }), locators: d[3].officialLocators };
   }).catch(function () { failed = true; }).then(function () { loading = false; draw(); });
 }
 function card(p) {
   var ok = p.registrationStatus === 'verified';
   var line = function (l, v) { return v ? '<p><b>' + l + ':</b> ' + esc(v) + '</p>' : ''; };
   return '<article class="card prov"><h3>' + esc(p.name || 'Name not available') + '</h3><p class="ptype">' + esc(String(p.category || '').replace(/-/g, ' ')) + '</p><p><span class="chip">' + (ok ? 'Verified' : 'Pending verification') + '</span></p>' +
-    line('Services', (p.services || []).map(function (x) { return ACT[x] || x; }).join(', ')) + line('Address', [p.address, p.city, p.state, p.pincode].filter(Boolean).join(', ')) +
+    (p.category === 'dismantler' ? '<p><b>Note:</b> takes devices apart. It is not a final recycling plant.</p>' : '') + line('Services', (p.services || []).map(function (x) { return ACT[x] || x; }).join(', ')) + line('Address', [p.address, p.city, p.state, p.pincode].filter(Boolean).join(', ')) +
     line('Collection address', p.collectionAddress) + line('Processing facility', p.facilityAddress) +
-    line('Accepts', (p.acceptedDevices || []).map(function (d) { return DEVICES[d] || d; }).join(', ') || 'Not confirmed') +
+    line('Accepts', (p.acceptedDevices || []).map(function (d) { return DEVICES[d] || d; }).join(', ') || 'Compatibility not confirmed') +
     (p.phone ? '<p><b>Phone' + (ok ? '' : ' (listed, not confirmed)') + ':</b> <a href="tel:' + esc(p.phone) + '">' + esc(p.phone) + '</a></p>' : line('Phone', 'Not available')) + line('Last verified', p.lastVerified || 'Not yet') +
-    '<p class="plinks">' + link(p.website, 'Website') + link(p.sourceUrl, 'Source') + '</p></article>';
+    '<p class="plinks">' + link(p.website, 'Website') + link(p.sourceUrl, 'Source') + link('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + (p.collectionAddress || p.address || '')), 'Map') + '</p></article>';
 }
 function draw() {
   var box = document.getElementById('dir-results'), btn = document.getElementById('dir-go');
@@ -50,6 +50,12 @@ function draw() {
   var html = '<p role="status"><b>Search complete:</b> ' + ver.length + ' verified, ' + pend.length + ' pending' + (tab === 'repair' ? ', ' + loc.length + ' official locator(s)' : '') + '.</p>';
   var vh = ver.length ? '<h2>Verified providers</h2>' + grid(ver) : '';
   var ph = pend.length ? '<h2>Pending verification</h2><p>Awaiting verification: contact and registration details not independently confirmed. Call before you visit.</p>' + grid(pend) : '';
+  if (f.device) {
+    var sure = function (p) { return (p.acceptedDevices || []).indexOf(f.device) >= 0; };
+    var yes = rows.filter(sure), maybe = rows.filter(function (p) { return !sure(p) && /^(verified|pending-verification)$/.test(p.registrationStatus); });
+    vh = '<h2>Confirmed to accept this device</h2>' + (yes.length ? grid(yes) : '<div class="card">None confirmed yet.</div>');
+    ph = maybe.length ? '<h2>Compatibility unknown</h2><p>Call to ask before you go. Check each card’s verification status.</p>' + grid(maybe) : '';
+  }
   html += vh + ph;
   if (loc.length) html += '<h2>Official manufacturer service locators</h2><p>Search your area or PIN code on the maker’s own site.</p><p class="plinks">' + loc.map(function (l) { return link(l.url, esc(l.brand)); }).join('') + '</p>';
   if (!rows.length && !loc.length) html += '<h2>No matching results</h2><p>Clear the filters or try another tab.</p>';
