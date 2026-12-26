@@ -356,7 +356,7 @@ var LOGO = '<svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width
 
 /* ---------- views ---------- */
 function header() {
-  var cur = (view === 'learn' || view === 'about') ? view : (view === 'home' ? 'home' : 'assess');
+  var cur = (view === 'learn' || view === 'about' || view === 'directory') ? view : (view === 'home' ? 'home' : 'assess');
   function nb(v, label, extra) { return '<button type="button" data-go="' + v + '"' + (cur === (extra || v) ? ' aria-current="page"' : '') + '>' + label + '</button>'; }
   return '<a class="skip" href="#main" data-skip>Skip to content</a><header class="top"><div class="wrap">' +
     '<button type="button" class="brand" data-go="home" aria-label="ReLoop home">' + LOGO + 'ReLoop</button>' +
@@ -629,7 +629,8 @@ function render() {
   var body = ({ home: homeView, device: deviceView, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, directory: directoryView, learn: learnView, about: aboutView })[view]();
   app.innerHTML = header() + '<main id="main">' + body + '</main>' + footer();
   document.title = view === 'home' ? 'ReLoop' : 'ReLoop · ' + ({ device: 'Choose device', condition: 'Condition', details: 'Details', results: 'Your options', checklist: 'Checklist', directory: 'Find a service', learn: 'Learn', about: 'About' })[view];
-  if (view === 'checklist') { updateProgress(); }\n  if (view === 'directory') { updateServiceResults(); }
+  if (view === 'checklist') { updateProgress(); }
+  if (view === 'directory') { updateServiceResults(); }
   var f = app.querySelector('[data-focus]');
   if (f && window.__navigated) { try { f.focus({ preventScroll: true }); } catch (e) {} }
   if (window.__navigated) { window.scrollTo(0, 0); }
@@ -672,11 +673,12 @@ function copyChecklist() {
 
 /* ---------- events ---------- */
 document.addEventListener('click', function (e) {
-  var t = e.target.closest('[data-go],[data-path],[data-action],[data-scroll],[data-tab],[data-open],[data-skip]');
+  var t = e.target.closest('[data-go],[data-path],[data-action],[data-scroll],[data-tab],[data-open],[data-skip],[data-service-reset]');
   if (!t) return;
   window.__navigated = true;
   if (t.hasAttribute('data-skip')) { e.preventDefault(); var m = document.getElementById('main'); if (m) { m.setAttribute('tabindex', '-1'); m.focus(); } return; }
-  if (t.hasAttribute('data-go')) { e.preventDefault(); if (t.disabled) return; go(t.getAttribute('data-go')); return; }\n  if (t.hasAttribute('data-service-reset')) { serviceQuery = ''; serviceCategory = 'all'; serviceRegion = 'all'; render(); return; }
+  if (t.hasAttribute('data-go')) { e.preventDefault(); if (t.disabled) return; go(t.getAttribute('data-go')); return; }
+  if (t.hasAttribute('data-service-reset')) { serviceQuery = ''; serviceCategory = 'all'; serviceRegion = 'all'; render(); return; }
   if (t.hasAttribute('data-path')) { state.path = t.getAttribute('data-path'); save(); go('checklist'); return; }
   if (t.hasAttribute('data-open')) { var d = document.getElementById('opt-' + t.getAttribute('data-open')); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
   if (t.hasAttribute('data-scroll')) { e.preventDefault(); var el = document.getElementById(t.getAttribute('data-scroll')); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
