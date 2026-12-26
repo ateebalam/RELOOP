@@ -215,7 +215,6 @@ function questionsFor(a) {
   return q;
 }
 function detailsComplete(a) { return questionsFor(a).every(function (q) { return !!a[q.id]; }); }
-function resumeAvailable() { return !!(state.last && state.last.a && state.last.a.device && !detailsComplete(state.last.a)); }
 
 /* ---------- checklist builder ---------- */
 function wipeHelp(a) {
@@ -323,14 +322,31 @@ var VIEWS = ['home', 'device', 'brand', 'model', 'condition', 'details', 'result
 var learnTab = 'phone';
 var toastTimer = null;
 
+function isDone(a) { return !!(a && DEV[a.device] && COND[a.cond] && detailsComplete(a)); }
+function keep() {
+  if (!state.a.device) return;
+  state.id = state.id || String(Date.now());
+  if (!isDone(state.a)) return;
+  var item = { id: state.id, a: Object.assign({}, state.a), path: state.path, checks: state.checks };
+  state.done = [item].concat((state.done || []).filter(function (x) { return x.id !== item.id; })).slice(0, 5);
+  if (state.last && (state.last.id === state.id || isDone(state.last.a))) state.last = null;
+}
+function openSaved(x) { state.id = x.id; state.a = Object.assign({}, x.a); state.path = x.path || null; state.checks = Object.assign({}, x.checks); save(); go(state.path ? 'checklist' : 'results'); }
+function homeButtons() {
+  var done = state.done || [];
+  return (state.last ? '<button type="button" class="btn btn-ghost-light" data-action="resume">Continue assessment</button>' : '') + done.map(function (x, i) {
+    return '<button type="button" class="btn btn-ghost-light" data-action="view" data-id="' + esc(x.id) + '">' + (i ? 'Earlier: ' + DEV[x.a.device].name : 'View previous results') + '</button>';
+  }).join('');
+}
 function save() {
+  keep();
   try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(function () { return state; }); } catch (e) {}
-  try { localStorage.setItem('reloop-demo', JSON.stringify({ v: 3, a: state.a, path: state.path, checks: state.checks, last: state.last })); } catch (e) {}
+  try { localStorage.setItem('reloop-demo', JSON.stringify({ v: 4, id: state.id, done: state.done, a: state.a, path: state.path, checks: state.checks, last: state.last })); } catch (e) {}
 }
 function load(d) {
   var s = d && d.a ? d : null;
   if (!s) { try { var raw = localStorage.getItem('reloop-demo'); if (raw) { s = JSON.parse(raw); } } catch (e) {} }
-  if (s && s.a) { state = { a: s.a || {}, path: s.path || null, checks: s.checks || {}, last: s.last && s.last.a ? s.last : null }; }
+  if (s && s.a) { state = { a: s.a || {}, path: s.path || null, checks: s.checks || {}, last: s.last && s.last.a ? s.last : null, id: s.id || null, done: Array.isArray(s.done) ? s.done : [] }; }
   if (state.path && PATHS.indexOf(state.path) < 0) state.path = null;
   Object.keys(state.a).forEach(function (k) { if (typeof state.a[k] !== 'string') delete state.a[k]; });
   if ((state.a.device && !DEV[state.a.device]) || (state.a.cond && !COND[state.a.cond])) { state = { a: {}, path: null, checks: {} }; }
@@ -397,7 +413,7 @@ function homeView() {
     '<span class="eyebrow">' + ico('leaf') + 'E-waste decision support</span>' +
     '<h1>Give Your Old Technology a <em>New Life.</em></h1>' +
     '<p class="lead">Not sure whether to repair, reuse, resell, donate or recycle that old phone or laptop? Answer a few questions and get a clear next step, with a checklist you can act on today.</p>' +
-    '<div class="actions"><button type="button" class="btn btn-lime" data-go="device">Start assessment ' + ico('arrow') + '</button>' + (resumeAvailable() ? '<button type="button" class="btn btn-ghost-light" data-action="resume">Resume last assessment</button>' : '') + '<button type="button" class="btn btn-ghost-light" data-scroll="how">How it works</button></div>' +
+    '<div class="actions"><button type="button" class="btn btn-lime" data-action="restart">' + (state.done && state.done.length ? 'Start new assessment ' : 'Start assessment ') + ico('arrow') + '</button>' + homeButtons() + '<button type="button" class="btn btn-ghost-light" data-scroll="how">How it works</button></div>' +
     '<p class="note">' + ico('shield') + 'Takes about two minutes. Nothing is uploaded or stored on a server.</p></div>' +
     '<div class="ringbox"><span class="tag">Sample preview</span>' + ring({ dark: true, best: best, fit: fitMap }) + '</div></div></section>' +
 
@@ -462,7 +478,7 @@ function summaryChips(a) {
 }
 
 function resultsView() {
-  if (state.last && detailsComplete(state.a)) { state.last = null; save(); }
+  save();
   var a = state.a, r = assess(a), best = r.rows[0], fitMap = {};
   r.rows.forEach(function (x) { fitMap[x.id] = x.score; });
   var alert = '';
@@ -635,8 +651,10 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-open')) { var d = document.getElementById('opt-' + t.getAttribute('data-open')); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
   if (t.hasAttribute('data-scroll')) { e.preventDefault(); var el = document.getElementById(t.getAttribute('data-scroll')); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (t.hasAttribute('data-tab')) { learnTab = t.getAttribute('data-tab'); render(); return; }
-  if (t.getAttribute('data-action') === 'restart') { state = { a: {}, path: null, checks: {}, last: state.last }; save(); go('device'); return; }
-  if (t.getAttribute('data-action') === 'resume' && state.last) { state.a = Object.assign({}, state.last.a); state.path = state.last.path; state.checks = state.last.checks || {}; save(); go(state.path ? 'checklist' : 'results'); return; }
+  if (t.getAttribute('data-action') === 'restart') { if (state.a.device && !isDone(state.a)) state.last = { id: state.id, a: state.a, path: state.path, checks: state.checks };
+    state = { a: {}, path: null, checks: {}, last: state.last, done: state.done }; save(); go('device'); return; }
+  if (t.getAttribute('data-action') === 'view') { var hit = (state.done || []).filter(function (x) { return x.id === t.getAttribute('data-id'); })[0]; if (hit) openSaved(hit); return; }
+  if (t.getAttribute('data-action') === 'resume' && state.last) { openSaved(state.last); return; }
   if (t.getAttribute('data-action') === 'find') { window.ReLoopDirectory.prefill(t.getAttribute('data-for'), state.a, window.ReLoopFlow.pin()); go('directory'); return; }
   if (t.getAttribute('data-action') === 'model') { state.a.model = t.getAttribute('data-value'); save(); go('condition'); return; }
   if (t.getAttribute('data-action') === 'copy') { copyChecklist(); return; }
@@ -647,7 +665,7 @@ document.addEventListener('change', function (e) {
     var n = el.name, v = el.value;
     state.a[n] = v;
     if (n === 'brand') { delete state.a.model; }
-    if (n === 'device') { state.checks = {}; delete state.a.fixable; delete state.a.brand; delete state.a.model; delete state.a.battery; delete state.a.data; delete state.a.fault; }
+    if (n === 'device') { state.id = null; state.checks = {}; delete state.a.fixable; delete state.a.brand; delete state.a.model; delete state.a.battery; delete state.a.data; delete state.a.fault; }
     if (n === 'cond') { delete state.a.fault; }
     save();
     var next = document.getElementById('next');
@@ -661,7 +679,12 @@ window.addEventListener('hashchange', function () { view = parseHash(); window._
 /* ---------- boot ---------- */
 function start(data) {
   load(data);
-  if (state.a.device) state.last = { a: state.a, path: state.path, checks: state.checks };
+  /* bring older saves into the completed list; keep unfinished work as a draft */
+  if (state.last && isDone(state.last.a)) { var old = { id: state.last.id || 'old', a: state.last.a, path: state.last.path, checks: state.last.checks || {} }; state.done = (state.done || []).concat(old); state.last = null; }
+  keep();
+  if (state.a.device && !isDone(state.a)) state.last = { id: state.id, a: state.a, path: state.path, checks: state.checks };
+  state.id = null; state.checks = {};
+  state.done = (state.done || []).filter(function (x) { return x && x.a && isDone(x.a); }).slice(0, 5);
   state.a = {}; state.path = null; save();
   view = parseHash();
   var nav = window.performance && performance.getEntriesByType('navigation')[0];

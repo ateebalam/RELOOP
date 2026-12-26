@@ -352,3 +352,6 @@ table.t th{background:var(--forest-tint);color:var(--forest-deep);font-size:.82r
 .directory-disclaimer b{color:var(--ink)}
 @media(max-width:900px){.directory-layout{grid-template-columns:1fr}.directory-map-panel{position:static;grid-row:1}.directory-map-panel iframe{height:250px}}
 @media(max-width:560px){.directory-page{padding:26px 0 44px}.directory-heading{display:block}.directory-region{display:inline-flex;margin-top:12px}.directory-panel,.directory-map-panel{padding:13px}.directory-filters{grid-template-columns:1fr}.directory-map-panel iframe{height:215px}.directory-search-actions>*{flex:1}.directory-results-head{display:block}}
+
+.dirguide{margin-top:20px;display:grid;gap:8px}
+@media (max-width:960px){.directory-layout{grid-template-columns:minmax(0,1fr)}.directory-layout>.directory-main{order:1;grid-row:auto;grid-column:auto}.directory-layout>.directory-map-panel{order:2;grid-row:auto;grid-column:auto;position:static}}

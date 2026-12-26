@@ -36,19 +36,19 @@ try:
         g.evaluate('s => localStorage.setItem("reloop-demo", JSON.stringify(s))', saved)
         for start in ['results', 'checklist', 'directory', 'home']:
             g.goto(url + '#' + start); g.reload(); g.wait_for_timeout(200); print('refresh', start, '->', g.evaluate('location.hash'))
-        g.click('[data-action=resume]'); g.wait_for_selector('.item input'); print('checklist kept', g.locator('.item input:checked').count() >= 1)
+        g.click('[data-action=view]'); g.wait_for_selector('.item input'); print('checklist kept', g.locator('.item input:checked').count() >= 1)
         g.click('[data-go=learn]'); g.click('[data-go=about]'); g.go_back(); g.wait_for_timeout(200); a1 = g.evaluate('location.hash'); g.go_forward(); g.wait_for_timeout(200); print('back/forward', a1, g.evaluate('location.hash'))
         g.evaluate("localStorage.setItem('reloop-demo', '{broken')"); g.reload(); print('corrupt save ok', g.locator('h1').count() > 0)
         for w in [360, 768, 1280]:
             g.set_viewport_size({'width': w, 'height': 800})
-            g.evaluate('s => localStorage.setItem("reloop-demo", JSON.stringify(s))', saved); g.goto('about:blank'); g.goto(url + '#home'); g.click('[data-action=resume]'); g.click('[data-go=results]'); g.wait_for_selector('.bestcard')
+            g.evaluate('s => localStorage.setItem("reloop-demo", JSON.stringify(s))', saved); g.goto('about:blank'); g.goto(url + '#home'); g.click('[data-action=view]'); g.click('[data-go=results]'); g.wait_for_selector('.bestcard')
             print('results', w, 'overflow', g.evaluate('document.documentElement.scrollWidth - innerWidth'))
         g.route('**/data/*.json', lambda r: r.fulfill(body='{bad', content_type='application/json')); g.goto('about:blank'); g.goto(url + '#directory'); g.wait_for_selector('[data-dact=retry]'); print('bad JSON shows retry')
         g.unroute('**/data/*.json'); g.set_viewport_size({'width': 360, 'height': 740})
         def journey(want_path, extra, model='Galaxy S23'):
             a = {**base, 'device': 'phone', 'cond': 'partly', 'brand': 'Samsung', 'model': model, **extra}
             g.evaluate('s => localStorage.setItem("reloop-demo", JSON.stringify(s))', {'a': a}); g.goto('about:blank'); g.goto(url + '#home')
-            g.click('[data-action=resume]'); g.wait_for_selector('.nextsteps')
+            g.click('[data-action=view]'); g.wait_for_selector('.nextsteps')
             check('brand/model kept ' + want_path, 'Samsung' in g.inner_text('.chips') and model in g.inner_text('.chips'))
             g.fill('#my-pin', '110020'); g.click('[data-action=find]'); g.wait_for_selector('[data-f=pin]')
             check(want_path + ' opens right tab', g.get_attribute('[aria-pressed=true]', 'data-dtab') == want_path)

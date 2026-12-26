@@ -1,4 +1,9 @@
 # Changelog
+## Persistence and directory fixes
+- Completed results saved (up to five); separate continue, view and new actions.
+- Delhi NCR default, five cards at a time, details folded, research notes hidden, research date label.
+- Resale and donation moved to a guidance section; mobile shows search before map; README rewritten.
+
 ## 2.1 research data
 - New data/db collections built by scripts/import.py from the research files in data/raw.
 - Directory shows verification status, confidence, notes and pickup status; Samsung centres in Delhi under Repair.
