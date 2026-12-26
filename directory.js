@@ -25,7 +25,7 @@ function card(p) {
     line('Services', (p.services || []).map(function (x) { return ACT[x] || x; }).join(', ')) + line('Address', [p.address, p.city, p.state, p.pincode].filter(Boolean).join(', ')) +
     line('Collection address', p.collectionAddress) + line('Processing facility', p.facilityAddress) +
     line('Accepts', (p.acceptedDevices || []).map(function (d) { return DEVICES[d] || d; }).join(', ') || 'Not confirmed') +
-    line('Phone', ok ? p.phone : 'Shown after verification') + line('Last verified', p.lastVerified || 'Not yet') +
+    (p.phone ? '<p><b>Phone' + (ok ? '' : ' (listed, not confirmed)') + ':</b> <a href="tel:' + esc(p.phone) + '">' + esc(p.phone) + '</a></p>' : line('Phone', 'Not available')) + line('Last verified', p.lastVerified || 'Not yet') +
     '<p class="plinks">' + link(p.website, 'Website') + link(p.sourceUrl, 'Source') + '</p></article>';
 }
 function draw() {
@@ -48,8 +48,9 @@ function draw() {
     if (own && own.length) loc = own;
   }
   var html = '<p role="status"><b>Search complete:</b> ' + ver.length + ' verified, ' + pend.length + ' pending' + (tab === 'repair' ? ', ' + loc.length + ' official locator(s)' : '') + '.</p>';
-  html += '<h2>Verified providers</h2>' + (ver.length ? grid(ver) : '<div class="card">No verified providers match your search. Try a wider area or clear the PIN code.</div>');
-  if (pend.length) html += '<h2>Pending verification</h2><p>Awaiting verification: contact and registration details not independently confirmed.</p>' + grid(pend);
+  var vh = ver.length ? '<h2>Verified providers</h2>' + grid(ver) : '';
+  var ph = pend.length ? '<h2>Pending verification</h2><p>Awaiting verification: contact and registration details not independently confirmed. Call before you visit.</p>' + grid(pend) : '';
+  html += vh + ph;
   if (loc.length) html += '<h2>Official manufacturer service locators</h2><p>Search your area or PIN code on the maker’s own site.</p><p class="plinks">' + loc.map(function (l) { return link(l.url, esc(l.brand)); }).join('') + '</p>';
   if (!rows.length && !loc.length) html += '<h2>No matching results</h2><p>Clear the filters or try another tab.</p>';
   html += '<h2>Official information</h2><p class="plinks">' + link('https://eprewaste.cpcb.gov.in/', 'CPCB portal') + link('https://dpcc.delhi.gov.in/dpcc/e-wastes', 'DPCC e-waste page') + '</p>';

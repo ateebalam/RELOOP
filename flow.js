@@ -1,7 +1,11 @@
 /* ReLoop: brand and model steps, and next practical steps. */
 (function () {
 'use strict';
-var db = { brands: {}, models: [] };
+var db = { brands: {}, models: [] }, listed = [];
+Promise.all(['collection-centres', 'recyclers', 'companies'].map(function (n) { return fetch('data/' + n + '.json').then(function (r) { return r.json(); }); })).then(function (d) {
+  listed = [].concat(d[0], d[1], d[2]).filter(function (p) { return p.visibility === 'public' && p.category !== 'refurbisher' && /^(verified|pending-verification)$/.test(p.registrationStatus); });
+  if (location.hash === '#results') window.dispatchEvent(new HashChangeEvent('hashchange'));
+}).catch(function () {});
 fetch('data/devices.json').then(function (r) { return r.json(); }).then(function (d) {
   db = d;
   if (/^#(brand|model|results)$/.test(location.hash)) window.dispatchEvent(new HashChangeEvent('hashchange'));
@@ -36,7 +40,10 @@ function next(a, path) {
   var link = function (u, t) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + t + '</a> ' : ''; };
   var erase = a.cond === 'dead' ? '<p><b>Your data may still be on this device.</b> It cannot be factory reset without power. Consider repair, data recovery, professional sanitisation or storage destruction.</p>'
     : (path === 'resell' || path === 'donate' || path === 'recycle') && pick.eraseUrl ? '<p>' + link(pick.eraseUrl, 'Official ' + esc(a.brand) + ' erase instructions') + '</p>' : '';
-  return '<div class="card nextsteps"><h2>Your Next Practical Steps</h2><p>' + TEXT[path] + '</p>' + erase + '<p>' + link(pick.supportUrl, esc(a.brand) + ' service and support') + '</p>' +
+  var who = path === 'recycle' && listed.length ? '<h3>Where you can take it</h3><p>Phone numbers and addresses come from an official list. Pending entries are not confirmed, so call first.</p>' + listed.slice(0, 3).map(function (p) {
+    return '<p><b>' + esc(p.name) + '</b> (' + esc(p.category.replace('-', ' ')) + ', ' + (p.registrationStatus === 'verified' ? 'verified' : 'pending verification') + ')<br>' + esc(p.collectionAddress || p.address) + '<br><a href="tel:' + esc(p.phone) + '">' + esc(p.phone) + '</a></p>';
+  }).join('') : path === 'repair' ? '<h3>Where to repair it</h3><p>Use the maker’s official locator for an authorised centre’s address and number. No repair shops are listed in ReLoop yet.</p>' : '';
+  return '<div class="card nextsteps"><h2>Your Next Practical Steps</h2><p>' + TEXT[path] + '</p>' + erase + who + '<p>' + link(pick.supportUrl, esc(a.brand) + ' service and support') + '</p>' +
     (path === 'repair' || path === 'recycle' ? '<button type="button" class="btn btn-primary" data-action="find" data-for="' + path + '">Find a Service for My Device</button>' : '') + '</div>';
 }
 window.ReLoopFlow = { brand: brand, model: model, next: next };
