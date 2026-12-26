@@ -1,0 +1,30 @@
+# Changelog
+## ReParts, phases 1 to 3 (smartphones)
+- CSV import with validation, device selection and component classification. No buyers, offers or values yet.
+
+## Persistence and directory fixes
+- Completed results saved (up to five); separate continue, view and new actions.
+- Delhi NCR default, five cards at a time, details folded, research notes hidden, research date label.
+- Resale and donation moved to a guidance section; mobile shows search before map; README rewritten.
+
+## 2.1 research data
+- New data/db collections built by scripts/import.py from the research files in data/raw.
+- Directory shows verification status, confidence, notes and pickup status; Samsung centres in Delhi under Repair.
+- Data security guidance by device condition; more brands and Samsung models.
+- Not done: new device categories (headphones, speakers, gaming, monitors, printers); official erase links for most brands.
+
+## Decision engine and refresh update
+- Refresh and fresh loads open Home; the last assessment can be resumed from Home.
+- New questions: repairability and what you want to happen.
+- Unsuitable routes are blocked (unsafe battery, unusable device). Unknown details mark the result as provisional.
+- Results lead with one option, then alternatives and reasons against the others.
+- Directory: status filter, duplicate and malformed record handling.
+## Limitations
+- All provider records are pending verification. No confirmed accepted devices.
+- No repair shop, resale or donation listings.
+- Decision rules are design assumptions, not validated.
+
+## Phase 2.1
+- Each pathway opens its own tab with device and PIN prefilled; refurbishers separated from repair.
+- Pending listings stay under Pending when a device is selected.
+- Model information status, JSON format checks, failing tests exit non-zero.

@@ -1,0 +1,8 @@
+device_id,brand,model,model_codes,variant_notes,source_url,verification_label,last_verified
+SAM-S24,Samsung,Galaxy S24,"SM-S921B, SM-S921B/DS, SM-S921E, SM-S921E/DS, SM-S921N, SM-S921U, SM-S921U1, SM-S921W, SM-S9210, SC-51E, SCG25 (iFixit)",SM-S921E/DS is the Asia region variant; India-specific code not confirmed,https://www.ifixit.com/Device/Samsung_Galaxy_S24,PARTIALLY_VERIFIED,2026-12-26
+GOO-P8,Google,Pixel 8,,,https://www.ifixit.com/Device/Google_Pixel_8,PARTIALLY_VERIFIED,2026-12-26
+APL-IP15,Apple,iPhone 15,,,https://support.apple.com/en-in/104900,PARTIALLY_VERIFIED,2026-12-26
+MOT-G5G24,Motorola,Moto G 5G (2024),"XT2417 (variants XT2417-1 US, -2 Cricket, -4 AT&T, XT2417D Verizon)",India variant not confirmed,https://www.ifixit.com/Device/Motorola_Moto_G_5G_(2024),PARTIALLY_VERIFIED,2026-12-26
+MOT-G5G25,Motorola,Moto G 5G (2025),,,https://www.ifixit.com/Guide/Motorola+Moto+G+5G+(2025)+LCD+screen+Replacement/219159,PARTIALLY_VERIFIED,2026-12-26
+MOT-G2026,Motorola,Moto G (2026),XT2613-1 (final digit varies); released 11 Dec 2025 per iFixit,Other variants not listed,https://www.ifixit.com/Device/Motorola_Moto_G_2026,PARTIALLY_VERIFIED,2026-12-26
+NOT-P2,Nothing,Phone (2),A065 (Global); also known as AIN065 per iFixit,Which code is India-sold not confirmed,https://www.ifixit.com/Device/Nothing_Phone_(2),PARTIALLY_VERIFIED,2026-12-26

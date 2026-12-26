@@ -1,0 +1,86 @@
+[
+ {
+  "id": "SAM-S24",
+  "category": "smartphone",
+  "brand": "Samsung",
+  "model": "Galaxy S24",
+  "modelCodes": "SM-S921B, SM-S921B/DS, SM-S921E, SM-S921E/DS, SM-S921N, SM-S921U, SM-S921U1, SM-S921W, SM-S9210, SC-51E, SCG25 (iFixit)",
+  "variantNotes": "SM-S921E/DS is the Asia region variant; India-specific code not confirmed",
+  "sourceUrl": "https://www.ifixit.com/Device/Samsung_Galaxy_S24",
+  "verificationStatus": "PARTIALLY_VERIFIED",
+  "researchDate": "2026-12-26",
+  "componentsResearched": true
+ },
+ {
+  "id": "GOO-P8",
+  "category": "smartphone",
+  "brand": "Google",
+  "model": "Pixel 8",
+  "modelCodes": null,
+  "variantNotes": null,
+  "sourceUrl": "https://www.ifixit.com/Device/Google_Pixel_8",
+  "verificationStatus": "PARTIALLY_VERIFIED",
+  "researchDate": "2026-12-26",
+  "componentsResearched": true
+ },
+ {
+  "id": "APL-IP15",
+  "category": "smartphone",
+  "brand": "Apple",
+  "model": "iPhone 15",
+  "modelCodes": null,
+  "variantNotes": null,
+  "sourceUrl": "https://support.apple.com/en-in/104900",
+  "verificationStatus": "PARTIALLY_VERIFIED",
+  "researchDate": "2026-12-26",
+  "componentsResearched": true
+ },
+ {
+  "id": "MOT-G5G24",
+  "category": "smartphone",
+  "brand": "Motorola",
+  "model": "Moto G 5G (2024)",
+  "modelCodes": "XT2417 (variants XT2417-1 US, -2 Cricket, -4 AT&T, XT2417D Verizon)",
+  "variantNotes": "India variant not confirmed",
+  "sourceUrl": "https://www.ifixit.com/Device/Motorola_Moto_G_5G_(2024)",
+  "verificationStatus": "PARTIALLY_VERIFIED",
+  "researchDate": "2026-12-26",
+  "componentsResearched": true
+ },
+ {
+  "id": "MOT-G5G25",
+  "category": "smartphone",
+  "brand": "Motorola",
+  "model": "Moto G 5G (2025)",
+  "modelCodes": null,
+  "variantNotes": null,
+  "sourceUrl": "https://www.ifixit.com/Guide/Motorola+Moto+G+5G+(2025)+LCD+screen+Replacement/219159",
+  "verificationStatus": "PARTIALLY_VERIFIED",
+  "researchDate": "2026-12-26",
+  "componentsResearched": true
+ },
+ {
+  "id": "MOT-G2026",
+  "category": "smartphone",
+  "brand": "Motorola",
+  "model": "Moto G (2026)",
+  "modelCodes": "XT2613-1 (final digit varies); released 11 Dec 2025 per iFixit",
+  "variantNotes": "Other variants not listed",
+  "sourceUrl": "https://www.ifixit.com/Device/Motorola_Moto_G_2026",
+  "verificationStatus": "PARTIALLY_VERIFIED",
+  "researchDate": "2026-12-26",
+  "componentsResearched": false
+ },
+ {
+  "id": "NOT-P2",
+  "category": "smartphone",
+  "brand": "Nothing",
+  "model": "Phone (2)",
+  "modelCodes": "A065 (Global); also known as AIN065 per iFixit",
+  "variantNotes": "Which code is India-sold not confirmed",
+  "sourceUrl": "https://www.ifixit.com/Device/Nothing_Phone_(2)",
+  "verificationStatus": "PARTIALLY_VERIFIED",
+  "researchDate": "2026-12-26",
+  "componentsResearched": false
+ }
+]

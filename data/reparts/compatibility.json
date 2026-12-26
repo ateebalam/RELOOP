@@ -1,0 +1,8 @@
+[
+ {
+  "componentId": "SAM-S24-BATTERY_ADHESIVE",
+  "compatibleDevice": "Galaxy S24+",
+  "evidence": "iFixit part named 'Samsung Galaxy S24/S24+ Battery Adhesive'; no OEM part-number match",
+  "verificationStatus": "UNVERIFIED"
+ }
+]
