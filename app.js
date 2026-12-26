@@ -310,12 +310,14 @@ var toastTimer = null;
 
 function save() {
   try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(function () { return state; }); } catch (e) {}
-  try { localStorage.setItem('reloop-demo', JSON.stringify(state)); } catch (e) {}
+  try { localStorage.setItem('reloop-demo', JSON.stringify({ v: 2, a: state.a, path: state.path, checks: state.checks })); } catch (e) {}
 }
 function load(d) {
   var s = d && d.a ? d : null;
   if (!s) { try { var raw = localStorage.getItem('reloop-demo'); if (raw) { s = JSON.parse(raw); } } catch (e) {} }
   if (s && s.a) { state = { a: s.a || {}, path: s.path || null, checks: s.checks || {} }; }
+  if (state.path && PATHS.indexOf(state.path) < 0) state.path = null;
+  Object.keys(state.a).forEach(function (k) { if (typeof state.a[k] !== 'string') delete state.a[k]; });
   if ((state.a.device && !DEV[state.a.device]) || (state.a.cond && !COND[state.a.cond])) { state = { a: {}, path: null, checks: {} }; }
 }
 function sampleAnswers() { return { device: 'phone', cond: 'partly', age: '2to4', fault: 'screen', battery: 'ok', data: 'backed', priority: 'planet' }; }

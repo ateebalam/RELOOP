@@ -4,7 +4,7 @@
     "name": "Shiv Shakti Metals (Delhi collection centre)",
     "category": "collection-centre",
     "address": "Plot No. 2, Kh. No. 26, New Mandoli Industrial Area, Shahdara",
-    "collectionAddress": "Plot No. 2, Kh. No. 26, New Mandoli Industrial Area, Shahdara",
+    "collectionAddress": "Plot No. 2, Kh. No. 26, New Mandoli Industrial Area, Shahdara, Delhi 110093",
     "facilityAddress": "Kh. No. 545, Village Fafrana, Sikheda Road Industrial Area, Modinagar, Ghaziabad 201204",
     "city": "Delhi",
     "state": "Delhi",
@@ -19,7 +19,7 @@
     "registrationStatus": "pending-verification",
     "sourceUrl": "https://www.ndmc.gov.in/pdf/dpcc_approved_list_of_e-waste_dismantlers_recyclers_refurbishers_collection_center_of_recycler.pdf",
     "lastVerified": "",
-    "verificationNotes": "Copied 2026-12-25 from a DPCC list hosted by NDMC (list date not confirmed). Current authorisation, address and phone not checked. Collection point only.",
+    "verificationNotes": "Copied 2026-12-25 from a DPCC list hosted by NDMC (list date not confirmed). Current authorisation, address and phone not checked. Collection point only. Name and Delhi collection address also appear in DPCC's list (checked 2026-12-26, list undated): https://dpcc.delhi.gov.in/sites/default/files/DPCC/generic_multiple_files/updated-list-of-e-waste-recyclers-dismantlers.pdf",
     "visibility": "public"
   }
 ]

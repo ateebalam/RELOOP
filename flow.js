@@ -46,11 +46,16 @@ function parts(a) {
 var myPin = '';
 function places(a) {
   var score = function (p) { var n = 0; while (n < myPin.length && String(p.collectionAddress ? (p.collectionAddress.match(/\d{6}/) || [p.pincode])[0] : p.pincode).charAt(n) === myPin.charAt(n)) n++; return n; };
-  var ok = listed.filter(function (p) { var d = p.acceptedDevices || []; return !d.length || d.indexOf(a.device) >= 0; }).sort(function (x, y) { return score(y) - score(x); });
-  return ok.slice(0, 3).map(function (p) {
+  var pin = myPin.length === 6 ? myPin.slice(0, 3) : '';
+  var near = listed.filter(function (p) { var at = (String(p.collectionAddress).match(/\d{6}/) || [p.pincode])[0]; return !pin || String(at).indexOf(pin) === 0; });
+  var has = function (p) { return (p.acceptedDevices || []).indexOf(a.device) >= 0; };
+  var item = function (p) {
     var where = p.collectionAddress || p.address;
-    return '<p><b>' + esc(p.name) + '</b> (' + esc(p.category.replace('-', ' ')) + ', ' + (p.registrationStatus === 'verified' ? 'verified' : 'pending verification') + ')<br>' + ((p.acceptedDevices || []).length ? 'Accepts your device type' : 'Not confirmed that it accepts your device') + '<br>' + esc(where) + '<br><a href="tel:' + esc(p.phone) + '">' + esc(p.phone) + '</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + where) + '">Map</a></p>';
-  }).join('') || '<p>No listed provider fits this device.</p>';
+    return '<p><b>' + esc(p.name) + '</b> (' + esc(p.category.replace('-', ' ')) + ', ' + (p.registrationStatus === 'verified' ? 'verified' : 'pending verification') + ')<br>' + esc(where) + '<br><a href="tel:' + esc(p.phone) + '">' + esc(p.phone) + '</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + where) + '">Map</a></p>';
+  };
+  var sure = near.filter(has), unknown = near.filter(function (p) { return !(p.acceptedDevices || []).length; });
+  return (sure.length ? sure.map(item).join('') : '<p><b>No provider is confirmed to accept this device' + (pin ? ' near that PIN' : '') + '.</b></p>') +
+    (unknown.length ? '<details><summary>' + unknown.length + ' unconfirmed listing(s). Not recommendations: call and ask first.</summary>' + unknown.map(item).join('') + '</details>' : '');
 }
 document.addEventListener('input', function (e) {
   if (e.target.id !== 'my-pin') return;
@@ -72,7 +77,7 @@ function next(a, path, rows) {
   var link = function (u, t) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + t + '</a> ' : ''; };
   var erase = a.cond === 'dead' ? '<p><b>Your data may still be on this device.</b> It cannot be factory reset without power. Consider repair, data recovery, professional sanitisation or storage destruction.</p>'
     : (path === 'resell' || path === 'donate' || path === 'recycle') && pick.eraseUrl ? '<p>' + link(pick.eraseUrl, 'Official ' + esc(a.brand) + ' erase instructions') + '</p>' : '';
-  var who = path === 'recycle' ? '<h3>Where you can take your ' + name + '</h3><label for="my-pin">Your PIN code (puts similar PINs first; not a distance)</label><input id="my-pin" class="modelbox" inputmode="numeric" maxlength="6" value="' + myPin + '"><div id="places">' + places(a) + '</div>'
+  var who = path === 'recycle' ? '<h3>Where you can take your ' + name + '</h3><label for="my-pin">Your PIN code (shows the same first three digits; not a distance)</label><input id="my-pin" class="modelbox" inputmode="numeric" maxlength="6" value="' + myPin + '"><div id="places">' + places(a) + '</div>'
     : path === 'repair' ? '<h3>Where to repair your ' + name + '</h3><p>Use the maker’s official locator. No repair shops are listed in ReLoop yet.</p>' : '';
   var other = '<h3>Other routes for your ' + name + '</h3><p><b>Resell:</b> ' + (a.cond === 'dead' ? 'Sell only as faulty or for parts, and say so.' : 'State the exact model, storage and faults, and compare several offers.') + '</p><p><b>Reuse:</b> ' + (a.battery === 'bad' ? 'Not advised with a damaged battery.' : a.cond === 'dead' ? 'Needs repair first.' : TEXT.reuse) + '</p><p><b>Recycle:</b> ' + TEXT.recycle + '</p>';
   return '<div class="card nextsteps"><h2>Next steps for your ' + name + '</h2>' + why(rows) + '<p>' + TEXT[path] + '</p>' + erase + who + '<p>' + link(pick.supportUrl, esc(a.brand) + ' service and support') + '</p>' +

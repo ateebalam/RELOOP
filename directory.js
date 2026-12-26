@@ -4,7 +4,7 @@
 var TABS = { recycler: ['Recyclers & Dismantlers', ['recycler', 'dismantler']], collection: ['Find a Collection Centre', ['collection-centre']], repair: ['Find a Repair Centre', ['repair-authorised', 'repair-independent', 'refurbisher']] };
 var DEVICES = { phone: 'Smartphone', laptop: 'Laptop', tablet: 'Tablet', audio: 'Earphones & headphones', watch: 'Smartwatch & band', charger: 'Chargers & cables' };
 var ACT = { collection: 'Collection', dismantling: 'Dismantling', refurbishing: 'Refurbishing', recycling: 'Recycling', repair: 'Repair' };
-var tab = 'recycler', f = { area: '', pin: '', name: '', device: '' }, data = null, failed = false, loading = false, ctx = null;
+var tab = 'recycler', f = { area: '', pin: '', name: '', device: '', service: '' }, data = null, failed = false, loading = false, ctx = null;
 function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function web(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
 function link(u, t) { return web(u) ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + t + '</a>' : ''; }
@@ -18,10 +18,11 @@ function load() {
     data = { list: d[0].concat(d[1], d[2], d[3].providers).filter(function (p) { return p && typeof p.name === 'string' && typeof p.category === 'string'; }), locators: d[3].officialLocators };
   }).catch(function () { failed = true; }).then(function () { loading = false; draw(); });
 }
+function stale(p) { return p.registrationStatus === 'expired' || (p.registrationStatus === 'verified' && !(Date.now() - Date.parse(p.lastVerified) < 365 * 864e5)); }
 function card(p) {
-  var ok = p.registrationStatus === 'verified';
+  var ok = p.registrationStatus === 'verified' && !stale(p);
   var line = function (l, v) { return v ? '<p><b>' + l + ':</b> ' + esc(v) + '</p>' : ''; };
-  return '<article class="card prov"><h3>' + esc(p.name || 'Name not available') + '</h3><p class="ptype">' + esc(String(p.category || '').replace(/-/g, ' ')) + '</p><p><span class="chip">' + (ok ? 'Verified' : 'Pending verification') + '</span></p>' +
+  return '<article class="card prov"><h3>' + esc(p.name || 'Name not available') + '</h3><p class="ptype">' + esc(String(p.category || '').replace(/-/g, ' ')) + '</p><p><span class="chip">' + (ok ? 'Verified' : p.registrationStatus === 'pending-verification' ? 'Pending verification' : 'Verification required') + '</span></p>' +
     (p.category === 'dismantler' ? '<p><b>Note:</b> takes devices apart. It is not a final recycling plant.</p>' : '') + line('Services', (p.services || []).map(function (x) { return ACT[x] || x; }).join(', ')) + line('Address', [p.address, p.city, p.state, p.pincode].filter(Boolean).join(', ')) +
     line('Collection address', p.collectionAddress) + line('Processing facility', p.facilityAddress) +
     line('Accepts', (p.acceptedDevices || []).map(function (d) { return DEVICES[d] || d; }).join(', ') || 'Compatibility not confirmed') +
@@ -36,11 +37,15 @@ function draw() {
   if (!data) { box.innerHTML = '<p>Loading directory data…</p>'; return; }
   var rows = data.list.filter(function (p) {
     var dev = p.acceptedDevices || [];
-    return p.visibility === 'public' && TABS[tab][1].indexOf(p.category) >= 0 && has([p.address, p.collectionAddress, p.city].join(' '), f.area) && has(p.pincode, f.pin) && has(p.name, f.name) && (!f.device || !dev.length || dev.indexOf(f.device) >= 0);
+    return p.visibility === 'public' && TABS[tab][1].indexOf(p.category) >= 0 && has([p.address, p.collectionAddress, p.city].join(' '), f.area) && has([p.pincode, p.collectionAddress].join(' '), f.pin) && (!f.service || (p.services || []).indexOf(f.service) >= 0) && has(p.name, f.name) && (!f.device || !dev.length || dev.indexOf(f.device) >= 0);
   });
-  var ver = rows.filter(function (p) { return p.registrationStatus === 'verified'; });
+  var ver = rows.filter(function (p) { return p.registrationStatus === 'verified' && !stale(p); });
+  var old = rows.filter(stale);
   var pend = rows.filter(function (p) { return p.registrationStatus === 'pending-verification'; });
-  var grid = function (a) { return '<div class="provgrid">' + a.map(card).join('') + '</div>'; };
+  var grid = function (a) {
+    var kinds = { recycler: 'Recyclers', dismantler: 'Dismantlers', 'collection-centre': 'Collection centres', refurbisher: 'Refurbishers', 'repair-authorised': 'Authorised repair centres', 'repair-independent': 'Independent repairers' };
+    return Object.keys(kinds).map(function (k) { var list = a.filter(function (p) { return p.category === k; }); return list.length ? '<h3>' + kinds[k] + '</h3><div class="provgrid">' + list.map(card).join('') + '</div>' : ''; }).join('');
+  };
   var loc = [];
   if (tab === 'repair') {
     loc = data.locators.filter(function (l) { return (!f.device || l.devices.indexOf(f.device) >= 0) && has(l.brand, f.name); });
@@ -56,6 +61,8 @@ function draw() {
     vh = '<h2>Confirmed to accept this device</h2>' + (yes.length ? grid(yes) : '<div class="card">None confirmed yet.</div>');
     ph = maybe.length ? '<h2>Compatibility unknown</h2><p>Call to ask before you go. Check each card’s verification status.</p>' + grid(maybe) : '';
   }
+  if (old.length) ph += '<h2>Verification required or outdated</h2>' + grid(old);
+  html += '<details class="dirnote"><summary>What do the statuses mean?</summary><p><b>Verified:</b> checked against an official source in the past year. <b>Pending:</b> taken from a published list but not yet confirmed. <b>Verification required:</b> expired, or last checked over a year ago.</p></details>';
   html += vh + ph;
   if (loc.length) html += '<h2>Official manufacturer service locators</h2><p>Search your area or PIN code on the maker’s own site.</p><p class="plinks">' + loc.map(function (l) { return link(l.url, esc(l.brand)); }).join('') + '</p>';
   if (!rows.length && !loc.length) html += '<h2>No matching results</h2><p>Clear the filters or try another tab.</p>';
@@ -67,14 +74,14 @@ function view() {
   var tabs = Object.keys(TABS).map(function (k) { return '<button type="button" data-dtab="' + k + '" aria-pressed="' + (k === tab) + '">' + TABS[k][0] + '</button>'; }).join('');
   var opts = Object.keys(DEVICES).map(function (k) { return '<option value="' + k + '"' + (f.device === k ? ' selected' : '') + '>' + DEVICES[k] + '</option>'; }).join('');
   return '<div class="page"><div class="wrap"><span class="kicker">Delhi directory</span><h1 tabindex="-1" data-focus>Find a Service</h1><p class="dirnote">Collection and dismantling locations are not recycling plants. Confirm details with the provider before you visit.</p>' +
-    (ctx ? '<p class="dirnote">Options for your ' + esc([ctx.brand, ctx.model, DEVICES[ctx.device]].filter(Boolean).join(' ')) + '.</p>' : '') + '<div class="tabs">' + tabs + '</div><div class="filters">' + field('area', 'Area') + field('pin', 'PIN code') + field('name', 'Provider name') + '<label>Device category<select data-f="device"><option value="">All devices</option>' + opts + '</select></label></div><p class="plinks"><button type="button" class="btn btn-primary" id="dir-go" data-dact="search">Search</button><button type="button" class="btn btn-ghost" data-dact="clear">Clear filters</button></p><div id="dir-results"></div></div></div>';
+    (ctx ? '<p class="dirnote">Options for your ' + esc([ctx.brand, ctx.model, DEVICES[ctx.device]].filter(Boolean).join(' ')) + '.</p>' : '') + '<div class="tabs">' + tabs + '</div><div class="filters">' + field('area', 'Area') + field('pin', 'PIN code') + field('name', 'Provider name') + '<label>Device category<select data-f="device"><option value="">All devices</option>' + opts + '</select></label><label>Service<select data-f="service"><option value="">All services</option>' + Object.keys(ACT).map(function (k) { return '<option value="' + k + '"' + (f.service === k ? ' selected' : '') + '>' + ACT[k] + '</option>'; }).join('') + '</select></label></div><p class="plinks"><button type="button" class="btn btn-primary" id="dir-go" data-dact="search">Search</button><button type="button" class="btn btn-ghost" data-dact="clear">Clear filters</button></p><div id="dir-results"></div></div></div>';
 }
 document.addEventListener('input', function (e) { var k = e.target.getAttribute('data-f'); if (k) f[k] = e.target.value; });
 document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.getAttribute('data-f')) { load(); draw(); } });
 document.addEventListener('click', function (e) {
   var x = e.target.closest('[data-dact]');
   if (!x) return;
-  if (x.getAttribute('data-dact') === 'clear') { f = { area: '', pin: '', name: '', device: '' }; ctx = null; document.querySelectorAll('[data-f]').forEach(function (i) { i.value = ''; }); }
+  if (x.getAttribute('data-dact') === 'clear') { f = { area: '', pin: '', name: '', device: '', service: '' }; ctx = null; document.querySelectorAll('[data-f]').forEach(function (i) { i.value = ''; }); }
   load(); draw();
 });
 document.addEventListener('click', function (e) {
