@@ -215,7 +215,8 @@ function dataItems(a, mode) {
   if (mode !== 'repair') {
     items.push({ id: 'signout', t: 'Sign out of your accounts and turn off device locks', help: 'This covers Apple Account and Find My, your Google account, or your Microsoft account. A locked device can be unusable for the next owner.', links: ['apple', 'google', 'ms'] });
     items.push({ id: 'sim', t: 'Remove the SIM card and any memory card', help: 'A factory reset does not erase a memory card.' });
-    items.push({ id: 'wipe', t: 'Erase the device with its built-in reset option', help: wipeHelp(a) });
+    if (a.cond === 'dead') items.push({ id: 'wipe', t: 'Plan data removal: a device that will not power on cannot be factory reset', help: 'Your data may still be on it. Either have it repaired so you can recover and erase, use a professional sanitisation service that gives written proof, or ask a qualified handler to destroy the storage. Do not open the battery yourself.' });
+    else items.push({ id: 'wipe', t: 'Erase the device with its built-in reset option', help: wipeHelp(a) });
   } else {
     items.push({ id: 'signout', t: 'Ask the shop whether account locks need to be switched off', help: 'Some repairs need Find My or a screen lock turned off. Note down what you change so you can turn it back on.' });
     items.push({ id: 'sim', t: 'Remove the SIM card and any memory card before handing it over', help: '' });
@@ -303,7 +304,7 @@ function buildChecklist(path, a) {
 /* ---------- state ---------- */
 var state = { a: {}, path: null, checks: {} };
 var view = 'home';
-var VIEWS = ['home', 'device', 'condition', 'details', 'results', 'checklist', 'learn', 'about', 'directory'];
+var VIEWS = ['home', 'device', 'brand', 'model', 'condition', 'details', 'results', 'checklist', 'learn', 'about', 'directory'];
 var learnTab = 'phone';
 var toastTimer = null;
 
@@ -401,7 +402,7 @@ function homeView() {
 }
 
 function stepper(n) {
-  var labels = ['Device', 'Condition', 'Details', 'Results'];
+  var labels = ['Device', 'Brand', 'Model', 'Condition', 'Details', 'Results'];
   return '<ol class="stepper" aria-label="Progress">' + labels.map(function (l, i) {
     var cls = i + 1 < n ? 'done' : (i + 1 === n ? 'now' : '');
     return '<li class="' + cls + '"' + (i + 1 === n ? ' aria-current="step"' : '') + '><span class="n">' + (i + 1 < n ? ico('check', ' style="font-size:14px"') : (i + 1)) + '</span><span class="l">' + l + '</span></li>';
@@ -414,15 +415,15 @@ function deviceView() {
   }).join('');
   return '<div class="page"><div class="wrap">' + stepper(1) + '<div class="card q-card"><h1 tabindex="-1" data-focus>What device are you deciding about?</h1><p class="sub">Pick one device at a time. You can run the assessment again for the next one.</p>' +
     '<div class="choices" role="radiogroup" aria-label="Device">' + cards + '</div>' +
-    '<div class="q-nav"><button type="button" class="btn btn-ghost btn-sm" data-go="home">' + ico('back') + 'Back</button><button type="button" class="btn btn-primary" data-go="condition" id="next"' + (state.a.device ? '' : ' disabled') + '>Continue ' + ico('arrow') + '</button></div></div></div></div>';
+    '<div class="q-nav"><button type="button" class="btn btn-ghost btn-sm" data-go="home">' + ico('back') + 'Back</button><button type="button" class="btn btn-primary" data-go="brand" id="next"' + (state.a.device ? '' : ' disabled') + '>Continue ' + ico('arrow') + '</button></div></div></div></div>';
 }
 function conditionView() {
   var cards = CONDITIONS.map(function (c) {
     return '<label class="choice"><input type="radio" name="cond" value="' + c.id + '"' + (state.a.cond === c.id ? ' checked' : '') + '><span class="body"><span class="txt"><b>' + c.name + '</b><span class="h">' + c.hint + '</span></span><span class="tick">' + ico('check') + '</span></span></label>';
   }).join('');
-  return '<div class="page"><div class="wrap">' + stepper(2) + '<div class="card q-card"><h1 tabindex="-1" data-focus>What condition is your ' + esc(DEV[state.a.device].name.toLowerCase().replace(' & ', ' and ')) + ' in?</h1><p class="sub">Choose the closest match. You are not diagnosing it, only describing how it behaves.</p>' +
+  return '<div class="page"><div class="wrap">' + stepper(4) + '<div class="card q-card"><h1 tabindex="-1" data-focus>What condition is your ' + esc(DEV[state.a.device].name.toLowerCase().replace(' & ', ' and ')) + ' in?</h1><p class="sub">Choose the closest match. You are not diagnosing it, only describing how it behaves.</p>' +
     '<div class="choices one" role="radiogroup" aria-label="Condition">' + cards + '</div>' +
-    '<div class="q-nav"><button type="button" class="btn btn-ghost btn-sm" data-go="device">' + ico('back') + 'Back</button><button type="button" class="btn btn-primary" data-go="details" id="next"' + (state.a.cond ? '' : ' disabled') + '>Continue ' + ico('arrow') + '</button></div></div></div></div>';
+    '<div class="q-nav"><button type="button" class="btn btn-ghost btn-sm" data-go="model">' + ico('back') + 'Back</button><button type="button" class="btn btn-primary" data-go="details" id="next"' + (state.a.cond ? '' : ' disabled') + '>Continue ' + ico('arrow') + '</button></div></div></div></div>';
 }
 function detailsView() {
   var qs = questionsFor(state.a);
@@ -430,12 +431,12 @@ function detailsView() {
     return '<fieldset class="qgroup"><legend>' + q.label + '</legend>' + (q.help ? '<p class="qhelp">' + q.help + '</p>' : '') + '<div class="pills">' +
       q.opts.map(function (o) { return '<label class="pill"><input type="radio" name="' + q.id + '" value="' + o[0] + '"' + (state.a[q.id] === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>'; }).join('') + '</div></fieldset>';
   }).join('');
-  return '<div class="page"><div class="wrap">' + stepper(3) + '<div class="card q-card"><h1 tabindex="-1" data-focus>A few quick details</h1><p class="sub">' + qs.length + ' short questions so the options fit your situation.</p>' + groups +
+  return '<div class="page"><div class="wrap">' + stepper(5) + '<div class="card q-card"><h1 tabindex="-1" data-focus>A few quick details</h1><p class="sub">' + qs.length + ' short questions so the options fit your situation.</p>' + groups +
     '<div class="q-nav"><button type="button" class="btn btn-ghost btn-sm" data-go="condition">' + ico('back') + 'Back</button><button type="button" class="btn btn-primary" data-go="results" id="next"' + (detailsComplete(state.a) ? '' : ' disabled') + '>See my options ' + ico('arrow') + '</button></div></div></div></div>';
 }
 
 function summaryChips(a) {
-  var c = [DEV[a.device].name, COND[a.cond].name];
+  var c = [DEV[a.device].name, a.brand, a.model, COND[a.cond].name].filter(Boolean);
   if (a.age) c.push(LABEL[a.age]);
   if (a.fault && (a.cond === 'partly' || a.cond === 'dead' || a.cond === 'damaged')) c.push('Problem: ' + LABEL[a.fault].toLowerCase());
   if (a.priority) c.push('Priority: ' + LABEL[a.priority].toLowerCase());
@@ -466,11 +467,11 @@ function resultsView() {
       '<div class="go"><button type="button" class="btn btn-primary btn-sm" data-path="' + x.id + '">Use the ' + PATH_NAME[x.id].toLowerCase() + ' path ' + ico('arrow') + '</button></div></div></details>';
   }).join('');
 
-  return '<div class="page"><div class="wrap">' + stepper(4) +
+  return '<div class="page"><div class="wrap">' + stepper(6) +
     '<div class="res-head"><div><h1 tabindex="-1" data-focus>Your options</h1>' + summaryChips(a) + '</div><div><button type="button" class="btn btn-ghost btn-sm" data-go="details">Edit answers</button> <button type="button" class="btn btn-ghost btn-sm" data-action="restart">' + ico('restart') + 'Start over</button></div></div>' +
     alert + '<div class="best">' + bestCard + '<div class="loopcard">' + ring({ best: best.id, fit: fitMap }) + '<small>Brighter circles fit your answers better. Guidance, not a measurement.</small></div></div>' +
     '<h2 style="font-size:1.5rem;margin-bottom:14px">Compare all five paths</h2><div class="optlist">' + opts + '</div>' +
-    '<div class="disclaimer">' + ico('info') + '<p>These rankings come from simple rules built on design assumptions. ReLoop does not inspect your device, estimate its value, quote repair costs or certify any recycler. Check details with the manufacturer or a qualified technician.</p></div></div></div>';
+    window.ReLoopFlow.next(a, best.id) + '<div class="disclaimer">' + ico('info') + '<p>These rankings come from simple rules built on design assumptions. ReLoop does not inspect your device, estimate its value, quote repair costs or certify any recycler. Check details with the manufacturer or a qualified technician.</p></div></div></div>';
 }
 
 function checklistView() {
@@ -544,7 +545,7 @@ function parseHash() {
 }
 function guard(v) {
   var a = state.a;
-  if (v === 'condition' && !a.device) return 'device';
+  if ((v === 'brand' || v === 'model' || v === 'condition') && !a.device) return 'device';
   if ((v === 'details') && !(a.device && a.cond)) return a.device ? 'condition' : 'device';
   if (v === 'results' && !(a.device && a.cond && detailsComplete(a))) return a.device ? (a.cond ? 'details' : 'condition') : 'device';
   if (v === 'checklist' && !(state.path && a.device && a.cond && detailsComplete(a))) return (a.device && a.cond && detailsComplete(a)) ? 'results' : (a.device ? (a.cond ? 'details' : 'condition') : 'device');
@@ -557,9 +558,9 @@ function go(v) {
 function render() {
   view = guard(view);
   var app = document.getElementById('app');
-  var body = ({ home: homeView, device: deviceView, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, learn: learnView, about: aboutView, directory: window.ReLoopDirectory.view })[view]();
+  var body = ({ home: homeView, device: deviceView, brand: function () { return window.ReLoopFlow.brand(state.a, stepper(2)); }, model: function () { return window.ReLoopFlow.model(state.a, stepper(3)); }, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, learn: learnView, about: aboutView, directory: window.ReLoopDirectory.view })[view]();
   app.innerHTML = header() + '<main id="main">' + body + '</main>' + footer();
-  document.title = view === 'home' ? 'ReLoop' : 'ReLoop · ' + ({ device: 'Choose device', condition: 'Condition', details: 'Details', results: 'Your options', checklist: 'Checklist', learn: 'Learn', about: 'About', directory: 'Find a Service' })[view];
+  document.title = view === 'home' ? 'ReLoop' : 'ReLoop · ' + ({ device: 'Choose device', brand: 'Brand', model: 'Model', condition: 'Condition', details: 'Details', results: 'Your options', checklist: 'Checklist', learn: 'Learn', about: 'About', directory: 'Find a Service' })[view];
   if (view === 'checklist') { updateProgress(); }
   if (view === 'directory') { window.ReLoopDirectory.mount(); }
   var f = app.querySelector('[data-focus]');
@@ -614,6 +615,8 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-scroll')) { e.preventDefault(); var el = document.getElementById(t.getAttribute('data-scroll')); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (t.hasAttribute('data-tab')) { learnTab = t.getAttribute('data-tab'); render(); return; }
   if (t.getAttribute('data-action') === 'restart') { state = { a: {}, path: null, checks: {} }; save(); go('device'); return; }
+  if (t.getAttribute('data-action') === 'find') { window.ReLoopDirectory.prefill(t.getAttribute('data-for'), state.a); go('directory'); return; }
+  if (t.getAttribute('data-action') === 'model') { state.a.model = t.getAttribute('data-value'); save(); go('condition'); return; }
   if (t.getAttribute('data-action') === 'copy') { copyChecklist(); return; }
 });
 document.addEventListener('change', function (e) {
@@ -621,14 +624,16 @@ document.addEventListener('change', function (e) {
   if (el.matches('input[type=radio]')) {
     var n = el.name, v = el.value;
     state.a[n] = v;
-    if (n === 'device') { delete state.a.battery; delete state.a.data; delete state.a.fault; }
+    if (n === 'brand') { delete state.a.model; }
+    if (n === 'device') { delete state.a.brand; delete state.a.model; delete state.a.battery; delete state.a.data; delete state.a.fault; }
     if (n === 'cond') { delete state.a.fault; }
     save();
     var next = document.getElementById('next');
-    if (next) { var ok = view === 'device' ? !!state.a.device : view === 'condition' ? !!state.a.cond : detailsComplete(state.a); next.disabled = !ok; }
+    if (next) { var ok = view === 'device' ? !!state.a.device : view === 'brand' ? !!state.a.brand : view === 'condition' ? !!state.a.cond : detailsComplete(state.a); next.disabled = !ok; }
   }
   if (el.matches('.item input')) { state.checks[el.getAttribute('data-key')] = el.checked; save(); updateProgress(); }
 });
+document.addEventListener('input', function (e) { if (e.target.id === 'model') { state.a.model = e.target.value; save(); } });
 window.addEventListener('hashchange', function () { view = parseHash(); window.__navigated = true; render(); });
 
 /* ---------- boot ---------- */
