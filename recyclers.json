@@ -1,0 +1,25 @@
+[
+  {
+    "id": "up-rec-01",
+    "name": "Shiv Shakti Metals",
+    "category": "recycler",
+    "address": "Kh. No. 545, Village Fafrana, Sikheda Road Industrial Area, Modinagar, Ghaziabad 201204",
+    "collectionAddress": "Plot No. 2, Kh. No. 26, New Mandoli Industrial Area, Shahdara",
+    "facilityAddress": "Kh. No. 545, Village Fafrana, Sikheda Road Industrial Area, Modinagar, Ghaziabad 201204",
+    "city": "Ghaziabad",
+    "state": "Uttar Pradesh",
+    "pincode": "201204",
+    "phone": "9310754809",
+    "website": "",
+    "services": [
+      "recycling"
+    ],
+    "acceptedDevices": [],
+    "registrationId": "",
+    "registrationStatus": "pending-verification",
+    "sourceUrl": "https://www.ndmc.gov.in/pdf/dpcc_approved_list_of_e-waste_dismantlers_recyclers_refurbishers_collection_center_of_recycler.pdf",
+    "lastVerified": "",
+    "verificationNotes": "Copied 2026-12-25 from a DPCC list hosted by NDMC (list date not confirmed). Current authorisation, address and phone not checked. Recycling facility is outside Delhi.",
+    "visibility": "hidden"
+  }
+]
