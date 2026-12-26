@@ -635,7 +635,7 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-tab')) { learnTab = t.getAttribute('data-tab'); render(); return; }
   if (t.getAttribute('data-action') === 'restart') { state = { a: {}, path: null, checks: {}, last: state.last }; save(); go('device'); return; }
   if (t.getAttribute('data-action') === 'resume' && state.last) { state.a = Object.assign({}, state.last.a); state.path = state.last.path; state.checks = state.last.checks || {}; save(); go(state.path ? 'checklist' : 'results'); return; }
-  if (t.getAttribute('data-action') === 'find') { window.ReLoopDirectory.prefill(t.getAttribute('data-for'), state.a); go('directory'); return; }
+  if (t.getAttribute('data-action') === 'find') { window.ReLoopDirectory.prefill(t.getAttribute('data-for'), state.a, window.ReLoopFlow.pin()); go('directory'); return; }
   if (t.getAttribute('data-action') === 'model') { state.a.model = t.getAttribute('data-value'); save(); go('condition'); return; }
   if (t.getAttribute('data-action') === 'copy') { copyChecklist(); return; }
 });

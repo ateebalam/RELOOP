@@ -76,10 +76,10 @@ function next(a, path, rows) {
   var link = function (u, t) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + t + '</a> ' : ''; };
   var erase = a.cond === 'dead' ? '<p><b>Your data may still be on this device.</b> It cannot be factory reset without power. Consider repair, data recovery, professional sanitisation or storage destruction.</p>'
     : (path === 'resell' || path === 'donate' || path === 'recycle') && pick.eraseUrl ? '<p>' + link(pick.eraseUrl, 'Official ' + esc(a.brand) + ' erase instructions') + '</p>' : '';
-  var who = path === 'recycle' ? '<h3>Where you can take your ' + name + '</h3><label for="my-pin">Your PIN code (shows the same first three digits; not a distance)</label><input id="my-pin" class="modelbox" inputmode="numeric" maxlength="6" value="' + myPin + '"><div id="places">' + places(a) + '</div>'
-    : path === 'repair' ? '<h3>Where to repair your ' + name + '</h3><p>Use the maker’s official locator. No repair shops are listed in ReLoop yet.</p>' : '';
-  return '<div class="card nextsteps"><h2>Next steps for your ' + name + '</h2>' + why(rows) + '<p>' + TEXT[path] + '</p>' + erase + who + '<p>' + link(pick.supportUrl, esc(a.brand) + ' service and support') + '</p>' +
-    (path === 'repair' || path === 'recycle' ? '<button type="button" class="btn btn-primary" data-action="find" data-for="' + path + '">Find a Service for My Device</button>' : '') + parts(a) + '</div>';
+  var who = path === 'recycle' ? '<h3>Available service providers</h3><label for="my-pin">Your PIN code (shows the same first three digits; not a distance)</label><input id="my-pin" class="modelbox" inputmode="numeric" maxlength="6" value="' + myPin + '"><div id="places">' + places(a) + '</div>'
+    : path === 'repair' ? '<h3>Services not yet in the directory</h3><p>No repair shops are listed for your ' + name + '. Use the official manufacturer link below.</p><label for="my-pin">Your PIN code (optional)</label><input id="my-pin" class="modelbox" inputmode="numeric" maxlength="6" value="' + myPin + '">' : '';
+  return '<div class="card nextsteps"><h2>Next steps for your ' + name + '</h2>' + why(rows) + '<h3>General advice</h3><p>' + TEXT[path] + '</p>' + erase + who + (pick.supportUrl ? '<h3>Official manufacturer links</h3>' : '') + '<p>' + link(pick.supportUrl, esc(a.brand) + ' service and support') + '</p>' +
+    '<button type="button" class="btn btn-primary" data-action="find" data-for="' + path + '">' + (path === 'repair' || path === 'recycle' ? 'Find a Service for My Device' : 'Open guidance for my device') + '</button><p>ReLoop does not book or contact any provider.</p>' + parts(a) + '</div>';
 }
-window.ReLoopFlow = { brand: brand, model: model, next: next };
+window.ReLoopFlow = { pin: function () { return myPin; }, brand: brand, model: model, next: next };
 })();

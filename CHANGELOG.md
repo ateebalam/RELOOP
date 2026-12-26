@@ -9,3 +9,8 @@
 - All provider records are pending verification. No confirmed accepted devices.
 - No repair shop, resale or donation listings.
 - Decision rules are design assumptions, not validated.
+
+## Phase 2.1
+- Each pathway opens its own tab with device and PIN prefilled; refurbishers separated from repair.
+- Pending listings stay under Pending when a device is selected.
+- Model information status, JSON format checks, failing tests exit non-zero.

@@ -1,7 +1,8 @@
 /* ReLoop: Delhi service provider directory. Data lives in data/*.json. */
 (function () {
 'use strict';
-var TABS = { recycler: ['Recyclers & Dismantlers', ['recycler', 'dismantler']], collection: ['Find a Collection Centre', ['collection-centre']], repair: ['Find a Repair Centre', ['repair-authorised', 'repair-independent', 'refurbisher']] };
+var TABS = { recycler: ['Recyclers & Dismantlers', ['recycler', 'dismantler']], collection: ['Find a Collection Centre', ['collection-centre']], repair: ['Find a Repair Centre', ['repair-authorised', 'repair-independent']], refurb: ['Refurbishment & Reuse', ['refurbisher']], resale: ['Resale guidance', []], donate: ['Donation guidance', []] };
+var GUIDE = { refurb: 'Reuse it only if the battery is healthy. A refurbisher may assess or restore it; call to ask.', resale: 'Back up, sign out and erase before selling. State the model and faults honestly. Never share passwords or OTPs. No resale partners are listed yet.', donate: 'Confirm the recipient needs a working device. Back up, sign out and erase it first. No donation organisations are listed yet.' };
 var DEVICES = { phone: 'Smartphone', laptop: 'Laptop', tablet: 'Tablet', audio: 'Earphones & headphones', watch: 'Smartwatch & band', charger: 'Chargers & cables' };
 var ACT = { collection: 'Collection', dismantling: 'Dismantling', refurbishing: 'Refurbishing', recycling: 'Recycling', repair: 'Repair' };
 var tab = 'recycler', f = { area: '', pin: '', name: '', device: '', service: '', status: '' }, data = null, failed = false, loading = false, ctx = null;
@@ -15,6 +16,7 @@ function load() {
   Promise.all(['recyclers', 'collection-centres', 'companies', 'repair-centres'].map(function (n) {
     return fetch('data/' + n + '.json').then(function (r) { if (!r.ok) throw new Error(n); return r.json(); });
   })).then(function (d) {
+    if (!d.slice(0, 3).every(Array.isArray) || !d[3] || !Array.isArray(d[3].providers) || !Array.isArray(d[3].officialLocators)) throw new Error('format');
     data = { list: d[0].concat(d[1], d[2], d[3].providers).filter(function (p) { return p && typeof p.name === 'string' && typeof p.category === 'string'; }).filter(function (p, i, all) { return all.findIndex(function (q) { return q.id === p.id; }) === i; }), locators: d[3].officialLocators };
   }).catch(function () { failed = true; }).then(function () { loading = false; draw(); });
 }
@@ -37,7 +39,7 @@ function draw() {
   if (!data) { box.innerHTML = '<p>Loading directory data…</p>'; return; }
   var rows = data.list.filter(function (p) {
     var dev = p.acceptedDevices || [];
-    return p.visibility === 'public' && TABS[tab][1].indexOf(p.category) >= 0 && has([p.address, p.collectionAddress, p.city].join(' '), f.area) && has([p.pincode, p.collectionAddress].join(' '), f.pin) && (!f.service || (p.services || []).indexOf(f.service) >= 0) && has(p.name, f.name) && (!f.status || p.registrationStatus === f.status) && (!f.device || !dev.length || dev.indexOf(f.device) >= 0);
+    return p.visibility === 'public' && TABS[tab][1].indexOf(p.category) >= 0 && has([p.address, p.collectionAddress, p.city].join(' '), f.area) && has([p.pincode, p.collectionAddress].join(' '), f.pin.length === 6 ? f.pin.slice(0, 3) : f.pin) && (!f.service || (p.services || []).indexOf(f.service) >= 0) && has(p.name, f.name) && (!f.status || p.registrationStatus === f.status) && (!f.device || !dev.length || dev.indexOf(f.device) >= 0);
   });
   var ver = rows.filter(function (p) { return p.registrationStatus === 'verified' && !stale(p); });
   var old = rows.filter(stale);
@@ -52,21 +54,16 @@ function draw() {
     var own = ctx && ctx.brand && loc.filter(function (l) { return l.brand.toLowerCase() === ctx.brand.toLowerCase(); });
     if (own && own.length) loc = own;
   }
-  var html = '<p role="status"><b>Search complete:</b> ' + ver.length + ' verified, ' + pend.length + ' pending' + (tab === 'repair' ? ', ' + loc.length + ' official locator(s)' : '') + '.</p>';
+  var html = '<p role="status"><b>Search complete (local ReLoop database):</b> ' + ver.length + ' verified, ' + pend.length + ' pending' + (tab === 'repair' ? ', ' + loc.length + ' official locator(s)' : '') + '.</p>';
   var vh = ver.length ? '<h2>Verified providers</h2>' + grid(ver) : '';
   var ph = pend.length ? '<h2>Pending verification</h2><p>Awaiting verification: contact and registration details not independently confirmed. Call before you visit.</p>' + grid(pend) : '';
-  if (f.device) {
-    var sure = function (p) { return (p.acceptedDevices || []).indexOf(f.device) >= 0; };
-    var yes = rows.filter(sure), maybe = rows.filter(function (p) { return !sure(p) && /^(verified|pending-verification)$/.test(p.registrationStatus); });
-    vh = '<h2>Confirmed to accept this device</h2>' + (yes.length ? grid(yes) : '<div class="card">None confirmed yet.</div>');
-    ph = maybe.length ? '<h2>Compatibility unknown</h2><p>Call to ask before you go. Check each card’s verification status.</p>' + grid(maybe) : '';
-  }
-  if (old.length) ph += '<h2>Verification required or outdated</h2>' + grid(old);
-  html += '<details class="dirnote"><summary>What do the statuses mean?</summary><p><b>Verified:</b> checked against an official source in the past year. <b>Pending:</b> taken from a published list but not yet confirmed. <b>Verification required:</b> expired, or last checked over a year ago.</p></details>';
+  if (old.length) ph += '<h2>Expired verification</h2>' + grid(old);
+  html += '<details class="dirnote"><summary>What do the statuses mean?</summary><p><b>Verified:</b> checked against an official source in the past year. <b>Pending:</b> taken from a published list but not yet confirmed. <b>Expired verification:</b> expired, or last checked over a year ago.</p></details>';
   html += vh + ph;
   if (loc.length) html += '<h2>Official manufacturer service locators</h2><p>Search your area or PIN code on the maker’s own site.</p><p class="plinks">' + loc.map(function (l) { return link(l.url, esc(l.brand)); }).join('') + '</p>';
   if (!rows.length && !loc.length) html += '<h2>No matching results</h2><p>Clear the filters or try another tab.</p>';
   html += '<h2>Official information</h2><p class="plinks">' + link('https://eprewaste.cpcb.gov.in/', 'CPCB portal') + link('https://dpcc.delhi.gov.in/dpcc/e-wastes', 'DPCC e-waste page') + '</p>';
+  if (GUIDE[tab]) html = '<div class="card"><p>' + GUIDE[tab] + '</p></div>' + (tab === 'refurb' ? html : '');
   box.innerHTML = html;
 }
 function field(key, label) { return '<label>' + label + '<input type="search" data-f="' + key + '" value="' + esc(f[key]) + '"></label>'; }
@@ -82,6 +79,12 @@ document.addEventListener('click', function (e) {
   var x = e.target.closest('[data-dact]');
   if (!x) return;
   if (x.getAttribute('data-dact') === 'clear') { f = { area: '', pin: '', name: '', device: '', service: '', status: '' }; ctx = null; document.querySelectorAll('[data-f]').forEach(function (i) { i.value = ''; }); }
+  if (x.getAttribute('data-dact') === 'search' && data) {
+    var box = document.getElementById('dir-results');
+    box.innerHTML = '<p role="status">Searching the local provider database…</p>';
+    requestAnimationFrame(draw);
+    return;
+  }
   load(); draw();
 });
 document.addEventListener('click', function (e) {
@@ -91,5 +94,9 @@ document.addEventListener('click', function (e) {
   document.querySelectorAll('[data-dtab]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
   draw();
 });
-window.ReLoopDirectory = { prefill: function (path, a) { tab = path === 'repair' ? 'repair' : 'collection'; ctx = { device: a.device, brand: a.brand === 'Other' || a.brand === "I don't know" ? '' : a.brand, model: /^(I don|My model)/.test(a.model || '') ? '' : a.model }; f.device = a.device; f.name = ''; }, view: view, mount: function () { load(); draw(); } };
+window.ReLoopDirectory = { prefill: function (path, a, pin) {
+  tab = { repair: 'repair', recycle: 'recycler', reuse: 'refurb', resell: 'resale', donate: 'donate' }[path] || 'recycler';
+  ctx = { device: a.device, brand: /^(Other|I don)/.test(a.brand || '') ? '' : a.brand, model: /^(I don|My model)/.test(a.model || '') ? '' : a.model };
+  f = { area: '', pin: pin || '', name: '', device: a.device, service: '', status: '' };
+}, view: view, mount: function () { load(); draw(); } };
 })();

@@ -69,7 +69,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Samsung",
@@ -80,7 +81,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Samsung",
@@ -91,7 +93,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Apple",
@@ -102,7 +105,8 @@
    "eraseUrl": "https://support.apple.com/ml-in/108931",
    "instructions": "Settings, General, Transfer or Reset, Erase All Content and Settings.",
    "sourceUrl": "https://support.apple.com/ml-in/108931",
-   "lastVerified": "2026-12-26"
+   "lastVerified": "2026-12-26",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Apple",
@@ -113,7 +117,8 @@
    "eraseUrl": "https://support.apple.com/ml-in/108931",
    "instructions": "Settings, General, Transfer or Reset, Erase All Content and Settings.",
    "sourceUrl": "https://support.apple.com/ml-in/108931",
-   "lastVerified": "2026-12-26"
+   "lastVerified": "2026-12-26",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Apple",
@@ -124,7 +129,8 @@
    "eraseUrl": "https://support.apple.com/ml-in/108931",
    "instructions": "Settings, General, Transfer or Reset, Erase All Content and Settings.",
    "sourceUrl": "https://support.apple.com/ml-in/108931",
-   "lastVerified": "2026-12-26"
+   "lastVerified": "2026-12-26",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Apple",
@@ -135,7 +141,8 @@
    "eraseUrl": "https://support.apple.com/ml-in/108931",
    "instructions": "Settings, General, Transfer or Reset, Erase All Content and Settings.",
    "sourceUrl": "https://support.apple.com/ml-in/108931",
-   "lastVerified": "2026-12-26"
+   "lastVerified": "2026-12-26",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Apple",
@@ -146,7 +153,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Xiaomi",
@@ -157,7 +165,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Redmi",
@@ -168,7 +177,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Vivo",
@@ -179,7 +189,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "OnePlus",
@@ -190,7 +201,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Google Pixel",
@@ -201,7 +213,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Dell",
@@ -212,7 +225,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "HP",
@@ -223,7 +237,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Lenovo",
@@ -234,7 +249,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Samsung",
@@ -245,7 +261,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Samsung",
@@ -256,7 +273,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Samsung",
@@ -267,7 +285,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Samsung",
@@ -278,7 +297,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Samsung",
@@ -289,7 +309,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Samsung",
@@ -300,7 +321,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Samsung",
@@ -311,7 +333,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Samsung",
@@ -322,7 +345,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Samsung",
@@ -333,7 +357,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Samsung",
@@ -344,7 +369,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Apple",
@@ -355,7 +381,8 @@
    "eraseUrl": "https://support.apple.com/ml-in/108931",
    "instructions": "Settings, General, Transfer or Reset, Erase All Content and Settings.",
    "sourceUrl": "https://support.apple.com/ml-in/108931",
-   "lastVerified": "2026-12-26"
+   "lastVerified": "2026-12-26",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Apple",
@@ -366,7 +393,8 @@
    "eraseUrl": "https://support.apple.com/ml-in/108931",
    "instructions": "Settings, General, Transfer or Reset, Erase All Content and Settings.",
    "sourceUrl": "https://support.apple.com/ml-in/108931",
-   "lastVerified": "2026-12-26"
+   "lastVerified": "2026-12-26",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Apple",
@@ -377,7 +405,8 @@
    "eraseUrl": "https://support.apple.com/ml-in/108931",
    "instructions": "Settings, General, Transfer or Reset, Erase All Content and Settings.",
    "sourceUrl": "https://support.apple.com/ml-in/108931",
-   "lastVerified": "2026-12-26"
+   "lastVerified": "2026-12-26",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Apple",
@@ -388,7 +417,8 @@
    "eraseUrl": "https://support.apple.com/ml-in/108931",
    "instructions": "Settings, General, Transfer or Reset, Erase All Content and Settings.",
    "sourceUrl": "https://support.apple.com/ml-in/108931",
-   "lastVerified": "2026-12-26"
+   "lastVerified": "2026-12-26",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Apple",
@@ -399,7 +429,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Apple",
@@ -410,7 +441,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Apple",
@@ -421,7 +453,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Apple",
@@ -432,7 +465,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Xiaomi",
@@ -443,7 +477,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Xiaomi",
@@ -454,7 +489,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Redmi",
@@ -465,7 +501,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Redmi",
@@ -476,7 +513,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Redmi",
@@ -487,7 +525,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Vivo",
@@ -498,7 +537,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Vivo",
@@ -509,7 +549,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Vivo",
@@ -520,7 +561,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Oppo",
@@ -531,7 +573,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Oppo",
@@ -542,7 +585,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Oppo",
@@ -553,7 +597,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "OnePlus",
@@ -564,7 +609,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "OnePlus",
@@ -575,7 +621,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "OnePlus",
@@ -586,7 +633,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Google Pixel",
@@ -597,7 +645,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Google Pixel",
@@ -608,7 +657,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Google Pixel",
@@ -619,7 +669,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Dell",
@@ -630,7 +681,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Dell",
@@ -641,7 +693,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "Dell",
@@ -652,7 +705,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Manufacturer-level information only"
   },
   {
    "manufacturer": "HP",
@@ -663,7 +717,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "HP",
@@ -674,7 +729,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "HP",
@@ -685,7 +741,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Lenovo",
@@ -696,7 +753,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Lenovo",
@@ -707,7 +765,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Lenovo",
@@ -718,7 +777,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Asus",
@@ -729,7 +789,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Asus",
@@ -740,7 +801,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   },
   {
    "manufacturer": "Asus",
@@ -751,7 +813,8 @@
    "eraseUrl": "",
    "instructions": "",
    "sourceUrl": "",
-   "lastVerified": ""
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   }
  ]
 }
