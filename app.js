@@ -58,7 +58,7 @@ var COND = {}; CONDITIONS.forEach(function (c) { COND[c.id] = c; });
 
 var AGE = [['lt2', 'Under 2 years'], ['2to4', '2 to 4 years'], ['gt4', 'Over 4 years']];
 var FAULT = [['screen', 'Screen or body'], ['battery', 'Battery or charging'], ['port', 'Port or connector'], ['liquid', 'Liquid exposure'], ['unknown', 'Not sure']];
-var BATTERY = [['ok', 'No, it looks normal'], ['bad', 'Yes, it is swollen, hot or leaking'], ['unsure', 'Not sure']];
+var BATTERY = [['ok', 'No, it looks normal'], ['bad', 'Yes: swollen, overheating, leaking or a burning smell'], ['unsure', 'Not sure']];
 var DATA = [['backed', 'Yes, and it is backed up'], ['unbacked', 'Yes, not backed up yet'], ['none', 'No personal data left']];
 var PRIORITY = [['money', 'Get some money back'], ['easy', 'Lowest effort'], ['help', 'Help someone else'], ['planet', 'Keep it in use longest']];
 var LABEL = {};
@@ -175,7 +175,19 @@ function assess(a) {
   if (a.priority === 'help') { add('donate', 20, 'You want to help someone else.'); add('reuse', 5); add('resell', -5); }
   if (a.priority === 'planet') { add('repair', 12, 'Repair keeps the device and its materials in use.'); add('reuse', 10, 'Keeping it in use avoids new manufacturing.'); add('resell', 5); add('donate', 5); }
 
-  PATHS.forEach(function (p) { s[p] = Math.max(0, Math.min(100, s[p])); });
+  /* decision rules: preferences add weight, unsuitable routes are blocked */
+  var blocked = {};
+  function block(p, text) { if (!blocked[p]) blocked[p] = text; }
+  if (a.want === 'keep') { add('reuse', 30, 'You want to keep using it.'); block('resell', 'You want to keep it.'); block('donate', 'You want to keep it.'); }
+  if (a.want === 'sell') add('resell', 30, 'You are willing to sell it.');
+  if (a.want === 'give') add('donate', 35, 'You would like to donate it.');
+  if (a.fixable === 'yes') add('repair', 30, 'You expect a repair to be practical.');
+  if (a.fixable === 'no') block('repair', 'Repair is not practical according to your answer.');
+  if (a.cond === 'works_well') block('repair', 'Nothing needs repairing.');
+  if (a.cond === 'dead' || a.cond === 'damaged') ['reuse', 'resell', 'donate'].forEach(function (p) { block(p, 'The device is not usable in its current state.'); });
+  if (a.cond === 'partly') block('donate', 'A faulty device should not be donated.');
+  if (a.battery === 'bad') ['repair', 'reuse', 'resell', 'donate'].forEach(function (p) { block(p, 'The battery must be assessed by a qualified handler first.'); });
+  PATHS.forEach(function (p) { s[p] = Math.max(0, Math.min(100, s[p])); if (blocked[p]) s[p] = 0; });
   if (safety) { PATHS.forEach(function (p) { if (p !== 'recycle') { s[p] = Math.min(s[p], 60); } }); s.recycle = Math.max(s.recycle, 90); }
 
   var rows = PATHS.map(function (p, i) {
@@ -184,9 +196,9 @@ function assess(a) {
     if (safety && p === 'recycle') { label = 'Safest route'; tone = 'safe'; }
     var pos = why[p].filter(function (w) { return w.pts > 0 && w.text; }).sort(function (x, y) { return y.pts - x.pts; }).slice(0, 3);
     var neg = why[p].filter(function (w) { return w.pts < 0 && w.text; }).sort(function (x, y) { return x.pts - y.pts; }).slice(0, 2);
-    return { id: p, score: s[p], pips: Math.max(s[p] > 0 ? 1 : 0, Math.round(s[p] / 20)), label: label, tone: tone, pos: pos, neg: neg, order: i };
+    return { id: p, score: s[p], pips: Math.max(s[p] > 0 ? 1 : 0, Math.round(s[p] / 20)), label: label, tone: tone, pos: pos, neg: neg, order: i, blocked: blocked[p] || '' };
   });
-  rows.sort(function (x, y) { return y.score - x.score || x.order - y.order; });
+  rows.sort(function (x, y) { return !!x.blocked - !!y.blocked || y.score - x.score || x.order - y.order; });
   return { rows: rows, safety: safety, unsure: DEV[d].battery && a.battery === 'unsure' };
 }
 
@@ -197,6 +209,8 @@ function questionsFor(a) {
   if (a.cond === 'partly' || a.cond === 'dead' || a.cond === 'damaged') { q.push({ id: 'fault', label: 'What seems to be the main problem?', opts: FAULT }); }
   if (d.battery) { q.push({ id: 'battery', label: 'Is the battery swollen, very hot or leaking?', help: d.id === 'audio' ? 'Answer "No" if your earphones are wired.' : 'A bulging case or a gap in the screen can be a sign.', opts: BATTERY }); }
   if (d.data) { q.push({ id: 'data', label: 'Does it still hold your personal data?', help: 'Photos, messages, logins and saved files all count.', opts: DATA }); }
+  if (a.cond === 'partly' || a.cond === 'dead' || a.cond === 'damaged') q.push({ id: 'fixable', label: 'Do you think it can be repaired at a sensible cost?', opts: [['yes', 'Yes, or a technician said so'], ['no', 'No, or a technician said not'], ['unsure', 'Not sure']] });
+  q.push({ id: 'want', label: 'What would you like to happen to it?', opts: [['keep', 'Keep using it'], ['sell', 'Sell it'], ['give', 'Donate it'], ['open', 'No preference']] });
   q.push({ id: 'priority', label: 'What matters most to you?', opts: PRIORITY });
   return q;
 }
@@ -310,12 +324,12 @@ var toastTimer = null;
 
 function save() {
   try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(function () { return state; }); } catch (e) {}
-  try { localStorage.setItem('reloop-demo', JSON.stringify({ v: 2, a: state.a, path: state.path, checks: state.checks })); } catch (e) {}
+  try { localStorage.setItem('reloop-demo', JSON.stringify({ v: 3, a: state.a, path: state.path, checks: state.checks, last: state.last })); } catch (e) {}
 }
 function load(d) {
   var s = d && d.a ? d : null;
   if (!s) { try { var raw = localStorage.getItem('reloop-demo'); if (raw) { s = JSON.parse(raw); } } catch (e) {} }
-  if (s && s.a) { state = { a: s.a || {}, path: s.path || null, checks: s.checks || {} }; }
+  if (s && s.a) { state = { a: s.a || {}, path: s.path || null, checks: s.checks || {}, last: s.last && s.last.a ? s.last : null }; }
   if (state.path && PATHS.indexOf(state.path) < 0) state.path = null;
   Object.keys(state.a).forEach(function (k) { if (typeof state.a[k] !== 'string') delete state.a[k]; });
   if ((state.a.device && !DEV[state.a.device]) || (state.a.cond && !COND[state.a.cond])) { state = { a: {}, path: null, checks: {} }; }
@@ -382,7 +396,7 @@ function homeView() {
     '<span class="eyebrow">' + ico('leaf') + 'E-waste decision support</span>' +
     '<h1>Give Your Old Technology a <em>New Life.</em></h1>' +
     '<p class="lead">Not sure whether to repair, reuse, resell, donate or recycle that old phone or laptop? Answer a few questions and get a clear next step, with a checklist you can act on today.</p>' +
-    '<div class="actions"><button type="button" class="btn btn-lime" data-go="device">Start assessment ' + ico('arrow') + '</button><button type="button" class="btn btn-ghost-light" data-scroll="how">How it works</button></div>' +
+    '<div class="actions"><button type="button" class="btn btn-lime" data-go="device">Start assessment ' + ico('arrow') + '</button>' + (state.last ? '<button type="button" class="btn btn-ghost-light" data-action="resume">Resume last assessment</button>' : '') + '<button type="button" class="btn btn-ghost-light" data-scroll="how">How it works</button></div>' +
     '<p class="note">' + ico('shield') + 'Takes about two minutes. Nothing is uploaded or stored on a server.</p></div>' +
     '<div class="ringbox"><span class="tag">Sample preview</span>' + ring({ dark: true, best: best, fit: fitMap }) + '</div></div></section>' +
 
@@ -452,17 +466,18 @@ function resultsView() {
   var alert = '';
   if (r.safety) alert = '<div class="alert danger" role="alert">' + ico('alert') + '<div><b>Safety first: handle the battery with care</b>A swollen, hot or leaking battery can catch fire. Stop charging the device, do not press or open it, keep it away from heat and take it to an authorised recycling channel.</div></div>';
   else if (r.unsure) alert = '<div class="alert warn">' + ico('battery') + '<div><b>Check the battery before you pass the device on</b>If the case is bulging or the screen is lifting, treat it as swollen and choose recycling.</div></div>';
+  if (a.fixable === 'unsure' || a.battery === 'unsure' || a.fault === 'unknown') alert += '<div class="alert warn">' + ico('info') + '<div><b>Provisional recommendation</b>Some details are unknown. A technician’s check could change it.</div></div>';
   var bestReasons = best.pos.slice(0, 3).map(function (w) { return '<li>' + ico('check') + '<span>' + esc(w.text) + '</span></li>'; }).join('');
-  var bestCard = '<div class="bestcard"><span class="lab">' + ico('leaf') + (r.safety ? 'Safest route' : 'Best fit for you') + '</span><h2>' + ico(best.id) + PATH_NAME[best.id] + '</h2><p class="sum">' + PATH_ONE[best.id] + '</p><ul>' + bestReasons + '</ul>' +
+  var bestCard = '<div class="bestcard"><span class="lab">' + ico('leaf') + (r.safety ? 'Safest route' : 'Best suitable option') + '</span><h2>' + ico(best.id) + PATH_NAME[best.id] + '</h2><p class="sum">' + PATH_ONE[best.id] + '</p><ul>' + bestReasons + '</ul>' +
     '<div class="actions"><button type="button" class="btn btn-lime" data-path="' + best.id + '">Open my ' + PATH_NAME[best.id].toLowerCase() + ' checklist ' + ico('arrow') + '</button><button type="button" class="btn btn-ghost-light" data-open="' + best.id + '">Read the details</button></div></div>';
 
-  var opts = r.rows.map(function (x, i) {
+  var opts = r.rows.slice(1).filter(function (x) { return !x.blocked; }).map(function (x, i) {
     var o = OPTIONS[x.id];
     var li = function (arr) { return arr.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join(''); };
     var posL = x.pos.map(function (w) { return '<li>' + esc(w.text) + '</li>'; }).join('');
     var negL = x.neg.map(function (w) { return '<li>' + esc(w.text) + '</li>'; }).join('');
     var pips = ''; for (var k = 1; k <= 5; k++) pips += '<i class="' + (k <= x.pips ? 'on' : '') + '"></i>';
-    return '<details class="opt' + (i === 0 ? ' top' : '') + '" id="opt-' + x.id + '"' + (i === 0 ? ' open' : '') + '><summary><span class="ib">' + ico(x.id) + '</span><span><h3>' + (i + 1) + '. ' + PATH_NAME[x.id] + '</h3><p class="one">' + PATH_ONE[x.id] + '</p></span>' +
+    return '<details class="opt' + '" id="opt-' + x.id + '"' + '><summary><span class="ib">' + ico(x.id) + '</span><span><h3>' + PATH_NAME[x.id] + '</h3><p class="one">' + PATH_ONE[x.id] + '</p></span>' +
       '<span class="fit ' + x.tone + '"><b>' + x.label + '</b><span class="pips" aria-hidden="true">' + pips + '</span></span><span class="chev">' + ico('chev') + '</span></summary>' +
       '<div class="inner"><div class="cols3"><div class="col"><h4>' + ico('check') + 'Advantages</h4><ul>' + li(o.pros) + '</ul></div><div class="col warn"><h4>' + ico('info') + 'Considerations</h4><ul>' + li(o.cons) + '</ul></div><div class="col prec"><h4>' + ico('shield') + 'Precautions</h4><ul>' + li(o.prec) + '</ul></div></div>' +
       '<div class="why"><b>Why this fit for your answers</b><ul>' + posL + negL + '</ul></div>' +
@@ -473,8 +488,9 @@ function resultsView() {
   return '<div class="page"><div class="wrap">' + stepper(6) +
     '<div class="res-head"><div><h1 tabindex="-1" data-focus>Your options</h1>' + summaryChips(a) + '</div><div><button type="button" class="btn btn-ghost btn-sm" data-go="details">Edit answers</button> <button type="button" class="btn btn-ghost btn-sm" data-action="restart">' + ico('restart') + 'Start over</button></div></div>' +
     alert + '<div class="best">' + bestCard + '<div class="loopcard">' + ring({ best: best.id, fit: fitMap }) + '<small>Brighter circles fit your answers better. Guidance, not a measurement.</small></div></div>' +
-    '<h2 style="font-size:1.5rem;margin-bottom:14px">Compare all five paths</h2><div class="optlist">' + opts + '</div>' +
-    window.ReLoopFlow.next(a, best.id, r.rows) + '<div class="disclaimer">' + ico('info') + '<p>These rankings come from simple rules built on design assumptions. ReLoop does not inspect your device, estimate its value, quote repair costs or certify any recycler. Check details with the manufacturer or a qualified technician.</p></div></div></div>';
+    window.ReLoopFlow.next(a, best.id, r.rows) +
+    (opts ? '<h2 style="font-size:1.5rem;margin:24px 0 14px">Alternative options</h2><div class="optlist">' + opts + '</div>' : '') +
+    '<details class="card"><summary>Why not the others?</summary><ul>' + r.rows.slice(1).map(function (x) { return '<li><b>' + PATH_NAME[x.id] + ':</b> ' + esc(x.blocked || (x.neg[0] && x.neg[0].text) || 'Possible, but fits your answers less well.') + '</li>'; }).join('') + '</ul></details>' + '<div class="disclaimer">' + ico('info') + '<p>These rankings come from simple rules built on design assumptions. ReLoop does not inspect your device, estimate its value, quote repair costs or certify any recycler. Check details with the manufacturer or a qualified technician.</p></div></div></div>';
 }
 
 function checklistView() {
@@ -488,7 +504,7 @@ function checklistView() {
     }).join('') + '</div></div>';
   }).join('');
   var r = assess(a);
-  var switcher = r.rows.filter(function (x) { return x.id !== path; }).map(function (x) { return '<button type="button" data-path="' + x.id + '"><span style="display:flex;gap:10px;align-items:center">' + ico(x.id) + PATH_NAME[x.id] + '</span><small>' + x.label + '</small></button>'; }).join('');
+  var switcher = r.rows.filter(function (x) { return x.id !== path && !x.blocked; }).map(function (x) { return '<button type="button" data-path="' + x.id + '"><span style="display:flex;gap:10px;align-items:center">' + ico(x.id) + PATH_NAME[x.id] + '</span><small>' + x.label + '</small></button>'; }).join('');
   var helpLinks = {};
   S.forEach(function (s) { s.items.forEach(function (it) { (it.links || []).forEach(function (k) { helpLinks[k] = true; }); }); });
   var linkHtml = Object.keys(helpLinks).map(function (k) { return '<li>' + ico('ext') + '<a href="' + LINKS[k].u + '" target="_blank" rel="noopener">' + esc(LINKS[k].t) + '</a></li>'; }).join('');
@@ -617,7 +633,8 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-open')) { var d = document.getElementById('opt-' + t.getAttribute('data-open')); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
   if (t.hasAttribute('data-scroll')) { e.preventDefault(); var el = document.getElementById(t.getAttribute('data-scroll')); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (t.hasAttribute('data-tab')) { learnTab = t.getAttribute('data-tab'); render(); return; }
-  if (t.getAttribute('data-action') === 'restart') { state = { a: {}, path: null, checks: {} }; save(); go('device'); return; }
+  if (t.getAttribute('data-action') === 'restart') { state = { a: {}, path: null, checks: {}, last: state.last }; save(); go('device'); return; }
+  if (t.getAttribute('data-action') === 'resume' && state.last) { state.a = Object.assign({}, state.last.a); state.path = state.last.path; state.checks = state.last.checks || {}; save(); go(state.path ? 'checklist' : 'results'); return; }
   if (t.getAttribute('data-action') === 'find') { window.ReLoopDirectory.prefill(t.getAttribute('data-for'), state.a); go('directory'); return; }
   if (t.getAttribute('data-action') === 'model') { state.a.model = t.getAttribute('data-value'); save(); go('condition'); return; }
   if (t.getAttribute('data-action') === 'copy') { copyChecklist(); return; }
@@ -628,7 +645,7 @@ document.addEventListener('change', function (e) {
     var n = el.name, v = el.value;
     state.a[n] = v;
     if (n === 'brand') { delete state.a.model; }
-    if (n === 'device') { delete state.a.brand; delete state.a.model; delete state.a.battery; delete state.a.data; delete state.a.fault; }
+    if (n === 'device') { state.checks = {}; delete state.a.fixable; delete state.a.brand; delete state.a.model; delete state.a.battery; delete state.a.data; delete state.a.fault; }
     if (n === 'cond') { delete state.a.fault; }
     save();
     var next = document.getElementById('next');
@@ -642,7 +659,11 @@ window.addEventListener('hashchange', function () { view = parseHash(); window._
 /* ---------- boot ---------- */
 function start(data) {
   load(data);
+  if (state.a.device) state.last = { a: state.a, path: state.path, checks: state.checks };
+  state.a = {}; state.path = null; save();
   view = parseHash();
+  var nav = window.performance && performance.getEntriesByType('navigation')[0];
+  if ((nav && nav.type === 'reload') || ['learn', 'about', 'directory'].indexOf(view) < 0) { view = 'home'; try { history.replaceState(null, '', '#home'); } catch (e) {} }
   render();
   window.__navigated = true;
 }

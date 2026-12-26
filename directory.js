@@ -4,7 +4,7 @@
 var TABS = { recycler: ['Recyclers & Dismantlers', ['recycler', 'dismantler']], collection: ['Find a Collection Centre', ['collection-centre']], repair: ['Find a Repair Centre', ['repair-authorised', 'repair-independent', 'refurbisher']] };
 var DEVICES = { phone: 'Smartphone', laptop: 'Laptop', tablet: 'Tablet', audio: 'Earphones & headphones', watch: 'Smartwatch & band', charger: 'Chargers & cables' };
 var ACT = { collection: 'Collection', dismantling: 'Dismantling', refurbishing: 'Refurbishing', recycling: 'Recycling', repair: 'Repair' };
-var tab = 'recycler', f = { area: '', pin: '', name: '', device: '', service: '' }, data = null, failed = false, loading = false, ctx = null;
+var tab = 'recycler', f = { area: '', pin: '', name: '', device: '', service: '', status: '' }, data = null, failed = false, loading = false, ctx = null;
 function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function web(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
 function link(u, t) { return web(u) ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + t + '</a>' : ''; }
@@ -15,7 +15,7 @@ function load() {
   Promise.all(['recyclers', 'collection-centres', 'companies', 'repair-centres'].map(function (n) {
     return fetch('data/' + n + '.json').then(function (r) { if (!r.ok) throw new Error(n); return r.json(); });
   })).then(function (d) {
-    data = { list: d[0].concat(d[1], d[2], d[3].providers).filter(function (p) { return p && typeof p.name === 'string' && typeof p.category === 'string'; }), locators: d[3].officialLocators };
+    data = { list: d[0].concat(d[1], d[2], d[3].providers).filter(function (p) { return p && typeof p.name === 'string' && typeof p.category === 'string'; }).filter(function (p, i, all) { return all.findIndex(function (q) { return q.id === p.id; }) === i; }), locators: d[3].officialLocators };
   }).catch(function () { failed = true; }).then(function () { loading = false; draw(); });
 }
 function stale(p) { return p.registrationStatus === 'expired' || (p.registrationStatus === 'verified' && !(Date.now() - Date.parse(p.lastVerified) < 365 * 864e5)); }
@@ -37,7 +37,7 @@ function draw() {
   if (!data) { box.innerHTML = '<p>Loading directory data…</p>'; return; }
   var rows = data.list.filter(function (p) {
     var dev = p.acceptedDevices || [];
-    return p.visibility === 'public' && TABS[tab][1].indexOf(p.category) >= 0 && has([p.address, p.collectionAddress, p.city].join(' '), f.area) && has([p.pincode, p.collectionAddress].join(' '), f.pin) && (!f.service || (p.services || []).indexOf(f.service) >= 0) && has(p.name, f.name) && (!f.device || !dev.length || dev.indexOf(f.device) >= 0);
+    return p.visibility === 'public' && TABS[tab][1].indexOf(p.category) >= 0 && has([p.address, p.collectionAddress, p.city].join(' '), f.area) && has([p.pincode, p.collectionAddress].join(' '), f.pin) && (!f.service || (p.services || []).indexOf(f.service) >= 0) && has(p.name, f.name) && (!f.status || p.registrationStatus === f.status) && (!f.device || !dev.length || dev.indexOf(f.device) >= 0);
   });
   var ver = rows.filter(function (p) { return p.registrationStatus === 'verified' && !stale(p); });
   var old = rows.filter(stale);
@@ -74,14 +74,14 @@ function view() {
   var tabs = Object.keys(TABS).map(function (k) { return '<button type="button" data-dtab="' + k + '" aria-pressed="' + (k === tab) + '">' + TABS[k][0] + '</button>'; }).join('');
   var opts = Object.keys(DEVICES).map(function (k) { return '<option value="' + k + '"' + (f.device === k ? ' selected' : '') + '>' + DEVICES[k] + '</option>'; }).join('');
   return '<div class="page"><div class="wrap"><span class="kicker">Delhi directory</span><h1 tabindex="-1" data-focus>Find a Service</h1><p class="dirnote">Collection and dismantling locations are not recycling plants. Confirm details with the provider before you visit.</p>' +
-    (ctx ? '<p class="dirnote">Options for your ' + esc([ctx.brand, ctx.model, DEVICES[ctx.device]].filter(Boolean).join(' ')) + '.</p>' : '') + '<div class="tabs">' + tabs + '</div><div class="filters">' + field('area', 'Area') + field('pin', 'PIN code') + field('name', 'Provider name') + '<label>Device category<select data-f="device"><option value="">All devices</option>' + opts + '</select></label><label>Service<select data-f="service"><option value="">All services</option>' + Object.keys(ACT).map(function (k) { return '<option value="' + k + '"' + (f.service === k ? ' selected' : '') + '>' + ACT[k] + '</option>'; }).join('') + '</select></label></div><p class="plinks"><button type="button" class="btn btn-primary" id="dir-go" data-dact="search">Search</button><button type="button" class="btn btn-ghost" data-dact="clear">Clear filters</button></p><div id="dir-results"></div></div></div>';
+    (ctx ? '<p class="dirnote">Options for your ' + esc([ctx.brand, ctx.model, DEVICES[ctx.device]].filter(Boolean).join(' ')) + '.</p>' : '') + '<div class="tabs">' + tabs + '</div><div class="filters">' + field('area', 'Area') + field('pin', 'PIN code') + field('name', 'Provider name') + '<label>Device category<select data-f="device"><option value="">All devices</option>' + opts + '</select></label><label>Service<select data-f="service"><option value="">All services</option>' + Object.keys(ACT).map(function (k) { return '<option value="' + k + '"' + (f.service === k ? ' selected' : '') + '>' + ACT[k] + '</option>'; }).join('') + '</select></label><label>Status<select data-f="status"><option value="">Any status</option><option value="verified"' + (f.status === 'verified' ? ' selected' : '') + '>Verified</option><option value="pending-verification"' + (f.status === 'pending-verification' ? ' selected' : '') + '>Pending</option></select></label></div><p class="plinks"><button type="button" class="btn btn-primary" id="dir-go" data-dact="search">Search</button><button type="button" class="btn btn-ghost" data-dact="clear">Clear filters</button></p><div id="dir-results"></div></div></div>';
 }
 document.addEventListener('input', function (e) { var k = e.target.getAttribute('data-f'); if (k) f[k] = e.target.value; });
 document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.getAttribute('data-f')) { load(); draw(); } });
 document.addEventListener('click', function (e) {
   var x = e.target.closest('[data-dact]');
   if (!x) return;
-  if (x.getAttribute('data-dact') === 'clear') { f = { area: '', pin: '', name: '', device: '', service: '' }; ctx = null; document.querySelectorAll('[data-f]').forEach(function (i) { i.value = ''; }); }
+  if (x.getAttribute('data-dact') === 'clear') { f = { area: '', pin: '', name: '', device: '', service: '', status: '' }; ctx = null; document.querySelectorAll('[data-f]').forEach(function (i) { i.value = ''; }); }
   load(); draw();
 });
 document.addEventListener('click', function (e) {

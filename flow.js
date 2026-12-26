@@ -7,7 +7,7 @@ Promise.all(['collection-centres', 'recyclers', 'companies'].map(function (n) { 
   if (location.hash === '#results') window.dispatchEvent(new HashChangeEvent('hashchange'));
 }).catch(function () {});
 fetch('data/devices.json').then(function (r) { return r.json(); }).then(function (d) {
-  db = d;
+  db = { brands: (d && d.brands) || {}, models: (d && Array.isArray(d.models) ? d.models : []).filter(function (m) { return m && typeof m.model === 'string' && typeof m.manufacturer === 'string'; }) };
   if (/^#(brand|model|results)$/.test(location.hash)) window.dispatchEvent(new HashChangeEvent('hashchange'));
 }).catch(function () {});
 function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
@@ -65,23 +65,21 @@ document.addEventListener('input', function (e) {
 });
 function why(rows) {
   if (!rows || rows.length < 2) return '';
-  var second = rows[1], con = second.neg[0];
-  return '<p><b>Why the top option leads:</b> it scores ' + rows[0].score + ' against ' + second.score + ' for the next one.' + (con ? ' ' + esc(con.text) : '') + ' These are rule-based suitability scores, not scientific measurements.</p>';
+  return '<p>Chosen from your condition, safety, repair and preference answers. This is a rule-based estimate, not a scientific measurement.</p>';
 }
 function next(a, path, rows) {
   window.ReLoopFlow.answers = a;
   var name = esc([a.brand, a.model].filter(function (v) { return v && !/^(Other|I don|My model)/.test(v); }).join(' ') || 'device');
   var mine = db.models.filter(function (m) { return m.manufacturer === a.brand && m.category === a.device; });
-  var exact = mine.filter(function (m) { return m.model === a.model; })[0];
+  var exact = mine.filter(function (m) { return m.model.toLowerCase() === String(a.model || '').trim().toLowerCase(); })[0];
   var pick = exact || { supportUrl: (mine[0] || {}).supportUrl, eraseUrl: a.brand === 'Apple' && /phone|tablet/.test(a.device) ? (mine[0] || {}).eraseUrl : '' };
   var link = function (u, t) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + t + '</a> ' : ''; };
   var erase = a.cond === 'dead' ? '<p><b>Your data may still be on this device.</b> It cannot be factory reset without power. Consider repair, data recovery, professional sanitisation or storage destruction.</p>'
     : (path === 'resell' || path === 'donate' || path === 'recycle') && pick.eraseUrl ? '<p>' + link(pick.eraseUrl, 'Official ' + esc(a.brand) + ' erase instructions') + '</p>' : '';
   var who = path === 'recycle' ? '<h3>Where you can take your ' + name + '</h3><label for="my-pin">Your PIN code (shows the same first three digits; not a distance)</label><input id="my-pin" class="modelbox" inputmode="numeric" maxlength="6" value="' + myPin + '"><div id="places">' + places(a) + '</div>'
     : path === 'repair' ? '<h3>Where to repair your ' + name + '</h3><p>Use the maker’s official locator. No repair shops are listed in ReLoop yet.</p>' : '';
-  var other = '<h3>Other routes for your ' + name + '</h3><p><b>Resell:</b> ' + (a.cond === 'dead' ? 'Sell only as faulty or for parts, and say so.' : 'State the exact model, storage and faults, and compare several offers.') + '</p><p><b>Reuse:</b> ' + (a.battery === 'bad' ? 'Not advised with a damaged battery.' : a.cond === 'dead' ? 'Needs repair first.' : TEXT.reuse) + '</p><p><b>Recycle:</b> ' + TEXT.recycle + '</p>';
   return '<div class="card nextsteps"><h2>Next steps for your ' + name + '</h2>' + why(rows) + '<p>' + TEXT[path] + '</p>' + erase + who + '<p>' + link(pick.supportUrl, esc(a.brand) + ' service and support') + '</p>' +
-    (path === 'repair' || path === 'recycle' ? '<button type="button" class="btn btn-primary" data-action="find" data-for="' + path + '">Find a Service for My Device</button>' : '') + other + parts(a) + '</div>';
+    (path === 'repair' || path === 'recycle' ? '<button type="button" class="btn btn-primary" data-action="find" data-for="' + path + '">Find a Service for My Device</button>' : '') + parts(a) + '</div>';
 }
 window.ReLoopFlow = { brand: brand, model: model, next: next };
 })();
