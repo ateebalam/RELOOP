@@ -1,0 +1,313 @@
+[
+ {
+  "brand": "Samsung",
+  "parentCompany": null,
+  "website": "https://www.samsung.com/in/",
+  "supportUrl": "https://www.samsung.com/in/support/service-center/",
+  "serviceLocatorUrl": "https://servicecenter.samsungdigitalservicecenter.com/location/delhi",
+  "warrantyUrl": null,
+  "delhiLocatorUrl": "https://servicecenter.samsungdigitalservicecenter.com/location/delhi",
+  "categories": [
+   "smartphones",
+   "tablets",
+   "smartwatches",
+   "earbuds",
+   "monitors"
+  ],
+  "indiaAvailability": "yes",
+  "sourceUrl": "https://www.samsung.com/in/support/service-center/",
+  "lastVerified": "2026-12-26",
+  "confidence": "high",
+  "verificationNotes": "Categories reflect the brand's product range and were not confirmed against the locator. A separate CE locator exists for appliances and electronics.",
+  "id": "brand-samsung"
+ },
+ {
+  "brand": "Apple",
+  "parentCompany": null,
+  "website": "https://www.apple.com/in/",
+  "supportUrl": "https://images.apple.com/in/contact/",
+  "serviceLocatorUrl": "https://locate.apple.com/in/en/",
+  "warrantyUrl": null,
+  "delhiLocatorUrl": null,
+  "categories": [
+   "smartphones",
+   "laptops",
+   "tablets",
+   "smartwatches",
+   "earbuds"
+  ],
+  "indiaAvailability": "yes",
+  "sourceUrl": "https://locate.apple.com/in/en/",
+  "lastVerified": "2026-12-26",
+  "confidence": "high",
+  "verificationNotes": "A single locator that searches by location. Delhi NCR providers still need extracting.",
+  "id": "brand-apple"
+ },
+ {
+  "brand": "Dell",
+  "parentCompany": null,
+  "website": "https://www.dell.com/en-in",
+  "supportUrl": "https://www.dell.com/en-in/lp/dt/contact-us",
+  "serviceLocatorUrl": "https://www.dell.com/support/home/en-in/servicecenter",
+  "warrantyUrl": null,
+  "delhiLocatorUrl": null,
+  "categories": [
+   "laptops",
+   "monitors"
+  ],
+  "indiaAvailability": "yes",
+  "sourceUrl": "https://www.dell.com/support/home/en-in/servicecenter",
+  "lastVerified": "2026-12-26",
+  "confidence": "high",
+  "verificationNotes": "The page advises booking an appointment before visiting.",
+  "id": "brand-dell"
+ },
+ {
+  "brand": "HP",
+  "parentCompany": null,
+  "website": null,
+  "supportUrl": "https://support.hp.com/in-en/help/service-center",
+  "serviceLocatorUrl": "https://support.hp.com/in-en/help/service-center",
+  "warrantyUrl": null,
+  "delhiLocatorUrl": null,
+  "categories": [
+   "laptops",
+   "monitors",
+   "printers"
+  ],
+  "indiaAvailability": "yes",
+  "sourceUrl": "https://support.hp.com/in-en/help/service-center",
+  "additionalSourceUrls": [
+   "https://www.hpconnect.in/experience-centers"
+  ],
+  "lastVerified": "2026-12-26",
+  "confidence": "high",
+  "verificationNotes": "HP Connect is a separate experience-centre network and may not equal an authorised service centre.",
+  "id": "brand-hp"
+ },
+ {
+  "brand": "Lenovo",
+  "parentCompany": null,
+  "website": null,
+  "supportUrl": "https://support.lenovo.com/in/en/lenovo-service-provider/",
+  "serviceLocatorUrl": "https://support.lenovo.com/in/en/lenovo-service-provider/",
+  "warrantyUrl": null,
+  "delhiLocatorUrl": "https://locate.lenovo.com/in/en/stores?city=New%20Delhi",
+  "categories": [
+   "laptops",
+   "tablets"
+  ],
+  "indiaAvailability": "yes",
+  "sourceUrl": "https://support.lenovo.com/in/en/lenovo-service-provider/",
+  "lastVerified": "2026-12-26",
+  "confidence": "medium",
+  "verificationNotes": "The Delhi link lists stores, not necessarily service centres.",
+  "id": "brand-lenovo"
+ },
+ {
+  "brand": "Xiaomi (incl. Redmi, POCO)",
+  "parentCompany": null,
+  "website": "https://www.mi.com/in/",
+  "supportUrl": "https://www.mi.com/in/service/index.html",
+  "serviceLocatorUrl": "https://www.mi.com/in/service/service-center/",
+  "warrantyUrl": null,
+  "delhiLocatorUrl": null,
+  "categories": [
+   "smartphones",
+   "tablets",
+   "smartwatches"
+  ],
+  "indiaAvailability": "yes",
+  "sourceUrl": "https://www.mi.com/in/service/service-center/",
+  "lastVerified": "2026-12-26",
+  "confidence": "medium",
+  "verificationNotes": "Redmi and POCO are treated under Xiaomi support here, not confirmed per sub-brand. A third-party site claims 16 Delhi locations, unverified.",
+  "id": "brand-xiaomi-incl-redmi-poco"
+ },
+ {
+  "brand": "OnePlus",
+  "parentCompany": null,
+  "website": "https://www.oneplus.in/",
+  "supportUrl": "https://www.oneplus.in/support/service-center?from=foot",
+  "serviceLocatorUrl": "https://www.oneplus.in/experience-service-centers",
+  "warrantyUrl": null,
+  "delhiLocatorUrl": null,
+  "categories": [
+   "smartphones",
+   "earbuds",
+   "tablets"
+  ],
+  "indiaAvailability": "yes",
+  "sourceUrl": "https://www.oneplus.in/support/service-center?from=foot",
+  "lastVerified": "2026-12-26",
+  "confidence": "medium",
+  "verificationNotes": "The locator page loads dynamically, so Delhi centres were not extracted.",
+  "id": "brand-oneplus"
+ },
+ {
+  "brand": "vivo (and iQOO)",
+  "parentCompany": null,
+  "website": "https://www.vivo.com/in",
+  "supportUrl": "https://www.vivo.com/in/support",
+  "serviceLocatorUrl": "https://www.vivo.com/in/support/service-center",
+  "warrantyUrl": "https://www.vivo.com/in/about-vivo/after-service-policy",
+  "delhiLocatorUrl": null,
+  "categories": [
+   "smartphones"
+  ],
+  "indiaAvailability": "yes",
+  "phone": "1800-208-3388 (24x7), 1800-102-3388 (24x7), 1800-208-4488 (X-series only)",
+  "whatsapp": "9289643388",
+  "sourceUrl": "https://www.vivo.com/in/support/service-center",
+  "additionalSourceUrls": [
+   "https://www.vivo.com/in/content/find-vivo-iqoo-authorised-service-center-near-me",
+   "https://www.vivo.com/in/activity/service"
+  ],
+  "lastVerified": "2026-12-26",
+  "confidence": "high",
+  "verificationNotes": "vivo's guide says the same locator finds both vivo and iQOO authorised centres. It also offers appointment and doorstep pickup booking by phone. Its e-waste partner is Karo Sambhav.",
+  "id": "brand-vivo-and-iqoo"
+ },
+ {
+  "brand": "Google Pixel",
+  "parentCompany": "Google",
+  "website": "https://store.google.com/in/",
+  "supportUrl": "https://support.google.com/pixelphone/answer/7173456?hl=en-IN",
+  "serviceLocatorUrl": "https://support.google.com/pixelphone/answer/7173456?hl=en-IN",
+  "warrantyUrl": null,
+  "delhiLocatorUrl": "https://store.google.com/in/magazine/repaircenter?hl=en-IN",
+  "categories": [
+   "smartphones",
+   "earbuds",
+   "smartwatches"
+  ],
+  "indiaAvailability": "yes",
+  "sourceUrl": "https://store.google.com/in/magazine/repaircenter?hl=en-IN",
+  "lastVerified": "2026-12-26",
+  "confidence": "high",
+  "verificationNotes": "Google lists four exclusive repair centres, including one in Delhi, covering phones, earbuds and watches. Where no centre is nearby, repair can start online through the Google Store.",
+  "id": "brand-google-pixel"
+ },
+ {
+  "brand": "ASUS",
+  "parentCompany": null,
+  "website": "https://www.asus.com/in/",
+  "supportUrl": "https://www.asus.com/in/microsite/service-center-locator/",
+  "serviceLocatorUrl": "https://www.asus.com/in/microsite/service-center-locator/",
+  "warrantyUrl": "https://www.asus.com/in/support/warranty-status-inquiry",
+  "delhiLocatorUrl": null,
+  "categories": [
+   "laptops",
+   "monitors",
+   "networking"
+  ],
+  "indiaAvailability": "yes",
+  "phone": "1800 2090 365 (consumer)",
+  "sourceUrl": "https://www.asus.com/in/microsite/service-center-locator/",
+  "lastVerified": "2026-12-26",
+  "confidence": "medium",
+  "verificationNotes": "The locator page's sample entry contained an obviously placeholder address (Anytown, CA), so its data should not be scraped. Use the locator as a link only.",
+  "id": "brand-asus"
+ },
+ {
+  "brand": "Sony",
+  "parentCompany": null,
+  "website": "https://www.sony.co.in/",
+  "supportUrl": "https://www.sony.co.in/electronics/support/audio-video-accessories-other-av-accessories/dlc-heu30/articles/00191873",
+  "serviceLocatorUrl": "https://www.sony.co.in/electronics/support/audio-video-accessories-other-av-accessories/dlc-heu30/articles/00191873",
+  "warrantyUrl": null,
+  "delhiLocatorUrl": null,
+  "categories": [
+   "headphones",
+   "earbuds",
+   "speakers",
+   "gaming"
+  ],
+  "indiaAvailability": "yes",
+  "sourceUrl": "https://www.sony.co.in/electronics/support/audio-video-accessories-other-av-accessories/dlc-heu30/articles/00191873",
+  "lastVerified": "2026-12-26",
+  "confidence": "medium",
+  "verificationNotes": "Sony's page says its authorised centres service BRAVIA TVs, headphones, soundbars and speakers. PlayStation service coverage is not confirmed.",
+  "id": "brand-sony"
+ },
+ {
+  "brand": "boAt",
+  "parentCompany": null,
+  "website": "https://www.boat-lifestyle.com/",
+  "supportUrl": "https://support.boat-lifestyle.com/",
+  "serviceLocatorUrl": "https://www.boat-lifestyle.com/pages/service-center-list",
+  "warrantyUrl": "https://www.boat-lifestyle.com/pages/warranty",
+  "categories": [
+   "earbuds",
+   "headphones",
+   "smartwatches",
+   "speakers"
+  ],
+  "indiaAvailability": "yes",
+  "phone": "022-6918-1920 (9am-7pm, closed Sundays)",
+  "sourceUrl": "https://support.boat-lifestyle.com/",
+  "additionalSourceUrls": [
+   "https://m.media-amazon.com/images/I/51vNOnG+EfL.pdf"
+  ],
+  "lastVerified": "2026-12-26",
+  "confidence": "medium",
+  "verificationNotes": "The service-centre URL comes from a warranty summary document, not the boAt site itself, so it's unopened. The support page warns payments should go only through official channels. Warranty period is 1 year on audio accessories per that summary.",
+  "id": "brand-boat"
+ },
+ {
+  "brand": "Fire-Boltt",
+  "parentCompany": null,
+  "website": "https://www.fireboltt.com/",
+  "supportUrl": "https://www.fireboltt.com/pages/support",
+  "serviceLocatorUrl": "https://www.fireboltt.com/pages/service-center",
+  "warrantyUrl": "https://www.fireboltt.com/pages/warranty-support",
+  "categories": [
+   "smartwatches",
+   "speakers"
+  ],
+  "indiaAvailability": "yes",
+  "sourceUrl": "https://www.fireboltt.com/pages/support",
+  "lastVerified": "2026-12-26",
+  "confidence": "medium",
+  "verificationNotes": "Its policy says warranty service is repair only unless stated, and bluetooth speakers carry 12 months. The locator URL comes from an Amazon brand-contact page.",
+  "id": "brand-fire-boltt"
+ },
+ {
+  "brand": "Noise",
+  "parentCompany": null,
+  "website": null,
+  "supportUrl": "https://support.gonoise.com",
+  "serviceLocatorUrl": null,
+  "warrantyUrl": null,
+  "delhiLocatorUrl": null,
+  "categories": [
+   "smartwatches",
+   "earbuds"
+  ],
+  "indiaAvailability": "yes",
+  "sourceUrl": "https://www.moonproduct.in/insights/how-to-check-claim-boult-warranty-india/",
+  "lastVerified": "2026-12-26",
+  "confidence": "low",
+  "verificationNotes": "The support portal address comes from a third-party warranty guide, which says 1 year from invoice and 3 months on accessories. Not verified on Noise's own site.",
+  "id": "brand-noise"
+ },
+ {
+  "brand": "JBL (Harman)",
+  "parentCompany": "Harman",
+  "website": null,
+  "supportUrl": null,
+  "serviceLocatorUrl": "https://support.jbl.com/in/en/product-support/service-center-locator.html",
+  "warrantyUrl": null,
+  "categories": [
+   "speakers",
+   "headphones",
+   "earbuds"
+  ],
+  "indiaAvailability": "yes",
+  "sourceUrl": "https://www.amazon.in/gp/help/customer/display.html?nodeId=202064020",
+  "lastVerified": "2026-12-26",
+  "confidence": "low",
+  "verificationNotes": "The locator URL appears in an Amazon brand-contact page and has not been opened. The JBL support page itself was not checked.",
+  "id": "brand-jbl-harman"
+ }
+]

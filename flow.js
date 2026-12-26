@@ -2,8 +2,8 @@
 (function () {
 'use strict';
 var db = { brands: {}, models: [] }, listed = [];
-Promise.all(['collection-centres', 'recyclers', 'companies'].map(function (n) { return fetch('data/' + n + '.json').then(function (r) { return r.json(); }); })).then(function (d) {
-  listed = [].concat(d[0], d[1], d[2]).filter(function (p) { return p.visibility === 'public' && p.category !== 'refurbisher' && /^(verified|pending-verification)$/.test(p.registrationStatus); });
+Promise.all(['db/collection_centres', 'db/recyclers'].map(function (n) { return fetch('data/' + n + '.json').then(function (r) { return r.json(); }); })).then(function (d) {
+  listed = [].concat(d[0], d[1]).filter(function (p) { return /^(Delhi|Haryana|Uttar Pradesh)$/.test(p.state) && p.phone; }).filter(function (p) { return p.visibility === 'public' && p.category !== 'refurbisher' && /^(verified|pending-verification)$/.test(p.registrationStatus); });
   if (location.hash === '#results') window.dispatchEvent(new HashChangeEvent('hashchange'));
 }).catch(function () {});
 fetch('data/devices.json').then(function (r) { return r.json(); }).then(function (d) {
@@ -67,6 +67,12 @@ function why(rows) {
   if (!rows || rows.length < 2) return '';
   return '<p>Chosen from your condition, safety, repair and preference answers. This is a rule-based estimate, not a scientific measurement.</p>';
 }
+function security(a) {
+  var t = a.cond === 'dead' ? 'Inaccessible device: a factory reset cannot be confirmed, so assume your data is still on it. Ask the receiver for documented data destruction, a certificate and chain of custody. None is verified for listed providers.'
+    : a.cond === 'works_well' || a.cond === 'slow' ? 'Working device: back up, sign out of accounts, then factory reset using the maker’s official steps.'
+    : 'Damaged device: if you can still access it, back up and reset before handover. If not, use manufacturer-supported repair or ask how your data will be handled.';
+  return '<h3>Protect your data</h3><p>' + t + '</p>';
+}
 function next(a, path, rows) {
   window.ReLoopFlow.answers = a;
   var name = esc([a.brand, a.model].filter(function (v) { return v && !/^(Other|I don|My model)/.test(v); }).join(' ') || 'device');
@@ -79,7 +85,7 @@ function next(a, path, rows) {
   var who = path === 'recycle' ? '<h3>Available service providers</h3><label for="my-pin">Your PIN code (shows the same first three digits; not a distance)</label><input id="my-pin" class="modelbox" inputmode="numeric" maxlength="6" value="' + myPin + '"><div id="places">' + places(a) + '</div>'
     : path === 'repair' ? '<h3>Services not yet in the directory</h3><p>No repair shops are listed for your ' + name + '. Use the official manufacturer link below.</p><label for="my-pin">Your PIN code (optional)</label><input id="my-pin" class="modelbox" inputmode="numeric" maxlength="6" value="' + myPin + '">' : '';
   return '<div class="card nextsteps"><h2>Next steps for your ' + name + '</h2>' + why(rows) + '<h3>General advice</h3><p>' + TEXT[path] + '</p>' + erase + who + (pick.supportUrl ? '<h3>Official manufacturer links</h3>' : '') + '<p>' + link(pick.supportUrl, esc(a.brand) + ' service and support') + '</p>' +
-    '<button type="button" class="btn btn-primary" data-action="find" data-for="' + path + '">' + (path === 'repair' || path === 'recycle' ? 'Find a Service for My Device' : 'Open guidance for my device') + '</button><p>ReLoop does not book or contact any provider.</p>' + parts(a) + '</div>';
+    '<button type="button" class="btn btn-primary" data-action="find" data-for="' + path + '">' + (path === 'repair' || path === 'recycle' ? 'Find a Service for My Device' : 'Open guidance for my device') + '</button><p>ReLoop does not book or contact any provider.</p>' + security(a) + parts(a) + '</div>';
 }
 window.ReLoopFlow = { pin: function () { return myPin; }, brand: brand, model: model, next: next };
 })();

@@ -13,11 +13,11 @@ function has(a, b) { return String(a || '').toLowerCase().indexOf(b.trim().toLow
 function load() {
   if (data || loading) return;
   loading = true; failed = false;
-  Promise.all(['recyclers', 'collection-centres', 'companies', 'repair-centres'].map(function (n) {
+  Promise.all(['db/recyclers', 'db/collection_centres', 'db/refurbishers', 'db/repair_centres', 'repair-centres', 'db/brands'].map(function (n) {
     return fetch('data/' + n + '.json').then(function (r) { if (!r.ok) throw new Error(n); return r.json(); });
   })).then(function (d) {
-    if (!d.slice(0, 3).every(Array.isArray) || !d[3] || !Array.isArray(d[3].providers) || !Array.isArray(d[3].officialLocators)) throw new Error('format');
-    data = { list: d[0].concat(d[1], d[2], d[3].providers).filter(function (p) { return p && typeof p.name === 'string' && typeof p.category === 'string'; }).filter(function (p, i, all) { return all.findIndex(function (q) { return q.id === p.id; }) === i; }), locators: d[3].officialLocators };
+    if (!d.slice(0, 4).every(Array.isArray) || !d[4] || !Array.isArray(d[4].officialLocators) || !Array.isArray(d[5])) throw new Error('format');
+    data = { list: d[0].concat(d[1], d[2], d[3]).filter(function (p) { return p && typeof p.name === 'string' && typeof p.category === 'string'; }).filter(function (p, i, all) { return all.findIndex(function (q) { return q.id === p.id; }) === i; }), locators: d[4].officialLocators.concat(d[5].filter(function (b) { return b.serviceLocatorUrl && !d[4].officialLocators.some(function (l) { return b.brand.toLowerCase().indexOf(l.brand.toLowerCase()) === 0; }); }).map(function (b) { return { brand: b.brand, devices: Object.keys(DEVICES), url: b.serviceLocatorUrl }; })) };
   }).catch(function () { failed = true; }).then(function () { loading = false; draw(); });
 }
 function stale(p) { return p.registrationStatus === 'expired' || (p.registrationStatus === 'verified' && !(Date.now() - Date.parse(p.lastVerified) < 365 * 864e5)); }
@@ -28,7 +28,7 @@ function card(p) {
     (p.category === 'dismantler' ? '<p><b>Note:</b> takes devices apart. It is not a final recycling plant.</p>' : '') + line('Services', (p.services || []).map(function (x) { return ACT[x] || x; }).join(', ')) + line('Address', [p.address, p.city, p.state, p.pincode].filter(Boolean).join(', ')) +
     line('Collection address', p.collectionAddress) + line('Processing facility', p.facilityAddress) +
     line('Accepts', (p.acceptedDevices || []).map(function (d) { return DEVICES[d] || d; }).join(', ') || 'Compatibility not confirmed') +
-    (p.phone ? '<p><b>Phone' + (ok ? '' : ' (listed, not confirmed)') + ':</b> <a href="tel:' + esc(p.phone) + '">' + esc(p.phone) + '</a></p>' : line('Phone', 'Not available')) + line('Last verified', p.lastVerified || 'Not yet') +
+    (p.phone ? '<p><b>Phone' + (ok ? '' : ' (listed, not confirmed)') + ':</b> <a href="tel:' + esc(p.phone) + '">' + esc(p.phone) + '</a></p>' : line('Phone', 'Not available')) + line('Verification', String(p.verificationStatus || 'unverified').replace(/_/g, ' ') + ' (' + (p.confidence || 'low') + ' confidence)') + line('Pickup', 'Not verified, contact provider') + line('Email', p.email) + line('Note', p.verificationNotes) + line('Last verified', p.lastVerified || 'Not yet') +
     '<p class="plinks">' + link(p.website, 'Website') + link(p.sourceUrl, 'Source') + link('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + (p.collectionAddress || p.address || '')), 'Map') + '</p></article>';
 }
 function draw() {
@@ -39,7 +39,7 @@ function draw() {
   if (!data) { box.innerHTML = '<p>Loading directory data…</p>'; return; }
   var rows = data.list.filter(function (p) {
     var dev = p.acceptedDevices || [];
-    return p.visibility === 'public' && TABS[tab][1].indexOf(p.category) >= 0 && has([p.address, p.collectionAddress, p.city].join(' '), f.area) && has([p.pincode, p.collectionAddress].join(' '), f.pin.length === 6 ? f.pin.slice(0, 3) : f.pin) && (!f.service || (p.services || []).indexOf(f.service) >= 0) && has(p.name, f.name) && (!f.status || p.registrationStatus === f.status) && (!f.device || !dev.length || dev.indexOf(f.device) >= 0);
+    return p.visibility === 'public' && TABS[tab][1].indexOf(p.category) >= 0 && has([p.address, p.collectionAddress, p.city].join(' '), f.area) && has([p.pincode, p.collectionAddress].join(' '), f.pin.length === 6 ? f.pin.slice(0, 3) : f.pin) && (!f.service || (p.services || []).indexOf(f.service) >= 0) && has(p.name, f.name) && (!ctx || !ctx.brand || !p.acceptedBrands || p.acceptedBrands.indexOf(ctx.brand) >= 0) && (!f.status || p.registrationStatus === f.status) && (!f.device || !dev.length || dev.indexOf(f.device) >= 0);
   });
   var ver = rows.filter(function (p) { return p.registrationStatus === 'verified' && !stale(p); });
   var old = rows.filter(stale);
@@ -64,6 +64,7 @@ function draw() {
   if (!rows.length && !loc.length) html += '<h2>No matching results</h2><p>Clear the filters or try another tab.</p>';
   html += '<h2>Official information</h2><p class="plinks">' + link('https://eprewaste.cpcb.gov.in/', 'CPCB portal') + link('https://dpcc.delhi.gov.in/dpcc/e-wastes', 'DPCC e-waste page') + '</p>';
   if (GUIDE[tab]) html = '<div class="card"><p>' + GUIDE[tab] + '</p></div>' + (tab === 'refurb' ? html : '');
+  if (tab === 'resale') html += '<h2>Buyback services (not checked)</h2><p>Prices, model acceptance and pickup are not verified. Get a quote on their own site.</p><p class="plinks">' + link('https://www.cashify.in/', 'Cashify') + link('https://www.budli.in/', 'Budli') + '</p>';
   box.innerHTML = html;
 }
 function field(key, label) { return '<label>' + label + '<input type="search" data-f="' + key + '" value="' + esc(f[key]) + '"></label>'; }

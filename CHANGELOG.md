@@ -1,4 +1,10 @@
 # Changelog
+## 2.1 research data
+- New data/db collections built by scripts/import.py from the research files in data/raw.
+- Directory shows verification status, confidence, notes and pickup status; Samsung centres in Delhi under Repair.
+- Data security guidance by device condition; more brands and Samsung models.
+- Not done: new device categories (headphones, speakers, gaming, monitors, printers); official erase links for most brands.
+
 ## Decision engine and refresh update
 - Refresh and fresh loads open Home; the last assessment can be resumed from Home.
 - New questions: repairability and what you want to happen.

@@ -8,7 +8,9 @@
    "Vivo",
    "Oppo",
    "OnePlus",
-   "Google Pixel"
+   "Google Pixel",
+   "POCO",
+   "iQOO"
   ],
   "tablet": [
    "Samsung",
@@ -25,7 +27,8 @@
    "Dell",
    "HP",
    "Lenovo",
-   "Asus"
+   "Asus",
+   "Acer"
   ],
   "audio": [
    "Samsung",
@@ -35,7 +38,14 @@
    "Vivo",
    "Oppo",
    "OnePlus",
-   "Google Pixel"
+   "Google Pixel",
+   "Sony",
+   "JBL",
+   "boAt",
+   "Noise",
+   "Boult",
+   "Hammer",
+   "Fire-Boltt"
   ],
   "watch": [
    "Samsung",
@@ -44,7 +54,12 @@
    "Redmi",
    "Oppo",
    "OnePlus",
-   "Google Pixel"
+   "Google Pixel",
+   "boAt",
+   "Noise",
+   "Fire-Boltt",
+   "Boult",
+   "Hammer"
   ],
   "charger": [
    "Samsung",
@@ -815,6 +830,54 @@
    "sourceUrl": "",
    "lastVerified": "",
    "infoStatus": "Model information not verified"
+  },
+  {
+   "manufacturer": "Samsung",
+   "model": "Galaxy S26 Ultra",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "https://www.samsung.com/in/support/service-center/",
+   "eraseUrl": "https://www.samsung.com/in/support/mobile-devices/perform-a-factory-reset-on-samsung-galaxy-device/",
+   "instructions": "Manufacturer-level guidance for Galaxy phones: Settings > General management > Reset > Factory data reset > Reset > Delete all, then enter Samsung account password. Back up first.",
+   "sourceUrl": "https://www.samsung.com/in/smartphones/galaxy-s/",
+   "lastVerified": "2026-12-26",
+   "infoStatus": "Manufacturer-level information only"
+  },
+  {
+   "manufacturer": "Samsung",
+   "model": "Galaxy S26",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "https://www.samsung.com/in/support/service-center/",
+   "eraseUrl": "https://www.samsung.com/in/support/mobile-devices/perform-a-factory-reset-on-samsung-galaxy-device/",
+   "instructions": "Manufacturer-level (see Galaxy S26 Ultra).",
+   "sourceUrl": "https://www.samsung.com/in/smartphones/galaxy-s/",
+   "lastVerified": "2026-12-26",
+   "infoStatus": "Manufacturer-level information only"
+  },
+  {
+   "manufacturer": "Samsung",
+   "model": "Galaxy S26 FE",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "https://www.samsung.com/in/support/service-center/",
+   "eraseUrl": "https://www.samsung.com/in/support/mobile-devices/perform-a-factory-reset-on-samsung-galaxy-device/",
+   "instructions": "Manufacturer-level (see Galaxy S26 Ultra).",
+   "sourceUrl": "https://www.samsung.com/in/smartphones/galaxy-s26//buy/",
+   "lastVerified": "2026-12-26",
+   "infoStatus": "Manufacturer-level information only"
+  },
+  {
+   "manufacturer": "Samsung",
+   "model": "Galaxy S25 Ultra",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "https://www.samsung.com/in/support/service-center/",
+   "eraseUrl": "https://www.samsung.com/in/support/mobile-devices/perform-a-factory-reset-on-samsung-galaxy-device/",
+   "instructions": "Manufacturer-level (see Galaxy S26 Ultra).",
+   "sourceUrl": "https://www.samsung.com/in/smartphones/galaxy-s/",
+   "lastVerified": "2026-12-26",
+   "infoStatus": "Manufacturer-level information only"
   }
  ]
 }
