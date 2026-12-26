@@ -380,7 +380,7 @@ function header() {
   return '<a class="skip" href="#main" data-skip>Skip to content</a><header class="top"><div class="wrap">' +
     '<button type="button" class="brand" data-go="home" aria-label="ReLoop home">' + LOGO + 'ReLoop</button>' +
     '<nav class="nav" aria-label="Main">' + nb('home', 'Home') + nb('directory', 'Find a Service') + nb('learn', 'Learn') + nb('about', 'About') +
-    '<button type="button" class="cta" data-go="device">' + (state.a.device ? 'My assessment' : 'Start assessment') + '</button></nav></div></header>';
+    '<button type="button" class="cta" data-go="device">' + (state.a.device && !detailsComplete(state.a) ? 'Continue assessment' : 'Start assessment') + '</button></nav></div></header>';
 }
 function footer() {
   return '<footer class="foot"><div class="wrap"><p><b>ReLoop</b> is a student design project from Jamia Millia Islamia. It gives general guidance only. It does not diagnose hardware, quote repair costs or certify recyclers, and assessment examples use demonstration data.</p><p>Give Your Old Technology a New Life.</p></div></footer>';
