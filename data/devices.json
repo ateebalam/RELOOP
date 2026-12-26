@@ -1,0 +1,240 @@
+{
+ "brands": {
+  "phone": [
+   "Samsung",
+   "Apple",
+   "Xiaomi",
+   "Redmi",
+   "Vivo",
+   "Oppo",
+   "OnePlus",
+   "Google Pixel"
+  ],
+  "tablet": [
+   "Samsung",
+   "Apple",
+   "Xiaomi",
+   "Redmi",
+   "Oppo",
+   "OnePlus",
+   "Lenovo"
+  ],
+  "laptop": [
+   "Apple",
+   "Samsung",
+   "Dell",
+   "HP",
+   "Lenovo",
+   "Asus"
+  ],
+  "audio": [
+   "Samsung",
+   "Apple",
+   "Xiaomi",
+   "Redmi",
+   "Vivo",
+   "Oppo",
+   "OnePlus",
+   "Google Pixel"
+  ],
+  "watch": [
+   "Samsung",
+   "Apple",
+   "Xiaomi",
+   "Redmi",
+   "Oppo",
+   "OnePlus",
+   "Google Pixel"
+  ],
+  "charger": [
+   "Samsung",
+   "Apple",
+   "Xiaomi",
+   "Vivo",
+   "Oppo",
+   "OnePlus",
+   "Dell",
+   "HP",
+   "Lenovo",
+   "Asus"
+  ]
+ },
+ "models": [
+  {
+   "manufacturer": "Samsung",
+   "model": "Galaxy S23",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "https://www.samsung.com/content/samsung/in/support/service-center",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "",
+   "lastVerified": ""
+  },
+  {
+   "manufacturer": "Samsung",
+   "model": "Galaxy A54 5G",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "https://www.samsung.com/content/samsung/in/support/service-center",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "",
+   "lastVerified": ""
+  },
+  {
+   "manufacturer": "Samsung",
+   "model": "Galaxy M34 5G",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "https://www.samsung.com/content/samsung/in/support/service-center",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "",
+   "lastVerified": ""
+  },
+  {
+   "manufacturer": "Apple",
+   "model": "iPhone 13",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "https://www.apple.com/in/contact",
+   "eraseUrl": "https://support.apple.com/ml-in/108931",
+   "instructions": "Settings, General, Transfer or Reset, Erase All Content and Settings.",
+   "sourceUrl": "https://support.apple.com/ml-in/108931",
+   "lastVerified": "2026-12-26"
+  },
+  {
+   "manufacturer": "Apple",
+   "model": "iPhone 14",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "https://www.apple.com/in/contact",
+   "eraseUrl": "https://support.apple.com/ml-in/108931",
+   "instructions": "Settings, General, Transfer or Reset, Erase All Content and Settings.",
+   "sourceUrl": "https://support.apple.com/ml-in/108931",
+   "lastVerified": "2026-12-26"
+  },
+  {
+   "manufacturer": "Apple",
+   "model": "iPhone 15",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "https://www.apple.com/in/contact",
+   "eraseUrl": "https://support.apple.com/ml-in/108931",
+   "instructions": "Settings, General, Transfer or Reset, Erase All Content and Settings.",
+   "sourceUrl": "https://support.apple.com/ml-in/108931",
+   "lastVerified": "2026-12-26"
+  },
+  {
+   "manufacturer": "Apple",
+   "model": "iPad (10th generation)",
+   "category": "tablet",
+   "identifier": "",
+   "supportUrl": "https://www.apple.com/in/contact",
+   "eraseUrl": "https://support.apple.com/ml-in/108931",
+   "instructions": "Settings, General, Transfer or Reset, Erase All Content and Settings.",
+   "sourceUrl": "https://support.apple.com/ml-in/108931",
+   "lastVerified": "2026-12-26"
+  },
+  {
+   "manufacturer": "Apple",
+   "model": "MacBook Air (M1)",
+   "category": "laptop",
+   "identifier": "",
+   "supportUrl": "https://www.apple.com/in/contact",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "",
+   "lastVerified": ""
+  },
+  {
+   "manufacturer": "Xiaomi",
+   "model": "Xiaomi 13 Pro",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "",
+   "lastVerified": ""
+  },
+  {
+   "manufacturer": "Redmi",
+   "model": "Redmi Note 13",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "",
+   "lastVerified": ""
+  },
+  {
+   "manufacturer": "Vivo",
+   "model": "Vivo V29",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "https://www.vivo.com/in/support/service-center",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "",
+   "lastVerified": ""
+  },
+  {
+   "manufacturer": "OnePlus",
+   "model": "OnePlus 11",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "",
+   "lastVerified": ""
+  },
+  {
+   "manufacturer": "Google Pixel",
+   "model": "Pixel 7a",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "https://support.google.com/pixelphone/answer/7173456",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "",
+   "lastVerified": ""
+  },
+  {
+   "manufacturer": "Dell",
+   "model": "Inspiron 15",
+   "category": "laptop",
+   "identifier": "",
+   "supportUrl": "https://www.dell.com/support/home/en-in/servicecenter",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "",
+   "lastVerified": ""
+  },
+  {
+   "manufacturer": "HP",
+   "model": "Pavilion 15",
+   "category": "laptop",
+   "identifier": "",
+   "supportUrl": "",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "",
+   "lastVerified": ""
+  },
+  {
+   "manufacturer": "Lenovo",
+   "model": "IdeaPad Slim 3",
+   "category": "laptop",
+   "identifier": "",
+   "supportUrl": "",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "",
+   "lastVerified": ""
+  }
+ ]
+}
