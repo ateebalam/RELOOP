@@ -303,7 +303,7 @@ function buildChecklist(path, a) {
 /* ---------- state ---------- */
 var state = { a: {}, path: null, checks: {} };
 var view = 'home';
-var VIEWS = ['home', 'device', 'condition', 'details', 'results', 'checklist', 'learn', 'about'];
+var VIEWS = ['home', 'device', 'condition', 'details', 'results', 'checklist', 'directory', 'learn', 'about'];
 var learnTab = 'phone';
 var toastTimer = null;
 
@@ -360,7 +360,7 @@ function header() {
   function nb(v, label, extra) { return '<button type="button" data-go="' + v + '"' + (cur === (extra || v) ? ' aria-current="page"' : '') + '>' + label + '</button>'; }
   return '<a class="skip" href="#main" data-skip>Skip to content</a><header class="top"><div class="wrap">' +
     '<button type="button" class="brand" data-go="home" aria-label="ReLoop home">' + LOGO + 'ReLoop</button>' +
-    '<nav class="nav" aria-label="Main">' + nb('home', 'Home') + nb('learn', 'Learn') + nb('about', 'About') +
+    '<nav class="nav" aria-label="Main">' + nb('home', 'Home') + nb('directory', 'Find a service') + nb('learn', 'Learn') + nb('about', 'About') +
     '<button type="button" class="cta" data-go="device">' + (state.a.device ? 'My assessment' : 'Start assessment') + '</button></nav></div></header>';
 }
 function footer() {
@@ -524,6 +524,75 @@ function learnView() {
     '</div></div></div>';
 }
 
+
+/* ---------- service directory: directory records are indicative until individually verified ---------- */
+var SERVICE_DATA = [
+  { name: 'Eco Recycling Ltd (Ecoreco)', type: 'recycler', area: 'Mumbai / national service', region: 'National', status: 'Company information — confirm current authorisation', level: 'pending', note: 'Contact the company to confirm accepted device categories, pickup coverage and current CPCB registration.' },
+  { name: 'RecycleKaro', type: 'recycler', area: 'Navi Mumbai / national service', region: 'National', status: 'Company information — confirm current authorisation', level: 'pending', note: 'Confirm service availability for your PIN code and the current authorisation before dispatch.' },
+  { name: 'Namo eWaste Management', type: 'recycler', area: 'Faridabad, Haryana', region: 'NCR', status: 'Listed in an NCR compilation', level: 'listed', note: 'Call ahead to confirm the operating address, accepted items and collection process.' },
+  { name: 'TES-AMM India', type: 'recycler', area: 'Alipur, Delhi / Sonipat, Haryana', region: 'NCR', status: 'Listed in government-linked directories', level: 'listed', note: 'The dataset contains more than one facility reference. Confirm the correct site before visiting.' },
+  { name: 'Cerebra Integrated Technologies', type: 'recycler', area: 'Bengaluru / national service', region: 'National', status: 'Company information — confirm current authorisation', level: 'pending', note: 'Confirm whether consumer drop-off or pickup is available in your area.' },
+  { name: 'Greeniva Recycler — Okhla', type: 'collection', area: 'Okhla, Delhi', region: 'Delhi', status: 'DPCC-list entry — operation not confirmed', level: 'listed', note: 'The supplied directory identifies this as a collection location. Verify the exact address and opening hours.' },
+  { name: 'Greeniva Recycler — Burari', type: 'collection', area: 'Burari, Delhi', region: 'Delhi', status: 'DPCC-list entry — operation not confirmed', level: 'listed', note: 'The supplied directory identifies this as a collection location. Verify the exact address and opening hours.' },
+  { name: 'Professional Logistics', type: 'collection', area: 'Delhi', region: 'Delhi', status: 'DPCC-list entry — operation not confirmed', level: 'listed', note: 'Confirm the current collection address, accepted items and whether prior appointment is required.' },
+  { name: 'Global Waste Solution', type: 'collection', area: 'Delhi', region: 'Delhi', status: 'DPCC-list entry — operation not confirmed', level: 'listed', note: 'Confirm the current collection address, accepted items and whether prior appointment is required.' },
+  { name: 'Elcom Trading', type: 'collection', area: 'Delhi', region: 'Delhi', status: 'DPCC-list entry — operation not confirmed', level: 'listed', note: 'Confirm the current collection address, accepted items and whether prior appointment is required.' },
+  { name: 'Human People to People India', type: 'collection', area: 'Delhi', region: 'Delhi', status: 'DPCC-list entry — operation not confirmed', level: 'listed', note: 'Confirm that the centre currently accepts your device type before travelling.' },
+  { name: 'Taj Computer Solutions', type: 'refurbisher', area: 'Delhi NCR', region: 'NCR', status: 'Directory listing — consumer acceptance unconfirmed', level: 'pending', note: 'Ask whether they accept individual devices, what condition they accept and whether data is securely erased.' },
+  { name: 'Ewaster', type: 'refurbisher', area: 'Delhi NCR', region: 'NCR', status: 'Directory listing — consumer acceptance unconfirmed', level: 'pending', note: 'Ask whether they accept individual devices, what condition they accept and whether data is securely erased.' },
+  { name: 'Samsung authorised service locator', type: 'brand', area: 'Search by PIN code', region: 'Delhi NCR', status: 'Manufacturer locator — choose a current centre', level: 'official', note: 'Use Samsung’s official service locator to find a centre for your exact model and PIN code.', url: 'https://www.samsung.com/in/support/service-center/' },
+  { name: 'Apple service and repair', type: 'brand', area: 'Search by city or PIN code', region: 'Delhi NCR', status: 'Manufacturer locator — choose a current centre', level: 'official', note: 'Use Apple’s official service options to locate an authorised provider for your device.', url: 'https://support.apple.com/en-in/repair' },
+  { name: 'Dell service support', type: 'brand', area: 'Search by service tag / PIN code', region: 'Delhi NCR', status: 'Manufacturer support — confirm service coverage', level: 'official', note: 'Use Dell support to identify the correct service option for your product.', url: 'https://www.dell.com/support/home/en-in' }
+];
+var serviceQuery = '';
+var serviceCategory = 'all';
+var serviceRegion = 'all';
+
+function serviceTypeName(type) {
+  return ({ recycler: 'E-waste recycler', collection: 'Collection centre', refurbisher: 'Refurbisher', brand: 'Brand service' })[type] || 'Service';
+}
+function serviceCard(item) {
+  var statusClass = item.level === 'official' ? 'service-status official' : item.level === 'listed' ? 'service-status listed' : 'service-status pending';
+  var searchUrl = 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(item.name + ' ' + item.area);
+  return '<article class="service-card">' +
+    '<div class="service-card-top"><span class="service-type">' + esc(serviceTypeName(item.type)) + '</span><span class="' + statusClass + '">' + esc(item.level === 'official' ? 'Official locator' : item.level === 'listed' ? 'Directory-listed' : 'Verify first') + '</span></div>' +
+    '<h3>' + esc(item.name) + '</h3>' +
+    '<p class="service-place"><span aria-hidden="true">⌖</span> ' + esc(item.area) + '</p>' +
+    '<p class="service-note">' + esc(item.note) + '</p>' +
+    '<div class="service-card-bottom"><span class="service-source">' + esc(item.status) + '</span><a class="service-action" href="' + (item.url || searchUrl) + '" target="_blank" rel="noopener">' + (item.url ? 'Official website ↗' : 'Search location ↗') + '</a></div>' +
+    '</article>';
+}
+function updateServiceResults() {
+  var list = document.getElementById('service-results');
+  var count = document.getElementById('service-count');
+  if (!list || !count) return;
+  var q = serviceQuery.trim().toLowerCase();
+  var filtered = SERVICE_DATA.filter(function (item) {
+    var matchesText = !q || [item.name, item.area, item.region, item.note, serviceTypeName(item.type)].join(' ').toLowerCase().indexOf(q) >= 0;
+    var matchesType = serviceCategory === 'all' || item.type === serviceCategory;
+    var matchesRegion = serviceRegion === 'all' || item.region === serviceRegion;
+    return matchesText && matchesType && matchesRegion;
+  });
+  count.textContent = filtered.length + (filtered.length === 1 ? ' result' : ' results');
+  list.innerHTML = filtered.length ? filtered.map(serviceCard).join('') : '<div class="service-empty"><b>No matching services found</b><p>Try another search or clear one of the filters.</p><button class="btn btn-ghost btn-sm" type="button" data-service-reset>Clear filters</button></div>';
+}
+function directoryView() {
+  var categories = [['all','All services'],['recycler','Recyclers'],['collection','Collection centres'],['refurbisher','Refurbishers'],['brand','Brand service']];
+  return '<section class="directory-page"><div class="wrap">' +
+    '<div class="directory-heading"><div><span class="kicker">ReLoop directory</span><h1 tabindex="-1" data-focus>Find a service near you</h1><p>Explore e-waste recyclers, collection points, refurbishers and manufacturer service options.</p></div><span class="directory-count-pill">Delhi &amp; NCR directory</span></div>' +
+    '<div class="directory-search"><label class="service-search"><span aria-hidden="true">⌕</span><input id="service-search" type="search" placeholder="Search by service, area or brand..." value="' + esc(serviceQuery) + '" aria-label="Search services"></label>' +
+    '<label class="service-filter"><span>Service type</span><select id="service-category">' + categories.map(function (c) { return '<option value="' + c[0] + '"' + (serviceCategory === c[0] ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select></label>' +
+    '<label class="service-filter"><span>Location</span><select id="service-region">' + [['all','All locations'],['Delhi','Delhi'],['NCR','Delhi NCR'],['National','Other locations']].map(function (c) { return '<option value="' + c[0] + '"' + (serviceRegion === c[0] ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select></label></div>' +
+    '<div class="directory-layout"><section class="directory-list"><div class="directory-list-head"><div><h2>Available services</h2><p id="service-count" aria-live="polite">Loading services...</p></div><button type="button" class="text-reset" data-service-reset>Reset filters</button></div><div id="service-results" class="service-results">' + SERVICE_DATA.map(serviceCard).join('') + '</div></section>' +
+    '<aside class="directory-map"><div class="map-title"><div><span class="kicker">Explore area</span><h2>Delhi &amp; NCR</h2></div><span class="map-pin-icon">⌖</span></div>' +
+    '<iframe title="OpenStreetMap overview of Delhi and NCR" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=76.78%2C28.35%2C77.55%2C28.90&amp;layer=mapnik"></iframe>' +
+    '<p class="map-disclaimer">Area overview only — individual service pins are not yet verified. Use the location link on a listing and confirm the address with the provider before travelling.</p>' +
+    '<a class="map-open" href="https://www.openstreetmap.org/#map=10/28.6139/77.2090" target="_blank" rel="noopener">Open larger map ↗</a>' +
+    '<div class="directory-tip"><b>Before you visit</b><p>Call first to confirm opening hours, accepted devices, collection charges and whether an appointment is needed.</p></div></aside></div>' +
+    '<div class="directory-footnote"><b>About these listings:</b> Directory entries are drawn from the project’s compiled sources. A listing is not proof that a facility is currently operating or authorised. Check the status and source before handing over a device.</div>' +
+    '</div></section>';
+}
+
 function aboutView() {
   var rows = [['Condition', 'Sets a starting score for each path. A working device favours resell and donate. A dead one favours recycling.'], ['Age', 'Newer devices favour repair and resale. Older ones favour reuse and recycling.'], ['Device type', 'For example, earphones are rarely repaired, and chargers make good spares.'], ['Main problem', 'Common faults such as screens and batteries favour repair. Liquid damage favours recycling.'], ['Battery safety', 'A swollen, hot or leaking battery makes recycling the safest route and rules out passing the device on.'], ['Your priority', 'Money, low effort, helping someone or keeping it in use longest nudge the order.']];
   return '<div class="page"><div class="wrap"><div class="prose"><span class="kicker">About</span><h1 style="font-size:clamp(2rem,4vw,3rem)" tabindex="-1" data-focus>About ReLoop</h1>' +
@@ -557,10 +626,10 @@ function go(v) {
 function render() {
   view = guard(view);
   var app = document.getElementById('app');
-  var body = ({ home: homeView, device: deviceView, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, learn: learnView, about: aboutView })[view]();
+  var body = ({ home: homeView, device: deviceView, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, directory: directoryView, learn: learnView, about: aboutView })[view]();
   app.innerHTML = header() + '<main id="main">' + body + '</main>' + footer();
-  document.title = view === 'home' ? 'ReLoop' : 'ReLoop · ' + ({ device: 'Choose device', condition: 'Condition', details: 'Details', results: 'Your options', checklist: 'Checklist', learn: 'Learn', about: 'About' })[view];
-  if (view === 'checklist') { updateProgress(); }
+  document.title = view === 'home' ? 'ReLoop' : 'ReLoop · ' + ({ device: 'Choose device', condition: 'Condition', details: 'Details', results: 'Your options', checklist: 'Checklist', directory: 'Find a service', learn: 'Learn', about: 'About' })[view];
+  if (view === 'checklist') { updateProgress(); }\n  if (view === 'directory') { updateServiceResults(); }
   var f = app.querySelector('[data-focus]');
   if (f && window.__navigated) { try { f.focus({ preventScroll: true }); } catch (e) {} }
   if (window.__navigated) { window.scrollTo(0, 0); }
@@ -607,7 +676,7 @@ document.addEventListener('click', function (e) {
   if (!t) return;
   window.__navigated = true;
   if (t.hasAttribute('data-skip')) { e.preventDefault(); var m = document.getElementById('main'); if (m) { m.setAttribute('tabindex', '-1'); m.focus(); } return; }
-  if (t.hasAttribute('data-go')) { e.preventDefault(); if (t.disabled) return; go(t.getAttribute('data-go')); return; }
+  if (t.hasAttribute('data-go')) { e.preventDefault(); if (t.disabled) return; go(t.getAttribute('data-go')); return; }\n  if (t.hasAttribute('data-service-reset')) { serviceQuery = ''; serviceCategory = 'all'; serviceRegion = 'all'; render(); return; }
   if (t.hasAttribute('data-path')) { state.path = t.getAttribute('data-path'); save(); go('checklist'); return; }
   if (t.hasAttribute('data-open')) { var d = document.getElementById('opt-' + t.getAttribute('data-open')); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
   if (t.hasAttribute('data-scroll')) { e.preventDefault(); var el = document.getElementById(t.getAttribute('data-scroll')); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
