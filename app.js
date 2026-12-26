@@ -215,6 +215,7 @@ function questionsFor(a) {
   return q;
 }
 function detailsComplete(a) { return questionsFor(a).every(function (q) { return !!a[q.id]; }); }
+function resumeAvailable() { return !!(state.last && state.last.a && state.last.a.device && !detailsComplete(state.last.a)); }
 
 /* ---------- checklist builder ---------- */
 function wipeHelp(a) {
@@ -396,7 +397,7 @@ function homeView() {
     '<span class="eyebrow">' + ico('leaf') + 'E-waste decision support</span>' +
     '<h1>Give Your Old Technology a <em>New Life.</em></h1>' +
     '<p class="lead">Not sure whether to repair, reuse, resell, donate or recycle that old phone or laptop? Answer a few questions and get a clear next step, with a checklist you can act on today.</p>' +
-    '<div class="actions"><button type="button" class="btn btn-lime" data-go="device">Start assessment ' + ico('arrow') + '</button>' + (state.last ? '<button type="button" class="btn btn-ghost-light" data-action="resume">Resume last assessment</button>' : '') + '<button type="button" class="btn btn-ghost-light" data-scroll="how">How it works</button></div>' +
+    '<div class="actions"><button type="button" class="btn btn-lime" data-go="device">Start assessment ' + ico('arrow') + '</button>' + (resumeAvailable() ? '<button type="button" class="btn btn-ghost-light" data-action="resume">Resume last assessment</button>' : '') + '<button type="button" class="btn btn-ghost-light" data-scroll="how">How it works</button></div>' +
     '<p class="note">' + ico('shield') + 'Takes about two minutes. Nothing is uploaded or stored on a server.</p></div>' +
     '<div class="ringbox"><span class="tag">Sample preview</span>' + ring({ dark: true, best: best, fit: fitMap }) + '</div></div></section>' +
 
@@ -461,6 +462,7 @@ function summaryChips(a) {
 }
 
 function resultsView() {
+  if (state.last && detailsComplete(state.a)) { state.last = null; save(); }
   var a = state.a, r = assess(a), best = r.rows[0], fitMap = {};
   r.rows.forEach(function (x) { fitMap[x.id] = x.score; });
   var alert = '';
