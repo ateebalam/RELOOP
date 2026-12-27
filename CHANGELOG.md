@@ -1,4 +1,10 @@
 # Changelog
+## 2.4
+- ReParts: all 34 categories grouped, model search, storage types, general checklist for unresearched categories, fuller component cards.
+- DataSafe: three-step form, search button with validation, six routes, filtered video list, saved handover record.
+- Mobile menu, loading states, subtle motion, shared taxonomy.js.
+- Not done: new research, link checks, model-level data beyond the existing smartphones.
+
 ## 2.3
 - 34 categories, guided DataSafe with guides and videos, INR prices and repair guides in ReParts (research imported by scripts/import_23.py, not re-verified).
 - Not done: unified IDs in the app, per-part images and numbers, provider matching by part.

@@ -37,7 +37,7 @@ try:
         for start in ['results', 'checklist', 'directory', 'home']:
             g.goto(url + '#' + start); g.reload(); g.wait_for_timeout(200); print('refresh', start, '->', g.evaluate('location.hash'))
         g.click('[data-action=view]'); g.wait_for_selector('.item input'); print('checklist kept', g.locator('.item input:checked').count() >= 1)
-        g.click('[data-go=learn]'); g.click('[data-go=about]'); g.go_back(); g.wait_for_timeout(200); a1 = g.evaluate('location.hash'); g.go_forward(); g.wait_for_timeout(200); print('back/forward', a1, g.evaluate('location.hash'))
+        g.click('[data-menu]'); g.click('#mainnav [data-go=learn]'); g.click('[data-menu]'); g.click('#mainnav [data-go=about]'); g.go_back(); g.wait_for_timeout(200); a1 = g.evaluate('location.hash'); g.go_forward(); g.wait_for_timeout(200); print('back/forward', a1, g.evaluate('location.hash'))
         g.evaluate("localStorage.setItem('reloop-demo', '{broken')"); g.reload(); print('corrupt save ok', g.locator('h1').count() > 0)
         for w in [360, 768, 1280]:
             g.set_viewport_size({'width': w, 'height': 800})

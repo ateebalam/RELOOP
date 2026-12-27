@@ -114,7 +114,8 @@ document.addEventListener('click', function (e) {
   if (x.getAttribute('data-dact') === 'clear') { region = 'ncr'; f = { area: '', pin: '', name: '', device: '', service: '', status: '' }; ctx = null; document.querySelectorAll('[data-f]').forEach(function (i) { i.value = i.getAttribute('data-f') === 'region' ? 'ncr' : ''; }); }
   if (x.getAttribute('data-dact') === 'search' && data) {
     var box = document.getElementById('dir-results');
-    box.innerHTML = '<p role="status">Searching the local provider database…</p>';
+    if (f.pin && !/^\d{1,6}$/.test(f.pin.trim())) { box.innerHTML = '<p role="alert">A PIN code uses digits only, up to six. Correct it and search again.</p>'; return; }
+    box.innerHTML = window.ReLoopTax.busy('Searching the local provider database…');
     requestAnimationFrame(draw);
     return;
   }

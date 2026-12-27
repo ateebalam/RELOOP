@@ -395,11 +395,12 @@ function header() {
   function nb(v, label, extra) { return '<button type="button" data-go="' + v + '"' + (cur === (extra || v) ? ' aria-current="page"' : '') + '>' + label + '</button>'; }
   return '<a class="skip" href="#main" data-skip>Skip to content</a><header class="top"><div class="wrap">' +
     '<button type="button" class="brand" data-go="home" aria-label="ReLoop home">' + LOGO + 'ReLoop</button>' +
-    '<nav class="nav" aria-label="Main">' + nb('home', 'Home') + nb('directory', 'Find a Service') + nb('reparts', 'ReParts') + nb('datasafe', 'DataSafe') + nb('learn', 'Learn') + nb('about', 'About') +
+    '<button type="button" class="menu" data-menu aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>' +
+    '<nav class="nav" id="mainnav" aria-label="Main">' + nb('home', 'Home') + nb('directory', 'Find a Service') + nb('reparts', 'ReParts') + nb('datasafe', 'DataSafe') + nb('learn', 'Learn') + nb('about', 'About') +
     '<button type="button" class="cta" data-go="device">' + (state.a.device && !detailsComplete(state.a) ? 'Continue assessment' : 'Start assessment') + '</button></nav></div></header>';
 }
 function footer() {
-  return '<footer class="foot"><div class="wrap"><p><b>ReLoop</b> is a student design project from Jamia Millia Islamia. It gives general guidance only. It does not diagnose hardware, quote repair costs or certify recyclers, and assessment examples use demonstration data.</p><p>Give Your Old Technology a New Life.</p></div></footer>';
+  return '<footer class="foot"><div class="wrap"><p><b>ReLoop</b> is a student design project from Jamia Millia Islamia. It gives general guidance only. It does not diagnose hardware, quote repair costs or certify recyclers, and assessment examples use demonstration data.</p><p>Give Your Old Technology a New Life.</p><p class="footnav">' + ['directory|Find a Service', 'reparts|ReParts', 'datasafe|DataSafe', 'learn|Learn', 'about|About'].map(function (x) { var v = x.split('|'); return '<button type="button" class="linkbtn" data-go="' + v[0] + '">' + v[1] + '</button>'; }).join('') + '</p></div></footer>';
 }
 
 function homeView() {
@@ -592,15 +593,18 @@ function go(v) {
   v = guard(v);
   if (location.hash.replace('#', '') !== v) { try { location.hash = v; } catch (e) { view = v; render(); } } else { view = v; render(); }
 }
+function missing() { return '<div class="page"><div class="wrap"><div class="card"><h1 tabindex="-1" data-focus>This page did not load</h1><p>A part of ReLoop is missing. Reload the page to try again.</p></div></div></div>'; }
+function setMenu(open) { var m = document.querySelector('[data-menu]'); if (!m) return; m.setAttribute('aria-expanded', open); document.getElementById('mainnav').classList.toggle('open', open); }
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 function render() {
   view = guard(view);
   var app = document.getElementById('app');
-  var body = ({ home: homeView, device: deviceView, brand: function () { return window.ReLoopFlow.brand(state.a, stepper(2)); }, model: function () { return window.ReLoopFlow.model(state.a, stepper(3)); }, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, learn: learnView, about: aboutView, reparts: window.RePartsPage.view, datasafe: window.DataSafe.view, directory: window.ReLoopDirectory.view })[view]();
+  var body = ({ home: homeView, device: deviceView, brand: function () { return window.ReLoopFlow.brand(state.a, stepper(2)); }, model: function () { return window.ReLoopFlow.model(state.a, stepper(3)); }, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, learn: learnView, about: aboutView, reparts: window.RePartsPage ? window.RePartsPage.view : missing, datasafe: window.DataSafe ? window.DataSafe.view : missing, directory: window.ReLoopDirectory.view })[view]();
   app.innerHTML = header() + '<main id="main">' + body + '</main>' + footer();
   document.title = view === 'home' ? 'ReLoop' : 'ReLoop · ' + ({ device: 'Choose device', brand: 'Brand', model: 'Model', condition: 'Condition', details: 'Details', results: 'Your options', checklist: 'Checklist', learn: 'Learn', about: 'About', reparts: 'ReParts', datasafe: 'DataSafe', directory: 'Find a Service' })[view];
   if (view === 'checklist') { updateProgress(); }
-  if (view === 'reparts') { window.RePartsPage.mount(); }
-  if (view === 'datasafe') { window.DataSafe.mount(); }
+  if (view === 'reparts' && window.RePartsPage) { window.RePartsPage.mount(); }
+  if (view === 'datasafe' && window.DataSafe) { window.DataSafe.mount(); }
   if (view === 'directory') { window.ReLoopDirectory.mount(); }
   var f = app.querySelector('[data-focus]');
   if (f && window.__navigated) { try { f.focus({ preventScroll: true }); } catch (e) {} }
@@ -644,6 +648,9 @@ function copyChecklist() {
 
 /* ---------- events ---------- */
 document.addEventListener('click', function (e) {
+  var mb = e.target.closest('[data-menu]');
+  if (mb) { setMenu(mb.getAttribute('aria-expanded') !== 'true'); return; }
+  if (e.target.closest('#mainnav [data-go]') || !e.target.closest('#mainnav')) setMenu(false);
   var t = e.target.closest('[data-go],[data-path],[data-action],[data-scroll],[data-tab],[data-open],[data-skip]');
   if (!t) return;
   window.__navigated = true;
