@@ -1,4 +1,8 @@
 # Changelog
+## 2.3
+- 34 categories, guided DataSafe with guides and videos, INR prices and repair guides in ReParts (research imported by scripts/import_23.py, not re-verified).
+- Not done: unified IDs in the app, per-part images and numbers, provider matching by part.
+
 ## 2.2 integration
 - Shared device IDs (data/master_devices.json), part status and grades, option comparison, net calculator, copyable enquiry, DataSafe page.
 - Not done: new device or company research, provider accounts, quotations, transactions.

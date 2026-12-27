@@ -7,9 +7,9 @@ function link(u, t) { return /^https?:\/\//.test(u || '') ? '<a href="' + esc(u)
 function load() {
   if (db || loading) return;
   loading = true; failed = false;
-  Promise.all(['categories', 'devices', 'device_components', 'component_prices', 'testing_methods', 'documents'].map(function (n) {
+  Promise.all(['categories', 'devices', 'device_components', 'component_prices', 'testing_methods', 'documents', '../intel/categories', '../intel/prices', '../intel/tutorials'].map(function (n) {
     return fetch('data/reparts/' + n + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); });
-  })).then(function (d) { if (!d.every(Array.isArray)) throw 0; db = { cats: d[0], devices: d[1], parts: d[2], prices: d[3], tests: d[4], docs: d[5] }; })
+  })).then(function (d) { if (!d.every(Array.isArray)) throw 0; db = { cats: d[0], devices: d[1], parts: d[2], prices: d[3], tests: d[4], docs: d[5], intel: d[7], tutorials: d[8] }; db.cats = d[6].map(function (c) { return { id: c.id, name: c.name, components: c.components, researched: c.id === 'smartphone' }; }); })
     .catch(function () { failed = true; }).then(function () { loading = false; draw(); });
 }
 function select(key, label, opts, value) {
@@ -27,7 +27,14 @@ function result(d) {
       (p.partNumber ? '<p>Part number: ' + esc(p.partNumber) + (p.partNumberNote ? ' (' + esc(p.partNumberNote) + ')' : '') + '</p>' : '') + (p.safety ? '<p>Safety: ' + esc(p.safety) + '</p>' : '') +
       (price && c.status !== 'hold' ? '<p>New part retail price: ' + esc(price.currency) + ' ' + price.newOemPrice + ' (US store, not a resale value). ' + link(price.sourceUrl, 'Source') + '</p>' : '') +
       (t ? '<p>Proposed test (unverified draft): ' + esc(t.method) + '</p>' : '') + '<p>Listed by ' + esc(p.sourceType) + ', not fully verified. ' + link(p.sourceUrl, 'Source') + '</p></details></article>';
-  }).join('') + '</div>' + compare(d, parts);
+  }).join('') + '</div>' + extras(d) + compare(d, parts);
+}
+function extras(d) {
+  var name = d.model.toLowerCase();
+  var rows = db.intel.filter(function (p) { return p.device_model.toLowerCase() === name; });
+  var tut = db.tutorials.filter(function (t) { return (t.device + ' ').toLowerCase().indexOf(name + ' ') >= 0 && !new RegExp(name + ' (plus|pro|ultra|fe)').test(t.device.toLowerCase()); });
+  return '<div class="card dirguide"><h2>Indian part and repair prices</h2><p>What a repair or new part costs. These are not resale values for your used parts.</p>' + (rows.length ? '<ul>' + rows.map(function (p) { return '<li>' + esc(p.service_item || p.component_type) + ': ₹' + esc(p.price_inr) + ' (' + esc(p.price_type.replace(/_/g, ' ').toLowerCase()) + ', ' + esc(p.date_researched) + ') ' + link(p.source_url, 'Source') + '</li>'; }).join('') + '</ul>' : '<p>Price unavailable: request a quotation.</p>') +
+    '<h2>Repair guides</h2>' + (tut.map(function (t) { return '<p>' + link(t.url, t.title) + '<br>' + esc(t.publisher + ' · difficulty: ' + t.difficulty + '. ' + t.warnings) + '</p>'; }).join('') || '<p>No guide matched to this exact model.</p>') + '</div>';
 }
 function compare(d, parts) {
   var unsafe = s.a.battery === 'bad', good = parts.filter(function (p) { return window.RePartsEngine.assess(p, s.a, s.own[p.id]).status === 'reusable'; });
@@ -36,7 +43,7 @@ function compare(d, parts) {
   var v = function (k) { return parseFloat(s.c[k]) || 0; }, n = window.RePartsEngine.net(v('price'), ['test', 'remove', 'repair', 'transport', 'fees'].map(v));
   var box = function (k, t) { return '<label>' + t + ' (₹)<input data-rp="c.' + k + '" inputmode="decimal" value="' + esc(s.c[k]) + '"></label>'; };
   var text = 'ReLoop ReParts enquiry\nDevice: ' + d.brand + ' ' + d.model + '\nBattery: ' + (unsafe ? 'UNSAFE' : s.a.battery) + '\nPossible parts (untested): ' + (unsafe ? 'none offered' : good.map(function (p) { return p.name; }).join(', ') || 'none') + '\nPlease quote, and confirm how data will be handled.';
-  return '<div class="card dirguide"><h2>Compare your options</h2><p><b>Provisional suggestion: ' + head + '.</b> No repair or resale prices are available, so money value is not compared.</p><ul>' + rows.map(function (r) { return '<li><b>' + r[0] + ':</b> ' + r[1] + '</li>'; }).join('') + '</ul><p><button type="button" class="btn btn-ghost" data-go="directory">Find providers</button></p>' +
+  return '<div class="card dirguide"><h2>Compare your options</h2><p><b>Provisional suggestion: ' + head + '.</b> No repair or resale prices are available, so money value is not compared.</p><ul>' + rows.map(function (r) { return '<li><b>' + r[0] + ':</b> ' + r[1] + '</li>'; }).join('') + '</ul><p><button type="button" class="btn btn-ghost" data-go="directory">Find a repairer or component buyer</button></p>' +
     '<h2>Net recovery calculator</h2><p>' + (n === null ? 'Market quotation required. Enter a quote you received.' : 'Estimated net from your figures: ₹' + n.toFixed(0)) + '</p><div class="filters">' + box('price', 'Quoted amount') + box('test', 'Testing') + box('remove', 'Dismantling') + box('repair', 'Repair') + box('transport', 'Transport') + box('fees', 'Fees') + '</div>' +
     '<h2>Your enquiry</h2><p>ReLoop does not send this. Copy it and send it to a business yourself.</p><textarea class="modelbox" rows="6" readonly>' + esc(text) + '</textarea></div>';
 }
@@ -57,7 +64,7 @@ function draw() {
       var all = window.RePartsEngine.questions.every(function (q) { return s.a[q[0]]; });
       html += '<div class="card"><h2>2. Describe its condition</h2><div class="filters">' + window.RePartsEngine.questions.map(function (q) { return select('a.' + q[0], q[1], q[2], s.a[q[0]]); }).join('') + '</div><button type="button" class="btn btn-primary" data-rpact="assess"' + (all ? '' : ' disabled') + '>Assess components</button></div>' + (s.done && all ? result(d) : '');
     } else if (s.model) html += '<div class="card">No exact match. ReParts will not guess from a similar model name.</div>';
-  } else html += '</div><p>This category is not yet researched.</p></div>';
+  } else html += '</div>' + (cat ? '<p>This category is not yet researched.</p><p>Typical parts: ' + esc(cat.components) + '.</p><p>' + link('https://github.com/ateebalam/RELOOP/issues/new?title=' + encodeURIComponent('Research request: ' + cat.name), 'Request a model') + '</p>' : '') + '</div>';
   box.innerHTML = html;
 }
 function view() {

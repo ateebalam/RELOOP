@@ -595,11 +595,12 @@ function go(v) {
 function render() {
   view = guard(view);
   var app = document.getElementById('app');
-  var body = ({ home: homeView, device: deviceView, brand: function () { return window.ReLoopFlow.brand(state.a, stepper(2)); }, model: function () { return window.ReLoopFlow.model(state.a, stepper(3)); }, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, learn: learnView, about: aboutView, reparts: window.RePartsPage.view, datasafe: window.RePartsPage.safe, directory: window.ReLoopDirectory.view })[view]();
+  var body = ({ home: homeView, device: deviceView, brand: function () { return window.ReLoopFlow.brand(state.a, stepper(2)); }, model: function () { return window.ReLoopFlow.model(state.a, stepper(3)); }, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, learn: learnView, about: aboutView, reparts: window.RePartsPage.view, datasafe: window.DataSafe.view, directory: window.ReLoopDirectory.view })[view]();
   app.innerHTML = header() + '<main id="main">' + body + '</main>' + footer();
   document.title = view === 'home' ? 'ReLoop' : 'ReLoop · ' + ({ device: 'Choose device', brand: 'Brand', model: 'Model', condition: 'Condition', details: 'Details', results: 'Your options', checklist: 'Checklist', learn: 'Learn', about: 'About', reparts: 'ReParts', datasafe: 'DataSafe', directory: 'Find a Service' })[view];
   if (view === 'checklist') { updateProgress(); }
   if (view === 'reparts') { window.RePartsPage.mount(); }
+  if (view === 'datasafe') { window.DataSafe.mount(); }
   if (view === 'directory') { window.ReLoopDirectory.mount(); }
   var f = app.querySelector('[data-focus]');
   if (f && window.__navigated) { try { f.focus({ preventScroll: true }); } catch (e) {} }

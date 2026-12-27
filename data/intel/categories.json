@@ -1,0 +1,342 @@
+[
+ {
+  "id": "smartphone",
+  "name": "Smartphones",
+  "parent": "Phones",
+  "components": "Display, battery, motherboard, cameras, speakers, charging port, flex cables, frame, sensors",
+  "hasBattery": true,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "feature-phone",
+  "name": "Feature phones",
+  "parent": "Phones",
+  "components": "Display, keypad, battery, board, speaker",
+  "hasBattery": true,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "laptop",
+  "name": "Laptops",
+  "parent": "Computers",
+  "components": "Display, keyboard, battery, motherboard, RAM, SSD or HDD, fan, speakers, trackpad, charging connector",
+  "hasBattery": true,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "desktop",
+  "name": "Desktop computers",
+  "parent": "Computers",
+  "components": "Motherboard, processor, RAM, drives, power supply, fans",
+  "hasBattery": false,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "all-in-one",
+  "name": "All-in-one computers",
+  "parent": "Computers",
+  "components": "Display, board, RAM, drives, power supply",
+  "hasBattery": false,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "tablet",
+  "name": "Tablets",
+  "parent": "Computers",
+  "components": "Display, battery, motherboard, cameras, ports",
+  "hasBattery": true,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "e-reader",
+  "name": "E-readers",
+  "parent": "Computers",
+  "components": "E-ink display, battery, board",
+  "hasBattery": true,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "smartwatch",
+  "name": "Smartwatches",
+  "parent": "Wearables",
+  "components": "Display, battery, motherboard, sensors, charging contacts, strap, housing",
+  "hasBattery": true,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "fitness-band",
+  "name": "Fitness bands",
+  "parent": "Wearables",
+  "components": "Display, battery, board, sensors, strap",
+  "hasBattery": true,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "earbuds",
+  "name": "Wireless earbuds",
+  "parent": "Audio",
+  "components": "Left and right earbud, charging case, batteries, speakers, microphones, contacts",
+  "hasBattery": true,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "wired-earphones",
+  "name": "Wired earphones",
+  "parent": "Audio",
+  "components": "Drivers, cable, plug",
+  "hasBattery": false,
+  "dataBearing": false,
+  "dataSafeApplies": false,
+  "repartsApplies": true
+ },
+ {
+  "id": "headphones",
+  "name": "Headphones",
+  "parent": "Audio",
+  "components": "Drivers, ear pads, cable or battery",
+  "hasBattery": true,
+  "dataBearing": false,
+  "dataSafeApplies": false,
+  "repartsApplies": true
+ },
+ {
+  "id": "bt-speaker",
+  "name": "Bluetooth speakers",
+  "parent": "Audio",
+  "components": "Drivers, battery, board",
+  "hasBattery": true,
+  "dataBearing": false,
+  "dataSafeApplies": false,
+  "repartsApplies": true
+ },
+ {
+  "id": "home-audio",
+  "name": "Home audio systems",
+  "parent": "Audio",
+  "components": "Speakers, amplifier, power supply",
+  "hasBattery": false,
+  "dataBearing": false,
+  "dataSafeApplies": false,
+  "repartsApplies": true
+ },
+ {
+  "id": "charger",
+  "name": "Chargers",
+  "parent": "Power",
+  "components": "Circuit board, transformer, capacitors, connectors, enclosure",
+  "hasBattery": false,
+  "dataBearing": false,
+  "dataSafeApplies": false,
+  "repartsApplies": true
+ },
+ {
+  "id": "cable",
+  "name": "Charging cables",
+  "parent": "Power",
+  "components": "Wire, connectors",
+  "hasBattery": false,
+  "dataBearing": false,
+  "dataSafeApplies": false,
+  "repartsApplies": true
+ },
+ {
+  "id": "power-bank",
+  "name": "Power banks",
+  "parent": "Power",
+  "components": "Cells, protection board, enclosure",
+  "hasBattery": true,
+  "dataBearing": false,
+  "dataSafeApplies": false,
+  "repartsApplies": true
+ },
+ {
+  "id": "battery",
+  "name": "Batteries",
+  "parent": "Power",
+  "components": "Cells",
+  "hasBattery": true,
+  "dataBearing": false,
+  "dataSafeApplies": false,
+  "repartsApplies": true
+ },
+ {
+  "id": "monitor",
+  "name": "Monitors",
+  "parent": "Displays",
+  "components": "Panel, boards, power supply, stand",
+  "hasBattery": false,
+  "dataBearing": false,
+  "dataSafeApplies": false,
+  "repartsApplies": true
+ },
+ {
+  "id": "television",
+  "name": "Televisions",
+  "parent": "Displays",
+  "components": "Panel, boards, power supply, speakers",
+  "hasBattery": false,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "printer",
+  "name": "Printers",
+  "parent": "Office",
+  "components": "Print head, motors, boards, cartridges",
+  "hasBattery": false,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "scanner",
+  "name": "Scanners",
+  "parent": "Office",
+  "components": "Sensor bar, motors, board",
+  "hasBattery": false,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "camera",
+  "name": "Digital cameras",
+  "parent": "Imaging",
+  "components": "Sensor, lens, display, battery, card slot",
+  "hasBattery": true,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "video-camera",
+  "name": "Video cameras",
+  "parent": "Imaging",
+  "components": "Sensor, lens, display, battery, storage",
+  "hasBattery": true,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "console",
+  "name": "Gaming consoles",
+  "parent": "Gaming",
+  "components": "Board, storage, drive, fan, power supply",
+  "hasBattery": false,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "controller",
+  "name": "Gaming controllers",
+  "parent": "Gaming",
+  "components": "Sticks, buttons, battery, board",
+  "hasBattery": true,
+  "dataBearing": false,
+  "dataSafeApplies": false,
+  "repartsApplies": true
+ },
+ {
+  "id": "router",
+  "name": "Routers",
+  "parent": "Networking",
+  "components": "Board, antennas, power adapter",
+  "hasBattery": false,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "modem",
+  "name": "Modems",
+  "parent": "Networking",
+  "components": "Board, power adapter",
+  "hasBattery": false,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "switch",
+  "name": "Networking switches",
+  "parent": "Networking",
+  "components": "Board, ports, power supply",
+  "hasBattery": false,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "ext-hdd",
+  "name": "External HDDs",
+  "parent": "Storage",
+  "components": "Hard disk, enclosure board, cable",
+  "hasBattery": false,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "ext-ssd",
+  "name": "External SSDs",
+  "parent": "Storage",
+  "components": "SSD, enclosure board, cable",
+  "hasBattery": false,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "usb-storage",
+  "name": "USB storage devices",
+  "parent": "Storage",
+  "components": "Flash chip, controller, casing",
+  "hasBattery": false,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
+  "id": "ups",
+  "name": "UPS systems",
+  "parent": "Power",
+  "components": "Battery, inverter board",
+  "hasBattery": true,
+  "dataBearing": false,
+  "dataSafeApplies": false,
+  "repartsApplies": true
+ },
+ {
+  "id": "other",
+  "name": "Other accessories and equipment",
+  "parent": "Other",
+  "components": "Varies by product",
+  "hasBattery": false,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ }
+]
