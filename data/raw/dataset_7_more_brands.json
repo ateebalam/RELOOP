@@ -1,0 +1,160 @@
+[
+  {
+    "brand": "vivo (and iQOO)",
+    "parentCompany": null,
+    "website": "https://www.vivo.com/in",
+    "supportUrl": "https://www.vivo.com/in/support",
+    "serviceLocatorUrl": "https://www.vivo.com/in/support/service-center",
+    "warrantyUrl": "https://www.vivo.com/in/about-vivo/after-service-policy",
+    "delhiLocatorUrl": null,
+    "categories": [
+      "smartphones"
+    ],
+    "indiaAvailability": "yes",
+    "phone": "1800-208-3388 (24x7), 1800-102-3388 (24x7), 1800-208-4488 (X-series only)",
+    "whatsapp": "9289643388",
+    "sourceUrl": "https://www.vivo.com/in/support/service-center",
+    "additionalSourceUrls": [
+      "https://www.vivo.com/in/content/find-vivo-iqoo-authorised-service-center-near-me",
+      "https://www.vivo.com/in/activity/service"
+    ],
+    "lastVerified": "2026-12-26",
+    "confidence": "high",
+    "verificationNotes": "vivo's guide says the same locator finds both vivo and iQOO authorised centres. It also offers appointment and doorstep pickup booking by phone. Its e-waste partner is Karo Sambhav."
+  },
+  {
+    "brand": "Google Pixel",
+    "parentCompany": "Google",
+    "website": "https://store.google.com/in/",
+    "supportUrl": "https://support.google.com/pixelphone/answer/7173456?hl=en-IN",
+    "serviceLocatorUrl": "https://support.google.com/pixelphone/answer/7173456?hl=en-IN",
+    "warrantyUrl": null,
+    "delhiLocatorUrl": "https://store.google.com/in/magazine/repaircenter?hl=en-IN",
+    "categories": [
+      "smartphones",
+      "earbuds",
+      "smartwatches"
+    ],
+    "indiaAvailability": "yes",
+    "sourceUrl": "https://store.google.com/in/magazine/repaircenter?hl=en-IN",
+    "lastVerified": "2026-12-26",
+    "confidence": "high",
+    "verificationNotes": "Google lists four exclusive repair centres, including one in Delhi, covering phones, earbuds and watches. Where no centre is nearby, repair can start online through the Google Store."
+  },
+  {
+    "brand": "ASUS",
+    "parentCompany": null,
+    "website": "https://www.asus.com/in/",
+    "supportUrl": "https://www.asus.com/in/microsite/service-center-locator/",
+    "serviceLocatorUrl": "https://www.asus.com/in/microsite/service-center-locator/",
+    "warrantyUrl": "https://www.asus.com/in/support/warranty-status-inquiry",
+    "delhiLocatorUrl": null,
+    "categories": [
+      "laptops",
+      "monitors",
+      "networking"
+    ],
+    "indiaAvailability": "yes",
+    "phone": "1800 2090 365 (consumer)",
+    "sourceUrl": "https://www.asus.com/in/microsite/service-center-locator/",
+    "lastVerified": "2026-12-26",
+    "confidence": "medium",
+    "verificationNotes": "The locator page's sample entry contained an obviously placeholder address (Anytown, CA), so its data should not be scraped. Use the locator as a link only."
+  },
+  {
+    "brand": "Sony",
+    "parentCompany": null,
+    "website": "https://www.sony.co.in/",
+    "supportUrl": "https://www.sony.co.in/electronics/support/audio-video-accessories-other-av-accessories/dlc-heu30/articles/00191873",
+    "serviceLocatorUrl": "https://www.sony.co.in/electronics/support/audio-video-accessories-other-av-accessories/dlc-heu30/articles/00191873",
+    "warrantyUrl": null,
+    "delhiLocatorUrl": null,
+    "categories": [
+      "headphones",
+      "earbuds",
+      "speakers",
+      "gaming"
+    ],
+    "indiaAvailability": "yes",
+    "sourceUrl": "https://www.sony.co.in/electronics/support/audio-video-accessories-other-av-accessories/dlc-heu30/articles/00191873",
+    "lastVerified": "2026-12-26",
+    "confidence": "medium",
+    "verificationNotes": "Sony's page says its authorised centres service BRAVIA TVs, headphones, soundbars and speakers. PlayStation service coverage is not confirmed."
+  },
+  {
+    "brand": "boAt",
+    "parentCompany": null,
+    "website": "https://www.boat-lifestyle.com/",
+    "supportUrl": "https://support.boat-lifestyle.com/",
+    "serviceLocatorUrl": "https://www.boat-lifestyle.com/pages/service-center-list",
+    "warrantyUrl": "https://www.boat-lifestyle.com/pages/warranty",
+    "categories": [
+      "earbuds",
+      "headphones",
+      "smartwatches",
+      "speakers"
+    ],
+    "indiaAvailability": "yes",
+    "phone": "022-6918-1920 (9am-7pm, closed Sundays)",
+    "sourceUrl": "https://support.boat-lifestyle.com/",
+    "additionalSourceUrls": [
+      "https://m.media-amazon.com/images/I/51vNOnG+EfL.pdf"
+    ],
+    "lastVerified": "2026-12-26",
+    "confidence": "medium",
+    "verificationNotes": "The service-centre URL comes from a warranty summary document, not the boAt site itself, so it's unopened. The support page warns payments should go only through official channels. Warranty period is 1 year on audio accessories per that summary."
+  },
+  {
+    "brand": "Fire-Boltt",
+    "parentCompany": null,
+    "website": "https://www.fireboltt.com/",
+    "supportUrl": "https://www.fireboltt.com/pages/support",
+    "serviceLocatorUrl": "https://www.fireboltt.com/pages/service-center",
+    "warrantyUrl": "https://www.fireboltt.com/pages/warranty-support",
+    "categories": [
+      "smartwatches",
+      "speakers"
+    ],
+    "indiaAvailability": "yes",
+    "sourceUrl": "https://www.fireboltt.com/pages/support",
+    "lastVerified": "2026-12-26",
+    "confidence": "medium",
+    "verificationNotes": "Its policy says warranty service is repair only unless stated, and bluetooth speakers carry 12 months. The locator URL comes from an Amazon brand-contact page."
+  },
+  {
+    "brand": "Noise",
+    "parentCompany": null,
+    "website": null,
+    "supportUrl": "https://support.gonoise.com",
+    "serviceLocatorUrl": null,
+    "warrantyUrl": null,
+    "delhiLocatorUrl": null,
+    "categories": [
+      "smartwatches",
+      "earbuds"
+    ],
+    "indiaAvailability": "yes",
+    "sourceUrl": "https://www.moonproduct.in/insights/how-to-check-claim-boult-warranty-india/",
+    "lastVerified": "2026-12-26",
+    "confidence": "low",
+    "verificationNotes": "The support portal address comes from a third-party warranty guide, which says 1 year from invoice and 3 months on accessories. Not verified on Noise's own site."
+  },
+  {
+    "brand": "JBL (Harman)",
+    "parentCompany": "Harman",
+    "website": null,
+    "supportUrl": null,
+    "serviceLocatorUrl": "https://support.jbl.com/in/en/product-support/service-center-locator.html",
+    "warrantyUrl": null,
+    "categories": [
+      "speakers",
+      "headphones",
+      "earbuds"
+    ],
+    "indiaAvailability": "yes",
+    "sourceUrl": "https://www.amazon.in/gp/help/customer/display.html?nodeId=202064020",
+    "lastVerified": "2026-12-26",
+    "confidence": "low",
+    "verificationNotes": "The locator URL appears in an Amazon brand-contact page and has not been opened. The JBL support page itself was not checked."
+  }
+]

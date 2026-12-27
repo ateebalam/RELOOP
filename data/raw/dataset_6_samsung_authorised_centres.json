@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Authorised Samsung Service Center - The British Motor Car Com (1934) P Ltd",
+    "category": "Authorised service",
+    "address": "N45, Pratap Building, Connaught Place, New Delhi 110001",
+    "pincode": "110001",
+    "phone": "+918882918741",
+    "acceptedDevices": [
+      "mobile"
+    ],
+    "supportedBrands": [
+      "Samsung"
+    ],
+    "sourceUrl": "https://servicecenter.samsungdigitalservicecenter.com/location/delhi",
+    "lastVerified": "2026-12-26",
+    "verificationStatus": "official_locator_seen",
+    "confidence": "high",
+    "verificationNotes": "Open until 8 PM at time of check. Repair types, warranty and walk-in versus appointment not captured."
+  },
+  {
+    "name": "Authorised Samsung Service Center - Hotline Communication",
+    "category": "Authorised service",
+    "address": "No 10185/C, Naiwala, Arya Samaj Road, Karol Bagh, New Delhi 110005",
+    "pincode": "110005",
+    "phone": "+919811644448",
+    "acceptedDevices": [
+      "mobile"
+    ],
+    "supportedBrands": [
+      "Samsung"
+    ],
+    "sourceUrl": "https://servicecenter.samsungdigitalservicecenter.com/location/delhi",
+    "lastVerified": "2026-12-26",
+    "verificationStatus": "official_locator_seen",
+    "confidence": "high",
+    "verificationNotes": "Same as above."
+  },
+  {
+    "name": "Authorised Samsung Service Center - Landmark Enterprises",
+    "category": "Authorised service",
+    "address": "Ground Floor, Shop No 1, E/12, Kamla Nagar, New Delhi 110007",
+    "pincode": "110007",
+    "phone": "+919217837222",
+    "acceptedDevices": [
+      "mobile"
+    ],
+    "supportedBrands": [
+      "Samsung"
+    ],
+    "sourceUrl": "https://servicecenter.samsungdigitalservicecenter.com/location/delhi",
+    "lastVerified": "2026-12-26",
+    "verificationStatus": "official_locator_seen",
+    "confidence": "medium",
+    "verificationNotes": "The phone number's attribution was ambiguous in the extract, so confirm it on the locator."
+  },
+  {
+    "name": "Authorised Samsung Service Center - Vinayak Communications",
+    "category": "Authorised service",
+    "address": "Shop No 15, Ground Floor, Hudson Line, Kingsway Camp, GTB Nagar, New Delhi 110009",
+    "pincode": "110009",
+    "phone": "+918447520005",
+    "acceptedDevices": [
+      "mobile"
+    ],
+    "supportedBrands": [
+      "Samsung"
+    ],
+    "sourceUrl": "https://servicecenter.samsungdigitalservicecenter.com/location/delhi",
+    "lastVerified": "2026-12-26",
+    "verificationStatus": "official_locator_seen",
+    "confidence": "high",
+    "verificationNotes": "Showed as closed at time of check (evening)."
+  },
+  {
+    "name": "Authorised Samsung Service Center - Care Zone",
+    "category": "Authorised service",
+    "address": "No A16, 1st Floor, Tagore Market, Kirti Nagar, New Delhi 110015",
+    "pincode": "110015",
+    "phone": "+919555333503",
+    "acceptedDevices": [
+      "mobile"
+    ],
+    "supportedBrands": [
+      "Samsung"
+    ],
+    "sourceUrl": "https://servicecenter.samsungdigitalservicecenter.com/location/delhi",
+    "lastVerified": "2026-12-26",
+    "verificationStatus": "official_locator_seen",
+    "confidence": "high",
+    "verificationNotes": "Also listed as a DPCC collection point in the DPCC list (A-16, Tagore Market)."
+  },
+  {
+    "name": "Authorised Samsung Service Center - Parama Retail Solutions (India) Pvt Ltd (Saket)",
+    "category": "Authorised service",
+    "address": "No F29, Select City Walk, A3 District Center, Saket, New Delhi 110017",
+    "pincode": "110017",
+    "phone": "+919899226108",
+    "acceptedDevices": [
+      "mobile"
+    ],
+    "supportedBrands": [
+      "Samsung"
+    ],
+    "sourceUrl": "https://servicecenter.samsungdigitalservicecenter.com/location/delhi",
+    "lastVerified": "2026-12-26",
+    "verificationStatus": "official_locator_seen",
+    "confidence": "high",
+    "verificationNotes": "The same operator has a second branch at Netaji Subhash Place (110034)."
+  }
+]

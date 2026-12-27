@@ -1,0 +1,23 @@
+[
+ {
+  "device_id": "GOO-P8",
+  "brand": "Google",
+  "model": "Pixel 8",
+  "model_code": null,
+  "component_id": "GOO-P8-OFFICIAL_REPAIR_MANUAL_(ALL_MODULES)",
+  "component_name": "Official repair manual (all modules)",
+  "component_type": "manual",
+  "assembly_parent": null,
+  "exists_in_model": "NOT_AVAILABLE",
+  "independently_replaceable": null,
+  "part_number": null,
+  "part_number_note": null,
+  "compatible_model": null,
+  "compat_evidence": null,
+  "safety_notes": null,
+  "source_url": "https://www.ifixit.com/Document/JNMGv311ZNBbsoFB/Pixel-8-Repair-Manual-V2-English-Final-Version.pdf",
+  "source_type": "Official manual hosted by iFixit",
+  "verification_label": "VERIFIED",
+  "last_verified": "2026-12-26"
+ }
+]

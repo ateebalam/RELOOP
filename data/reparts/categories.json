@@ -1,0 +1,27 @@
+[
+ {
+  "id": "smartphone",
+  "name": "Smartphone",
+  "researched": true
+ },
+ {
+  "id": "laptop-or-computer",
+  "name": "Laptop or computer",
+  "researched": false
+ },
+ {
+  "id": "tablet",
+  "name": "Tablet",
+  "researched": false
+ },
+ {
+  "id": "television-or-monitor",
+  "name": "Television or monitor",
+  "researched": false
+ },
+ {
+  "id": "other-electronics",
+  "name": "Other electronics",
+  "researched": false
+ }
+]

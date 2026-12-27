@@ -1,0 +1,65 @@
+[
+ {
+  "group": "Screen",
+  "method": "test on a known-good board; touch and colour test",
+  "visual": "cracks, lifting, discoloration",
+  "rejectIf": "cracks, pressure marks, dead pixels, ghost touch",
+  "verificationStatus": "UNVERIFIED"
+ },
+ {
+  "group": "Battery",
+  "method": "cycle count / capacity via diagnostics, voltage check",
+  "visual": "swelling, deformation, damage",
+  "rejectIf": "any swelling, puncture, corrosion",
+  "verificationStatus": "UNVERIFIED"
+ },
+ {
+  "group": "Camera modules",
+  "method": "install on known-good board and capture test shots",
+  "visual": "lens scratches, dust, cracked glass",
+  "rejectIf": "cracked lens, focus failure, OIS noise",
+  "verificationStatus": "UNVERIFIED"
+ },
+ {
+  "group": "Motherboard / logic board",
+  "method": "power-on on bench supply; current draw check",
+  "visual": "liquid marks, burn, corrosion",
+  "rejectIf": "liquid damage, locked account, data not sanitised",
+  "verificationStatus": "UNVERIFIED"
+ },
+ {
+  "group": "Speakers / earpiece",
+  "method": "play test tone",
+  "visual": "debris, mesh damage",
+  "rejectIf": "distortion, water damage",
+  "verificationStatus": "UNVERIFIED"
+ },
+ {
+  "group": "SIM tray",
+  "method": "fit test",
+  "visual": "bent or rusted",
+  "rejectIf": "bent, corroded",
+  "verificationStatus": "UNVERIFIED"
+ },
+ {
+  "group": "USB-C port / daughterboard",
+  "method": "charge and data test",
+  "visual": "bent pins, debris, corrosion",
+  "rejectIf": "burned or bent pins",
+  "verificationStatus": "UNVERIFIED"
+ },
+ {
+  "group": "Back cover / enclosure",
+  "method": "visual",
+  "visual": "cracks, bends",
+  "rejectIf": "cracks, bent frame",
+  "verificationStatus": "UNVERIFIED"
+ },
+ {
+  "group": "mmWave / antenna modules",
+  "method": "signal test on known-good device",
+  "visual": "connector damage",
+  "rejectIf": "damaged contacts",
+  "verificationStatus": "UNVERIFIED"
+ }
+]
