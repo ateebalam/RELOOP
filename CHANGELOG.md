@@ -1,5 +1,7 @@
 # Changelog
 ## 2.2 integration
+- Shared device IDs (data/master_devices.json), part status and grades, option comparison, net calculator, copyable enquiry, DataSafe page.
+- Not done: new device or company research, provider accounts, quotations, transactions.
 - ReParts combined with the Delhi directory branch. Phase 0 audit in AUDIT.md.
 
 ## ReParts, phases 1 to 3 (smartphones)

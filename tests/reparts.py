@@ -22,6 +22,12 @@ try:
         g.select_option('[data-rp=category]', 'tablet'); ok('unresearched category', 'not yet researched' in g.inner_text('#rp'))
         ok('no overflow', g.evaluate('document.documentElement.scrollWidth <= innerWidth'))
         g.click('[data-go=directory]'); g.wait_for_selector('.prov'); ok('directory still works', g.locator('.prov').count() == 5)
+        c = run(); g.select_option('[data-rp="p.SAM-S24-SCREEN"]', 'damaged') if g.locator('[data-rp="p.SAM-S24-SCREEN"]').count() else None
+        ok('own view lowers result', c('Screen') == 'Likely damaged')
+        g.fill('[data-rp="c.price"]', '1000'); g.press('[data-rp="c.price"]', 'Tab'); g.fill('[data-rp="c.test"]', '150'); g.press('[data-rp="c.test"]', 'Tab'); ok('net value', '₹850' in g.inner_text('#rp'))
+        c = run(battery='bad'); ok('unsafe blocks resale', 'Blocked: unsafe battery' in g.inner_text('#rp') and 'none offered' in g.input_value('#rp textarea'))
+        g.click('[data-go=datasafe]'); g.wait_for_timeout(300); ok('datasafe page', 'Handover record' in g.inner_text('body'))
+        ids = [m['id'] for m in json.load(open('data/master_devices.json'))]; ok('unique device ids', len(ids) == len(set(ids)))
         ok('no page errors', not err); b.close()
 finally:
     srv.kill()

@@ -318,7 +318,7 @@ function buildChecklist(path, a) {
 /* ---------- state ---------- */
 var state = { a: {}, path: null, checks: {} };
 var view = 'home';
-var VIEWS = ['home', 'device', 'brand', 'model', 'condition', 'details', 'results', 'checklist', 'learn', 'about', 'directory', 'reparts'];
+var VIEWS = ['home', 'device', 'brand', 'model', 'condition', 'details', 'results', 'checklist', 'learn', 'about', 'directory', 'reparts', 'datasafe'];
 var learnTab = 'phone';
 var toastTimer = null;
 
@@ -391,11 +391,11 @@ var LOGO = '<svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width
 
 /* ---------- views ---------- */
 function header() {
-  var cur = (view === 'learn' || view === 'about' || view === 'directory' || view === 'reparts') ? view : (view === 'home' ? 'home' : 'assess');
+  var cur = (view === 'learn' || view === 'about' || view === 'directory' || view === 'reparts' || view === 'datasafe') ? view : (view === 'home' ? 'home' : 'assess');
   function nb(v, label, extra) { return '<button type="button" data-go="' + v + '"' + (cur === (extra || v) ? ' aria-current="page"' : '') + '>' + label + '</button>'; }
   return '<a class="skip" href="#main" data-skip>Skip to content</a><header class="top"><div class="wrap">' +
     '<button type="button" class="brand" data-go="home" aria-label="ReLoop home">' + LOGO + 'ReLoop</button>' +
-    '<nav class="nav" aria-label="Main">' + nb('home', 'Home') + nb('directory', 'Find a Service') + nb('reparts', 'ReParts') + nb('learn', 'Learn') + nb('about', 'About') +
+    '<nav class="nav" aria-label="Main">' + nb('home', 'Home') + nb('directory', 'Find a Service') + nb('reparts', 'ReParts') + nb('datasafe', 'DataSafe') + nb('learn', 'Learn') + nb('about', 'About') +
     '<button type="button" class="cta" data-go="device">' + (state.a.device && !detailsComplete(state.a) ? 'Continue assessment' : 'Start assessment') + '</button></nav></div></header>';
 }
 function footer() {
@@ -595,9 +595,9 @@ function go(v) {
 function render() {
   view = guard(view);
   var app = document.getElementById('app');
-  var body = ({ home: homeView, device: deviceView, brand: function () { return window.ReLoopFlow.brand(state.a, stepper(2)); }, model: function () { return window.ReLoopFlow.model(state.a, stepper(3)); }, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, learn: learnView, about: aboutView, reparts: window.RePartsPage.view, directory: window.ReLoopDirectory.view })[view]();
+  var body = ({ home: homeView, device: deviceView, brand: function () { return window.ReLoopFlow.brand(state.a, stepper(2)); }, model: function () { return window.ReLoopFlow.model(state.a, stepper(3)); }, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, learn: learnView, about: aboutView, reparts: window.RePartsPage.view, datasafe: window.RePartsPage.safe, directory: window.ReLoopDirectory.view })[view]();
   app.innerHTML = header() + '<main id="main">' + body + '</main>' + footer();
-  document.title = view === 'home' ? 'ReLoop' : 'ReLoop · ' + ({ device: 'Choose device', brand: 'Brand', model: 'Model', condition: 'Condition', details: 'Details', results: 'Your options', checklist: 'Checklist', learn: 'Learn', about: 'About', reparts: 'ReParts', directory: 'Find a Service' })[view];
+  document.title = view === 'home' ? 'ReLoop' : 'ReLoop · ' + ({ device: 'Choose device', brand: 'Brand', model: 'Model', condition: 'Condition', details: 'Details', results: 'Your options', checklist: 'Checklist', learn: 'Learn', about: 'About', reparts: 'ReParts', datasafe: 'DataSafe', directory: 'Find a Service' })[view];
   if (view === 'checklist') { updateProgress(); }
   if (view === 'reparts') { window.RePartsPage.mount(); }
   if (view === 'directory') { window.ReLoopDirectory.mount(); }
@@ -689,7 +689,7 @@ function start(data) {
   state.a = {}; state.path = null; save();
   view = parseHash();
   var nav = window.performance && performance.getEntriesByType('navigation')[0];
-  if ((nav && nav.type === 'reload') || ['learn', 'about', 'directory', 'reparts'].indexOf(view) < 0) { view = 'home'; try { history.replaceState(null, '', '#home'); } catch (e) {} }
+  if ((nav && nav.type === 'reload') || ['learn', 'about', 'directory', 'reparts', 'datasafe'].indexOf(view) < 0) { view = 'home'; try { history.replaceState(null, '', '#home'); } catch (e) {} }
   render();
   window.__navigated = true;
 }

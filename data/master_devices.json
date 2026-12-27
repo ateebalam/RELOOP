@@ -1,0 +1,806 @@
+[
+ {
+  "id": "dev-samsung-galaxy-s23",
+  "brand": "Samsung",
+  "model": "Galaxy S23",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-a54-5g",
+  "brand": "Samsung",
+  "model": "Galaxy A54 5G",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-m34-5g",
+  "brand": "Samsung",
+  "model": "Galaxy M34 5G",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-apple-iphone-13",
+  "brand": "Apple",
+  "model": "iPhone 13",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-apple-iphone-14",
+  "brand": "Apple",
+  "model": "iPhone 14",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-apple-iphone-15",
+  "brand": "Apple",
+  "model": "iPhone 15",
+  "category": "phone",
+  "repartsId": "APL-IP15",
+  "sources": [
+   "app",
+   "directory",
+   "reparts"
+  ]
+ },
+ {
+  "id": "dev-apple-ipad-10th-generation",
+  "brand": "Apple",
+  "model": "iPad (10th generation)",
+  "category": "tablet",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-apple-macbook-air-m1",
+  "brand": "Apple",
+  "model": "MacBook Air (M1)",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-xiaomi-xiaomi-13-pro",
+  "brand": "Xiaomi",
+  "model": "Xiaomi 13 Pro",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-redmi-redmi-note-13",
+  "brand": "Redmi",
+  "model": "Redmi Note 13",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-vivo-vivo-v29",
+  "brand": "Vivo",
+  "model": "Vivo V29",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-oneplus-oneplus-11",
+  "brand": "OnePlus",
+  "model": "OnePlus 11",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-google-pixel-pixel-7a",
+  "brand": "Google Pixel",
+  "model": "Pixel 7a",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-dell-inspiron-15",
+  "brand": "Dell",
+  "model": "Inspiron 15",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-hp-pavilion-15",
+  "brand": "HP",
+  "model": "Pavilion 15",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-lenovo-ideapad-slim-3",
+  "brand": "Lenovo",
+  "model": "IdeaPad Slim 3",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-s24",
+  "brand": "Samsung",
+  "model": "Galaxy S24",
+  "category": "phone",
+  "repartsId": "SAM-S24",
+  "sources": [
+   "app",
+   "directory",
+   "reparts"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-s22",
+  "brand": "Samsung",
+  "model": "Galaxy S22",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-a15-5g",
+  "brand": "Samsung",
+  "model": "Galaxy A15 5G",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-a34-5g",
+  "brand": "Samsung",
+  "model": "Galaxy A34 5G",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-m14-5g",
+  "brand": "Samsung",
+  "model": "Galaxy M14 5G",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-f15-5g",
+  "brand": "Samsung",
+  "model": "Galaxy F15 5G",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-tab-s9",
+  "brand": "Samsung",
+  "model": "Galaxy Tab S9",
+  "category": "tablet",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-tab-a9",
+  "brand": "Samsung",
+  "model": "Galaxy Tab A9",
+  "category": "tablet",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-watch6",
+  "brand": "Samsung",
+  "model": "Galaxy Watch6",
+  "category": "watch",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-buds2-pro",
+  "brand": "Samsung",
+  "model": "Galaxy Buds2 Pro",
+  "category": "audio",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-apple-iphone-11",
+  "brand": "Apple",
+  "model": "iPhone 11",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-apple-iphone-12",
+  "brand": "Apple",
+  "model": "iPhone 12",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-apple-iphone-16",
+  "brand": "Apple",
+  "model": "iPhone 16",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-apple-iphone-se-3rd-generation",
+  "brand": "Apple",
+  "model": "iPhone SE (3rd generation)",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-apple-macbook-air-m2",
+  "brand": "Apple",
+  "model": "MacBook Air (M2)",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-apple-macbook-pro-14-inch",
+  "brand": "Apple",
+  "model": "MacBook Pro 14-inch",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-apple-apple-watch-series-9",
+  "brand": "Apple",
+  "model": "Apple Watch Series 9",
+  "category": "watch",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-apple-airpods-pro-2nd-generation",
+  "brand": "Apple",
+  "model": "AirPods Pro (2nd generation)",
+  "category": "audio",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-xiaomi-xiaomi-14",
+  "brand": "Xiaomi",
+  "model": "Xiaomi 14",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-xiaomi-xiaomi-12-pro",
+  "brand": "Xiaomi",
+  "model": "Xiaomi 12 Pro",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-redmi-redmi-note-12",
+  "brand": "Redmi",
+  "model": "Redmi Note 12",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-redmi-redmi-13c",
+  "brand": "Redmi",
+  "model": "Redmi 13C",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-redmi-redmi-12-5g",
+  "brand": "Redmi",
+  "model": "Redmi 12 5G",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-vivo-vivo-t2x",
+  "brand": "Vivo",
+  "model": "Vivo T2x",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-vivo-vivo-y28",
+  "brand": "Vivo",
+  "model": "Vivo Y28",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-vivo-vivo-v30",
+  "brand": "Vivo",
+  "model": "Vivo V30",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-oppo-oppo-a78",
+  "brand": "Oppo",
+  "model": "Oppo A78",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-oppo-oppo-reno-11",
+  "brand": "Oppo",
+  "model": "Oppo Reno 11",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-oppo-oppo-f25-pro",
+  "brand": "Oppo",
+  "model": "Oppo F25 Pro",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-oneplus-oneplus-12",
+  "brand": "OnePlus",
+  "model": "OnePlus 12",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-oneplus-oneplus-11r",
+  "brand": "OnePlus",
+  "model": "OnePlus 11R",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-oneplus-oneplus-nord-ce-3",
+  "brand": "OnePlus",
+  "model": "OnePlus Nord CE 3",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-google-pixel-pixel-7",
+  "brand": "Google Pixel",
+  "model": "Pixel 7",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-google-pixel-pixel-8",
+  "brand": "Google Pixel",
+  "model": "Pixel 8",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-google-pixel-pixel-8a",
+  "brand": "Google Pixel",
+  "model": "Pixel 8a",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-dell-vostro-3520",
+  "brand": "Dell",
+  "model": "Vostro 3520",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-dell-latitude-5440",
+  "brand": "Dell",
+  "model": "Latitude 5440",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-dell-xps-13",
+  "brand": "Dell",
+  "model": "XPS 13",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-hp-hp-15s",
+  "brand": "HP",
+  "model": "HP 15s",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-hp-victus-15",
+  "brand": "HP",
+  "model": "Victus 15",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-hp-elitebook-840",
+  "brand": "HP",
+  "model": "EliteBook 840",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-lenovo-thinkpad-e14",
+  "brand": "Lenovo",
+  "model": "ThinkPad E14",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-lenovo-loq-15",
+  "brand": "Lenovo",
+  "model": "LOQ 15",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-lenovo-yoga-slim-7",
+  "brand": "Lenovo",
+  "model": "Yoga Slim 7",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-asus-vivobook-15",
+  "brand": "Asus",
+  "model": "Vivobook 15",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-asus-zenbook-14",
+  "brand": "Asus",
+  "model": "Zenbook 14",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-asus-tuf-gaming-a15",
+  "brand": "Asus",
+  "model": "TUF Gaming A15",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-s26-ultra",
+  "brand": "Samsung",
+  "model": "Galaxy S26 Ultra",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-s26",
+  "brand": "Samsung",
+  "model": "Galaxy S26",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-s26-fe",
+  "brand": "Samsung",
+  "model": "Galaxy S26 FE",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-s25-ultra",
+  "brand": "Samsung",
+  "model": "Galaxy S25 Ultra",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app",
+   "directory"
+  ]
+ },
+ {
+  "id": "dev-google-pixel-8",
+  "brand": "Google",
+  "model": "Pixel 8",
+  "category": "phone",
+  "repartsId": "GOO-P8",
+  "sources": [
+   "app",
+   "reparts"
+  ]
+ },
+ {
+  "id": "dev-motorola-moto-g-5g-2024",
+  "brand": "Motorola",
+  "model": "Moto G 5G (2024)",
+  "category": "phone",
+  "repartsId": "MOT-G5G24",
+  "sources": [
+   "app",
+   "reparts"
+  ]
+ },
+ {
+  "id": "dev-motorola-moto-g-5g-2025",
+  "brand": "Motorola",
+  "model": "Moto G 5G (2025)",
+  "category": "phone",
+  "repartsId": "MOT-G5G25",
+  "sources": [
+   "app",
+   "reparts"
+  ]
+ },
+ {
+  "id": "dev-motorola-moto-g-2026",
+  "brand": "Motorola",
+  "model": "Moto G (2026)",
+  "category": "phone",
+  "repartsId": "MOT-G2026",
+  "sources": [
+   "app",
+   "reparts"
+  ]
+ },
+ {
+  "id": "dev-nothing-phone-2",
+  "brand": "Nothing",
+  "model": "Phone (2)",
+  "category": "phone",
+  "repartsId": "NOT-P2",
+  "sources": [
+   "app",
+   "reparts"
+  ]
+ },
+ {
+  "id": "dev-apple-iphone-all-models",
+  "brand": "Apple",
+  "model": "iPhone (all models)",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "directory"
+  ]
+ }
+]

@@ -45,3 +45,5 @@ Work on a branch, run the tests and open a pull request. Include a source and da
 Preliminary component assessment for a few smartphones. Rebuild data with `python3 scripts/import_reparts.py`; to add devices, extend the CSVs in `data/reparts/raw/`. Records are only partly verified.
 
 See `AUDIT.md` for current data counts and known gaps.
+
+Run `python3 scripts/build_master.py` after changing any device list.

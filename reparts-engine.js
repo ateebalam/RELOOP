@@ -22,5 +22,17 @@ function classify(part, a) {
   if (a[key] === 'ok') return r('reusable', 'You reported it works. A technician still has to confirm this.', 'medium');
   return r('testing', 'Your answers cannot show the condition of this part.');
 }
-window.RePartsEngine = { questions: Q, classify: classify };
+/* the user's own view of a part can lower a result, never lift a safety hold */
+function assess(part, a, own) {
+  var c = classify(part, a);
+  if (c.status !== 'hold' && c.status !== 'na') {
+    if (own === 'damaged') c = { status: 'damaged', label: LABEL.damaged, reason: 'You marked this part as damaged.', confidence: 'medium' };
+    else if (own === 'missing') c = { status: 'na', label: 'Missing', reason: 'You marked this part as missing.', confidence: 'medium' };
+    else if ((own === 'untested' || own === 'unknown') && c.status === 'reusable') c = { status: 'testing', label: LABEL.testing, reason: 'You have not confirmed this part.', confidence: 'low' };
+  }
+  c.grade = c.status === 'reusable' ? 'A: reuse candidate (provisional)' : c.status === 'hold' ? 'D: controlled disposal or rejection' : c.status === 'damaged' ? (/screen|port|board|assembly-front/.test(part.kind) ? 'B: repair candidate (provisional)' : 'C: material recovery candidate (provisional)') : part.kind === 'adhesive' ? 'C: material recovery candidate' : 'Not graded until tested';
+  return c;
+}
+function net(revenue, costs) { return revenue > 0 ? revenue - costs.reduce(function (t, x) { return t + (x > 0 ? x : 0); }, 0) : null; }
+window.RePartsEngine = { questions: Q, classify: classify, assess: assess, net: net };
 })();

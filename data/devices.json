@@ -10,7 +10,10 @@
    "OnePlus",
    "Google Pixel",
    "POCO",
-   "iQOO"
+   "iQOO",
+   "Google",
+   "Motorola",
+   "Nothing"
   ],
   "tablet": [
    "Samsung",
@@ -878,6 +881,66 @@
    "sourceUrl": "https://www.samsung.com/in/smartphones/galaxy-s/",
    "lastVerified": "2026-12-26",
    "infoStatus": "Manufacturer-level information only"
+  },
+  {
+   "manufacturer": "Google",
+   "model": "Pixel 8",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "https://www.ifixit.com/Device/Google_Pixel_8",
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
+  },
+  {
+   "manufacturer": "Motorola",
+   "model": "Moto G 5G (2024)",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "https://www.ifixit.com/Device/Motorola_Moto_G_5G_(2024)",
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
+  },
+  {
+   "manufacturer": "Motorola",
+   "model": "Moto G 5G (2025)",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "https://www.ifixit.com/Guide/Motorola+Moto+G+5G+(2025)+LCD+screen+Replacement/219159",
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
+  },
+  {
+   "manufacturer": "Motorola",
+   "model": "Moto G (2026)",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "https://www.ifixit.com/Device/Motorola_Moto_G_2026",
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
+  },
+  {
+   "manufacturer": "Nothing",
+   "model": "Phone (2)",
+   "category": "phone",
+   "identifier": "",
+   "supportUrl": "",
+   "eraseUrl": "",
+   "instructions": "",
+   "sourceUrl": "https://www.ifixit.com/Device/Nothing_Phone_(2)",
+   "lastVerified": "",
+   "infoStatus": "Model information not verified"
   }
  ]
 }
