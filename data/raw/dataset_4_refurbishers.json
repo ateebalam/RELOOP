@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Taj Computer Solutions Pvt Ltd",
+    "category": "Refurbisher",
+    "address": "B-2/28, Mohan Cooperative Industrial Estate, Badarpur, New Delhi 110044",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "pincode": "110044",
+    "phone": "9999585963 (government list)",
+    "email": null,
+    "website": null,
+    "services": [
+      "refurbishment"
+    ],
+    "acceptedDevices": null,
+    "registrationId": null,
+    "registrationAuthority": "DPCC list of refurbishers",
+    "capacity": "4.33 tonne/day (as listed)",
+    "bookingUrl": null,
+    "serviceArea": null,
+    "sourceUrl": "https://www.ndmc.gov.in/pdf/dpcc_approved_list_of_e-waste_dismantlers_recyclers_refurbishers_collection_center_of_recycler.pdf",
+    "additionalSourceUrls": [],
+    "lastVerified": "2026-12-26",
+    "verificationStatus": "listed_in_government_list",
+    "confidence": "medium",
+    "verificationNotes": "Industrial refurbisher, not a consumer-facing service. Whether it takes consumer devices is unknown."
+  },
+  {
+    "name": "Ewaster",
+    "category": "Refurbisher",
+    "address": "99/2, Second Floor, Block-A, Wazirpur Industrial Area, Delhi 110052",
+    "city": "Delhi",
+    "state": "Delhi",
+    "pincode": "110052",
+    "phone": "8700471133 (government list)",
+    "email": null,
+    "website": null,
+    "services": [
+      "refurbishment"
+    ],
+    "acceptedDevices": null,
+    "registrationId": null,
+    "registrationAuthority": "DPCC list of refurbishers",
+    "capacity": "2.0 tonne/day (as listed)",
+    "bookingUrl": null,
+    "serviceArea": null,
+    "sourceUrl": "https://www.ndmc.gov.in/pdf/dpcc_approved_list_of_e-waste_dismantlers_recyclers_refurbishers_collection_center_of_recycler.pdf",
+    "additionalSourceUrls": [],
+    "lastVerified": "2026-12-26",
+    "verificationStatus": "listed_in_government_list",
+    "confidence": "medium",
+    "verificationNotes": "Same limitations as above."
+  }
+]

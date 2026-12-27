@@ -1,0 +1,80 @@
+[
+  {
+    "manufacturer": "Samsung",
+    "model": "Galaxy S26 Ultra",
+    "category": "smartphone",
+    "productFamily": "Galaxy S",
+    "identifier": null,
+    "productUrl": "https://www.samsung.com/in/smartphones/galaxy-s/",
+    "supportUrl": "https://www.samsung.com/in/support/service-center/",
+    "repairUrl": "https://servicecenter.samsungdigitalservicecenter.com/location/delhi",
+    "eraseUrl": "https://www.samsung.com/in/support/mobile-devices/perform-a-factory-reset-on-samsung-galaxy-device/",
+    "instructions": "Manufacturer-level guidance for Galaxy phones: Settings > General management > Reset > Factory data reset > Reset > Delete all, then enter Samsung account password. Back up first.",
+    "sourceUrl": "https://www.samsung.com/in/smartphones/galaxy-s/",
+    "lastVerified": "2026-12-26",
+    "infoStatus": "model listed officially; instructions are manufacturer-level, not model-specific"
+  },
+  {
+    "manufacturer": "Samsung",
+    "model": "Galaxy S26",
+    "category": "smartphone",
+    "productFamily": "Galaxy S",
+    "identifier": null,
+    "productUrl": "https://www.samsung.com/in/smartphones/galaxy-s/",
+    "supportUrl": "https://www.samsung.com/in/support/service-center/",
+    "repairUrl": "https://servicecenter.samsungdigitalservicecenter.com/location/delhi",
+    "eraseUrl": "https://www.samsung.com/in/support/mobile-devices/perform-a-factory-reset-on-samsung-galaxy-device/",
+    "instructions": "Manufacturer-level (see Galaxy S26 Ultra).",
+    "sourceUrl": "https://www.samsung.com/in/smartphones/galaxy-s/",
+    "lastVerified": "2026-12-26",
+    "infoStatus": "model listed officially; instructions are manufacturer-level"
+  },
+  {
+    "manufacturer": "Samsung",
+    "model": "Galaxy S26 FE",
+    "category": "smartphone",
+    "productFamily": "Galaxy S",
+    "identifier": null,
+    "productUrl": "https://www.samsung.com/in/smartphones/galaxy-s26//buy/",
+    "supportUrl": "https://www.samsung.com/in/support/service-center/",
+    "repairUrl": "https://servicecenter.samsungdigitalservicecenter.com/location/delhi",
+    "eraseUrl": "https://www.samsung.com/in/support/mobile-devices/perform-a-factory-reset-on-samsung-galaxy-device/",
+    "instructions": "Manufacturer-level (see Galaxy S26 Ultra).",
+    "sourceUrl": "https://www.samsung.com/in/smartphones/galaxy-s26//buy/",
+    "lastVerified": "2026-12-26",
+    "infoStatus": "model listed officially; instructions are manufacturer-level"
+  },
+  {
+    "manufacturer": "Samsung",
+    "model": "Galaxy S25 Ultra",
+    "category": "smartphone",
+    "productFamily": "Galaxy S",
+    "identifier": null,
+    "productUrl": "https://www.samsung.com/in/smartphones/galaxy-s25/buy/",
+    "supportUrl": "https://www.samsung.com/in/support/service-center/",
+    "repairUrl": "https://servicecenter.samsungdigitalservicecenter.com/location/delhi",
+    "eraseUrl": "https://www.samsung.com/in/support/mobile-devices/perform-a-factory-reset-on-samsung-galaxy-device/",
+    "instructions": "Manufacturer-level (see Galaxy S26 Ultra).",
+    "sourceUrl": "https://www.samsung.com/in/smartphones/galaxy-s/",
+    "lastVerified": "2026-12-26",
+    "infoStatus": "model listed officially; instructions are manufacturer-level"
+  },
+  {
+    "manufacturer": "Apple",
+    "model": "iPhone (all models)",
+    "category": "smartphone",
+    "productFamily": "iPhone",
+    "identifier": null,
+    "productUrl": "https://www.apple.com/in/",
+    "supportUrl": "https://images.apple.com/in/contact/",
+    "repairUrl": "https://locate.apple.com/in/en/",
+    "eraseUrl": "https://support.apple.com/en-in/109511",
+    "instructions": "Manufacturer-level: sign out of your Apple account, then Settings > General > Transfer or Reset > Erase All Content and Settings. Apple also offers a Mac or Windows method to erase and restore.",
+    "sourceUrl": "https://support.apple.com/en-in/109511",
+    "additionalSourceUrls": [
+      "https://support.apple.com/en-in/guide/iphone/iph7a2a9399b/ios"
+    ],
+    "lastVerified": "2026-12-26",
+    "infoStatus": "manufacturer-level guidance; no individual iPhone model records added yet"
+  }
+]

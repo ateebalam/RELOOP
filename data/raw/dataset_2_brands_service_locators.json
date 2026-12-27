@@ -1,0 +1,140 @@
+[
+  {
+    "brand": "Samsung",
+    "parentCompany": null,
+    "website": "https://www.samsung.com/in/",
+    "supportUrl": "https://www.samsung.com/in/support/service-center/",
+    "serviceLocatorUrl": "https://servicecenter.samsungdigitalservicecenter.com/location/delhi",
+    "warrantyUrl": null,
+    "delhiLocatorUrl": "https://servicecenter.samsungdigitalservicecenter.com/location/delhi",
+    "categories": [
+      "smartphones",
+      "tablets",
+      "smartwatches",
+      "earbuds",
+      "monitors"
+    ],
+    "indiaAvailability": "yes",
+    "sourceUrl": "https://www.samsung.com/in/support/service-center/",
+    "lastVerified": "2026-12-26",
+    "confidence": "high",
+    "verificationNotes": "Categories reflect the brand's product range and were not confirmed against the locator. A separate CE locator exists for appliances and electronics."
+  },
+  {
+    "brand": "Apple",
+    "parentCompany": null,
+    "website": "https://www.apple.com/in/",
+    "supportUrl": "https://images.apple.com/in/contact/",
+    "serviceLocatorUrl": "https://locate.apple.com/in/en/",
+    "warrantyUrl": null,
+    "delhiLocatorUrl": null,
+    "categories": [
+      "smartphones",
+      "laptops",
+      "tablets",
+      "smartwatches",
+      "earbuds"
+    ],
+    "indiaAvailability": "yes",
+    "sourceUrl": "https://locate.apple.com/in/en/",
+    "lastVerified": "2026-12-26",
+    "confidence": "high",
+    "verificationNotes": "A single locator that searches by location. Delhi NCR providers still need extracting."
+  },
+  {
+    "brand": "Dell",
+    "parentCompany": null,
+    "website": "https://www.dell.com/en-in",
+    "supportUrl": "https://www.dell.com/en-in/lp/dt/contact-us",
+    "serviceLocatorUrl": "https://www.dell.com/support/home/en-in/servicecenter",
+    "warrantyUrl": null,
+    "delhiLocatorUrl": null,
+    "categories": [
+      "laptops",
+      "monitors"
+    ],
+    "indiaAvailability": "yes",
+    "sourceUrl": "https://www.dell.com/support/home/en-in/servicecenter",
+    "lastVerified": "2026-12-26",
+    "confidence": "high",
+    "verificationNotes": "The page advises booking an appointment before visiting."
+  },
+  {
+    "brand": "HP",
+    "parentCompany": null,
+    "website": null,
+    "supportUrl": "https://support.hp.com/in-en/help/service-center",
+    "serviceLocatorUrl": "https://support.hp.com/in-en/help/service-center",
+    "warrantyUrl": null,
+    "delhiLocatorUrl": null,
+    "categories": [
+      "laptops",
+      "monitors",
+      "printers"
+    ],
+    "indiaAvailability": "yes",
+    "sourceUrl": "https://support.hp.com/in-en/help/service-center",
+    "additionalSourceUrls": [
+      "https://www.hpconnect.in/experience-centers"
+    ],
+    "lastVerified": "2026-12-26",
+    "confidence": "high",
+    "verificationNotes": "HP Connect is a separate experience-centre network and may not equal an authorised service centre."
+  },
+  {
+    "brand": "Lenovo",
+    "parentCompany": null,
+    "website": null,
+    "supportUrl": "https://support.lenovo.com/in/en/lenovo-service-provider/",
+    "serviceLocatorUrl": "https://support.lenovo.com/in/en/lenovo-service-provider/",
+    "warrantyUrl": null,
+    "delhiLocatorUrl": "https://locate.lenovo.com/in/en/stores?city=New%20Delhi",
+    "categories": [
+      "laptops",
+      "tablets"
+    ],
+    "indiaAvailability": "yes",
+    "sourceUrl": "https://support.lenovo.com/in/en/lenovo-service-provider/",
+    "lastVerified": "2026-12-26",
+    "confidence": "medium",
+    "verificationNotes": "The Delhi link lists stores, not necessarily service centres."
+  },
+  {
+    "brand": "Xiaomi (incl. Redmi, POCO)",
+    "parentCompany": null,
+    "website": "https://www.mi.com/in/",
+    "supportUrl": "https://www.mi.com/in/service/index.html",
+    "serviceLocatorUrl": "https://www.mi.com/in/service/service-center/",
+    "warrantyUrl": null,
+    "delhiLocatorUrl": null,
+    "categories": [
+      "smartphones",
+      "tablets",
+      "smartwatches"
+    ],
+    "indiaAvailability": "yes",
+    "sourceUrl": "https://www.mi.com/in/service/service-center/",
+    "lastVerified": "2026-12-26",
+    "confidence": "medium",
+    "verificationNotes": "Redmi and POCO are treated under Xiaomi support here, not confirmed per sub-brand. A third-party site claims 16 Delhi locations, unverified."
+  },
+  {
+    "brand": "OnePlus",
+    "parentCompany": null,
+    "website": "https://www.oneplus.in/",
+    "supportUrl": "https://www.oneplus.in/support/service-center?from=foot",
+    "serviceLocatorUrl": "https://www.oneplus.in/experience-service-centers",
+    "warrantyUrl": null,
+    "delhiLocatorUrl": null,
+    "categories": [
+      "smartphones",
+      "earbuds",
+      "tablets"
+    ],
+    "indiaAvailability": "yes",
+    "sourceUrl": "https://www.oneplus.in/support/service-center?from=foot",
+    "lastVerified": "2026-12-26",
+    "confidence": "medium",
+    "verificationNotes": "The locator page loads dynamically, so Delhi centres were not extracted."
+  }
+]

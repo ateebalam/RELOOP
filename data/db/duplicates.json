@@ -1,0 +1,26 @@
+[
+ {
+  "name": "Shiv Shakti Metals",
+  "collection": "recyclers",
+  "keptId": "recyclers-shiv-shakti-metals-9",
+  "from_": "existing recyclers"
+ },
+ {
+  "name": "Shiv Shakti Metals (Delhi collection centre)",
+  "collection": "collection_centres",
+  "keptId": "collection_centres-shiv-shakti-metals-delhi-colle-8",
+  "from_": "existing collection-centres"
+ },
+ {
+  "name": "Taj Computer Solutions Pvt. Ltd.",
+  "collection": "refurbishers",
+  "keptId": "refurbishers-taj-computer-solutions-pvt-ltd-1",
+  "from_": "existing companies"
+ },
+ {
+  "name": "Ewaster",
+  "collection": "refurbishers",
+  "keptId": "refurbishers-ewaster-2",
+  "from_": "existing companies"
+ }
+]
