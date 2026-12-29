@@ -191,7 +191,7 @@
  },
  {
   "price_id": "PRC011",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV012",
   "device_model": "Galaxy S24 Ultra",
   "component_type": "DISPLAY",
   "service_item": "Screen repair",
@@ -206,11 +206,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC012",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV012",
   "device_model": "Galaxy S24 Ultra",
   "component_type": "DISPLAY",
   "service_item": "Screen module",
@@ -225,11 +225,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC013",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV012",
   "device_model": "Galaxy S24 Ultra",
   "component_type": "BATTERY",
   "service_item": "Battery",
@@ -244,11 +244,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC014",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV012",
   "device_model": "Galaxy S24 Ultra",
   "component_type": "CAMERA",
   "service_item": "Camera",
@@ -263,11 +263,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC015",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV012",
   "device_model": "Galaxy S24 Ultra",
   "component_type": "BACK_COVER",
   "service_item": "Back cover",
@@ -282,7 +282,7 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC016",
@@ -381,7 +381,7 @@
  },
  {
   "price_id": "PRC021",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV010",
   "device_model": "Galaxy S23",
   "component_type": "DISPLAY",
   "service_item": "Screen repair",
@@ -396,11 +396,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC022",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV010",
   "device_model": "Galaxy S23",
   "component_type": "DISPLAY",
   "service_item": "Screen module",
@@ -415,11 +415,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC023",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV010",
   "device_model": "Galaxy S23",
   "component_type": "BATTERY",
   "service_item": "Battery",
@@ -434,11 +434,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC024",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV010",
   "device_model": "Galaxy S23",
   "component_type": "CAMERA",
   "service_item": "Camera",
@@ -453,11 +453,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC025",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV010",
   "device_model": "Galaxy S23",
   "component_type": "BACK_COVER",
   "service_item": "Back cover",
@@ -472,7 +472,7 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC026",
@@ -571,7 +571,7 @@
  },
  {
   "price_id": "PRC031",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV011",
   "device_model": "Galaxy S23 Ultra",
   "component_type": "DISPLAY",
   "service_item": "Screen repair",
@@ -586,11 +586,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC032",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV011",
   "device_model": "Galaxy S23 Ultra",
   "component_type": "DISPLAY",
   "service_item": "Screen module",
@@ -605,11 +605,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC033",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV011",
   "device_model": "Galaxy S23 Ultra",
   "component_type": "BATTERY",
   "service_item": "Battery",
@@ -624,11 +624,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC034",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV011",
   "device_model": "Galaxy S23 Ultra",
   "component_type": "CAMERA",
   "service_item": "Camera",
@@ -643,11 +643,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC035",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV011",
   "device_model": "Galaxy S23 Ultra",
   "component_type": "BACK_COVER",
   "service_item": "Back cover",
@@ -662,7 +662,7 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC036",
@@ -1046,7 +1046,7 @@
  },
  {
   "price_id": "PRC056",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV013",
   "device_model": "Galaxy S22",
   "component_type": "DISPLAY",
   "service_item": "Screen repair",
@@ -1061,11 +1061,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC057",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV013",
   "device_model": "Galaxy S22",
   "component_type": "DISPLAY",
   "service_item": "Screen module",
@@ -1080,11 +1080,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC058",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV013",
   "device_model": "Galaxy S22",
   "component_type": "BATTERY",
   "service_item": "Battery",
@@ -1099,11 +1099,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC059",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV013",
   "device_model": "Galaxy S22",
   "component_type": "CAMERA",
   "service_item": "Camera",
@@ -1118,11 +1118,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC060",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV013",
   "device_model": "Galaxy S22",
   "component_type": "BACK_COVER",
   "service_item": "Back cover",
@@ -1137,7 +1137,7 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_OFFICIAL",
   "confidence": "HIGH",
-  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost."
+  "research_notes": "Samsung India 'recommended retail price' for out-of-warranty repair. This is a service price, not a component purchase price; do not present it as a parts cost. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC061",
@@ -1346,7 +1346,7 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_MULTIPLE_SOURCES",
   "confidence": "HIGH",
-  "research_notes": "Corroborated by three independent reports checking the same store; the Servify store itself was not opened."
+  "research_notes": "Corroborated by three independent reports checking the same store; the Servify store itself was not opened. Corroborated by four further independent publications reporting the same Apple and Servify price table (S170, S172, S173, S174), which raises this from a single-source observation."
  },
  {
   "price_id": "PRC072",
@@ -1365,11 +1365,11 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_MULTIPLE_SOURCES",
   "confidence": "HIGH",
-  "research_notes": "Same figure reported by Gizbot and Smartprix."
+  "research_notes": "Same figure reported by Gizbot and Smartprix. Corroborated by four further independent publications reporting the same Apple and Servify price table (S170, S172, S173, S174), which raises this from a single-source observation."
  },
  {
   "price_id": "PRC073",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV007",
   "device_model": "iPhone 13",
   "component_type": "BATTERY",
   "service_item": "Genuine Apple battery part (self-service repair)",
@@ -1384,7 +1384,7 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_MULTIPLE_SOURCES",
   "confidence": "MEDIUM",
-  "research_notes": "Reported consistently across four outlets."
+  "research_notes": "Reported consistently across four outlets. Corroborated by four further independent publications reporting the same Apple and Servify price table (S170, S172, S173, S174), which raises this from a single-source observation. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC074",
@@ -1403,7 +1403,7 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_MULTIPLE_SOURCES",
   "confidence": "HIGH",
-  "research_notes": "Matches Geekman and Gizbot."
+  "research_notes": "Matches Geekman and Gizbot. Corroborated by four further independent publications reporting the same Apple and Servify price table (S170, S172, S173, S174), which raises this from a single-source observation."
  },
  {
   "price_id": "PRC075",
@@ -1422,7 +1422,7 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_MULTIPLE_SOURCES",
   "confidence": "MEDIUM",
-  "research_notes": "Also reported by Geekman."
+  "research_notes": "Also reported by Geekman. Corroborated by four further independent publications reporting the same Apple and Servify price table (S170, S172, S173, S174), which raises this from a single-source observation."
  },
  {
   "price_id": "PRC076",
@@ -1441,7 +1441,7 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_MULTIPLE_SOURCES",
   "confidence": "MEDIUM",
-  "research_notes": "Two independent sources agree on this figure."
+  "research_notes": "Two independent sources agree on this figure. Corroborated by four further independent publications reporting the same Apple and Servify price table (S170, S172, S173, S174), which raises this from a single-source observation."
  },
  {
   "price_id": "PRC077",
@@ -1460,7 +1460,7 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_MULTIPLE_SOURCES",
   "confidence": "HIGH",
-  "research_notes": "Also reported by Geekman."
+  "research_notes": "Also reported by Geekman. Corroborated by four further independent publications reporting the same Apple and Servify price table (S170, S172, S173, S174), which raises this from a single-source observation."
  },
  {
   "price_id": "PRC078",
@@ -1479,7 +1479,7 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_MULTIPLE_SOURCES",
   "confidence": "HIGH",
-  "research_notes": "Consistent across Geekman, Smartprix and Reuz."
+  "research_notes": "Consistent across Geekman, Smartprix and Reuz. Corroborated by four further independent publications reporting the same Apple and Servify price table (S170, S172, S173, S174), which raises this from a single-source observation."
  },
  {
   "price_id": "PRC079",
@@ -1496,9 +1496,9 @@
   "source_url": "https://us.smartprix.com/bytes/apple-self-service-repair-in-india-is-here-and-makes-little-sense/",
   "source_id": "S070",
   "date_researched": "2026-12-27",
-  "verification_status": "THIRD_PARTY_ONLY",
+  "verification_status": "VERIFIED_MULTIPLE_SOURCES",
   "confidence": "MEDIUM",
-  "research_notes": "Two aggregator tables agree; store not opened."
+  "research_notes": "Two aggregator tables agree; store not opened. Corroborated by four further independent publications reporting the same Apple and Servify price table (S170, S172, S173, S174), which raises this from a single-source observation."
  },
  {
   "price_id": "PRC080",
@@ -1515,9 +1515,9 @@
   "source_url": "https://us.smartprix.com/bytes/apple-self-service-repair-in-india-is-here-and-makes-little-sense/",
   "source_id": "S070",
   "date_researched": "2026-12-27",
-  "verification_status": "THIRD_PARTY_ONLY",
+  "verification_status": "VERIFIED_MULTIPLE_SOURCES",
   "confidence": "MEDIUM",
-  "research_notes": "Single secondary source for this line."
+  "research_notes": "Single secondary source for this line. Corroborated by four further independent publications reporting the same Apple and Servify price table (S170, S172, S173, S174), which raises this from a single-source observation."
  },
  {
   "price_id": "PRC081",
@@ -1550,7 +1550,7 @@
   "tax_note": "Excludes tax",
   "market": "India",
   "currency": "INR",
-  "source_url": "https://apple-parts.trackit.co.in/india/mobile/iphone-15/battery-replacement/",
+  "source_url": "https://apple-parts.trackit.co.in/india/mobile/iphone-15/",
   "source_id": "S071",
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_MULTIPLE_SOURCES",
@@ -1597,7 +1597,7 @@
  },
  {
   "price_id": "PRC085",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV007",
   "device_model": "iPhone 13",
   "component_type": "BATTERY",
   "service_item": "Apple India out-of-warranty battery service",
@@ -1612,7 +1612,7 @@
   "date_researched": "2026-12-27",
   "verification_status": "VERIFIED_MULTIPLE_SOURCES",
   "confidence": "HIGH",
-  "research_notes": "Also reported by Geekman and CashKr."
+  "research_notes": "Also reported by Geekman and CashKr. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC086",
@@ -1673,7 +1673,7 @@
  },
  {
   "price_id": "PRC089",
-  "device_id": "NOT_LINKED",
+  "device_id": "DEV003",
   "device_model": "iPhone 15 Pro Max",
   "component_type": "DISPLAY",
   "service_item": "Apple India out-of-warranty screen service",
@@ -1688,7 +1688,7 @@
   "date_researched": "2026-12-27",
   "verification_status": "THIRD_PARTY_ONLY",
   "confidence": "MEDIUM",
-  "research_notes": "Aggregator only for this model."
+  "research_notes": "Aggregator only for this model. Device link resolved in Phase 4: the price row named this model but carried NOT_LINKED, and a matching device_master record exists."
  },
  {
   "price_id": "PRC090",
@@ -1746,5 +1746,347 @@
   "verification_status": "THIRD_PARTY_ONLY",
   "confidence": "LOW",
   "research_notes": "Marketplace listing quoting a different part code to the other seller for the same model. Recorded as a discrepancy, not a resolved fact."
+ },
+ {
+  "price_id": "PRC093",
+  "device_id": "DEV034",
+  "device_model": "edge 70 pro+",
+  "component_type": "DISPLAY",
+  "service_item": "Touch Panel LCM Assembly (display)",
+  "price_inr": "6415",
+  "price_type": "GENUINE_PART_RETAIL_PRICE_INR_EXCL_GST",
+  "includes": "Genuine part only; labour, taxes and adhesive charged separately",
+  "tax_note": "Excludes taxes and labour",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/133816/~/india-out-of-warranty-parts-price-list",
+  "source_id": "S194",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "HIGH",
+  "research_notes": "Price published by Motorola India effective 1 November 2026 for this exact model number. Motorola states a labour charge and an adhesive charge apply in addition, so this is a part price and not a repair total."
+ },
+ {
+  "price_id": "PRC094",
+  "device_id": "DEV034",
+  "device_model": "edge 70 pro+",
+  "component_type": "BATTERY",
+  "service_item": "Battery",
+  "price_inr": "3403",
+  "price_type": "GENUINE_PART_RETAIL_PRICE_INR_EXCL_GST",
+  "includes": "Genuine part only; labour, taxes and adhesive charged separately",
+  "tax_note": "Excludes taxes and labour",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/133816/~/india-out-of-warranty-parts-price-list",
+  "source_id": "S194",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "HIGH",
+  "research_notes": "Price published by Motorola India effective 1 November 2026 for this exact model number. Motorola states a labour charge and an adhesive charge apply in addition, so this is a part price and not a repair total."
+ },
+ {
+  "price_id": "PRC095",
+  "device_id": "DEV035",
+  "device_model": "edge 60 pro",
+  "component_type": "DISPLAY",
+  "service_item": "Touch Panel LCM Assembly (display)",
+  "price_inr": "7125",
+  "price_type": "GENUINE_PART_RETAIL_PRICE_INR_EXCL_GST",
+  "includes": "Genuine part only; labour, taxes and adhesive charged separately",
+  "tax_note": "Excludes taxes and labour",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/133816/~/india-out-of-warranty-parts-price-list",
+  "source_id": "S194",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "HIGH",
+  "research_notes": "Price published by Motorola India effective 1 November 2026 for this exact model number. Motorola states a labour charge and an adhesive charge apply in addition, so this is a part price and not a repair total."
+ },
+ {
+  "price_id": "PRC096",
+  "device_id": "DEV035",
+  "device_model": "edge 60 pro",
+  "component_type": "BATTERY",
+  "service_item": "Battery",
+  "price_inr": "2582",
+  "price_type": "GENUINE_PART_RETAIL_PRICE_INR_EXCL_GST",
+  "includes": "Genuine part only; labour, taxes and adhesive charged separately",
+  "tax_note": "Excludes taxes and labour",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/133816/~/india-out-of-warranty-parts-price-list",
+  "source_id": "S194",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "HIGH",
+  "research_notes": "Price published by Motorola India effective 1 November 2026 for this exact model number. Motorola states a labour charge and an adhesive charge apply in addition, so this is a part price and not a repair total."
+ },
+ {
+  "price_id": "PRC097",
+  "device_id": "DEV036",
+  "device_model": "razr 60",
+  "component_type": "DISPLAY",
+  "service_item": "Touch Panel LCM Assembly (main display)",
+  "price_inr": "27717",
+  "price_type": "GENUINE_PART_RETAIL_PRICE_INR_EXCL_GST",
+  "includes": "Genuine part only; labour, taxes and adhesive charged separately",
+  "tax_note": "Excludes taxes and labour",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/133816/~/india-out-of-warranty-parts-price-list",
+  "source_id": "S194",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "HIGH",
+  "research_notes": "Price published by Motorola India effective 1 November 2026 for this exact model number. Motorola states a labour charge and an adhesive charge apply in addition, so this is a part price and not a repair total."
+ },
+ {
+  "price_id": "PRC098",
+  "device_id": "DEV036",
+  "device_model": "razr 60",
+  "component_type": "DISPLAY",
+  "service_item": "CLI display (cover display)",
+  "price_inr": "6912",
+  "price_type": "GENUINE_PART_RETAIL_PRICE_INR_EXCL_GST",
+  "includes": "Genuine part only; labour, taxes and adhesive charged separately",
+  "tax_note": "Excludes taxes and labour",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/133816/~/india-out-of-warranty-parts-price-list",
+  "source_id": "S194",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "HIGH",
+  "research_notes": "Price published by Motorola India effective 1 November 2026 for this exact model number. Motorola states a labour charge and an adhesive charge apply in addition, so this is a part price and not a repair total."
+ },
+ {
+  "price_id": "PRC099",
+  "device_id": "DEV036",
+  "device_model": "razr 60",
+  "component_type": "BATTERY",
+  "service_item": "Battery 1",
+  "price_inr": "1154",
+  "price_type": "GENUINE_PART_RETAIL_PRICE_INR_EXCL_GST",
+  "includes": "Genuine part only; labour, taxes and adhesive charged separately",
+  "tax_note": "Excludes taxes and labour",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/133816/~/india-out-of-warranty-parts-price-list",
+  "source_id": "S194",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "HIGH",
+  "research_notes": "Price published by Motorola India effective 1 November 2026 for this exact model number. Motorola states a labour charge and an adhesive charge apply in addition, so this is a part price and not a repair total."
+ },
+ {
+  "price_id": "PRC100",
+  "device_id": "DEV036",
+  "device_model": "razr 60",
+  "component_type": "BATTERY",
+  "service_item": "Battery 2",
+  "price_inr": "1995",
+  "price_type": "GENUINE_PART_RETAIL_PRICE_INR_EXCL_GST",
+  "includes": "Genuine part only; labour, taxes and adhesive charged separately",
+  "tax_note": "Excludes taxes and labour",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/133816/~/india-out-of-warranty-parts-price-list",
+  "source_id": "S194",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "HIGH",
+  "research_notes": "Price published by Motorola India effective 1 November 2026 for this exact model number. Motorola states a labour charge and an adhesive charge apply in addition, so this is a part price and not a repair total."
+ },
+ {
+  "price_id": "PRC101",
+  "device_id": "DEV037",
+  "device_model": "Moto g85 5G",
+  "component_type": "DISPLAY",
+  "service_item": "Touch Panel LCM Assembly (display)",
+  "price_inr": "5522",
+  "price_type": "GENUINE_PART_RETAIL_PRICE_INR_EXCL_GST",
+  "includes": "Genuine part only; labour, taxes and adhesive charged separately",
+  "tax_note": "Excludes taxes and labour",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/133816/~/india-out-of-warranty-parts-price-list",
+  "source_id": "S194",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "HIGH",
+  "research_notes": "Price published by Motorola India effective 1 November 2026 for this exact model number. Motorola states a labour charge and an adhesive charge apply in addition, so this is a part price and not a repair total."
+ },
+ {
+  "price_id": "PRC102",
+  "device_id": "DEV037",
+  "device_model": "Moto g85 5G",
+  "component_type": "BATTERY",
+  "service_item": "Battery",
+  "price_inr": "1175",
+  "price_type": "GENUINE_PART_RETAIL_PRICE_INR_EXCL_GST",
+  "includes": "Genuine part only; labour, taxes and adhesive charged separately",
+  "tax_note": "Excludes taxes and labour",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/133816/~/india-out-of-warranty-parts-price-list",
+  "source_id": "S194",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "HIGH",
+  "research_notes": "Price published by Motorola India effective 1 November 2026 for this exact model number. Motorola states a labour charge and an adhesive charge apply in addition, so this is a part price and not a repair total."
+ },
+ {
+  "price_id": "PRC103",
+  "device_id": "DEV038",
+  "device_model": "Moto g45 5G",
+  "component_type": "DISPLAY",
+  "service_item": "Touch Panel LCM Assembly (display)",
+  "price_inr": "2090",
+  "price_type": "GENUINE_PART_RETAIL_PRICE_INR_EXCL_GST",
+  "includes": "Genuine part only; labour, taxes and adhesive charged separately",
+  "tax_note": "Excludes taxes and labour",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/133816/~/india-out-of-warranty-parts-price-list",
+  "source_id": "S194",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "HIGH",
+  "research_notes": "Price published by Motorola India effective 1 November 2026 for this exact model number. Motorola states a labour charge and an adhesive charge apply in addition, so this is a part price and not a repair total."
+ },
+ {
+  "price_id": "PRC104",
+  "device_id": "DEV038",
+  "device_model": "Moto g45 5G",
+  "component_type": "BATTERY",
+  "service_item": "Battery",
+  "price_inr": "1095",
+  "price_type": "GENUINE_PART_RETAIL_PRICE_INR_EXCL_GST",
+  "includes": "Genuine part only; labour, taxes and adhesive charged separately",
+  "tax_note": "Excludes taxes and labour",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/133816/~/india-out-of-warranty-parts-price-list",
+  "source_id": "S194",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "HIGH",
+  "research_notes": "Price published by Motorola India effective 1 November 2026 for this exact model number. Motorola states a labour charge and an adhesive charge apply in addition, so this is a part price and not a repair total."
+ },
+ {
+  "price_id": "PRC105",
+  "device_id": "DEV039",
+  "device_model": "Moto g34 5G",
+  "component_type": "DISPLAY",
+  "service_item": "Touch Panel LCM Assembly (display)",
+  "price_inr": "2516",
+  "price_type": "GENUINE_PART_RETAIL_PRICE_INR_EXCL_GST",
+  "includes": "Genuine part only; labour, taxes and adhesive charged separately",
+  "tax_note": "Excludes taxes and labour",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/133816/~/india-out-of-warranty-parts-price-list",
+  "source_id": "S194",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "HIGH",
+  "research_notes": "Price published by Motorola India effective 1 November 2026 for this exact model number. Motorola states a labour charge and an adhesive charge apply in addition, so this is a part price and not a repair total."
+ },
+ {
+  "price_id": "PRC106",
+  "device_id": "DEV039",
+  "device_model": "Moto g34 5G",
+  "component_type": "BATTERY",
+  "service_item": "Battery",
+  "price_inr": "1095",
+  "price_type": "GENUINE_PART_RETAIL_PRICE_INR_EXCL_GST",
+  "includes": "Genuine part only; labour, taxes and adhesive charged separately",
+  "tax_note": "Excludes taxes and labour",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/133816/~/india-out-of-warranty-parts-price-list",
+  "source_id": "S194",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "HIGH",
+  "research_notes": "Price published by Motorola India effective 1 November 2026 for this exact model number. Motorola states a labour charge and an adhesive charge apply in addition, so this is a part price and not a repair total."
+ },
+ {
+  "price_id": "PRC107",
+  "device_id": "DEV004",
+  "device_model": "Galaxy S24",
+  "component_type": "DISPLAY",
+  "service_item": "Screen unit within the Samsung Screen Fix+ repair programme",
+  "price_inr": "11500",
+  "price_type": "OFFICIAL_SCREEN_REPAIR_PROGRAM_PRICE_INR",
+  "includes": "Screen unit supplied and fitted within the Screen Fix+ programme; whether labour is separately itemised is not stated",
+  "tax_note": "Tax treatment not stated on the page",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://www.samsung.com/in/care-pack/smartphones-care-pack/",
+  "source_id": "S186",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "MEDIUM",
+  "research_notes": "Samsung India prices this screen at INR 11500 within Screen Fix+. This is higher than the screen repair price on Samsung's own repair cost page for the same model, which is recorded as a separate row in repair_prices rather than reconciled here."
+ },
+ {
+  "price_id": "PRC108",
+  "device_id": "DEV010",
+  "device_model": "Galaxy S23",
+  "component_type": "DISPLAY",
+  "service_item": "Screen unit within the Samsung Screen Fix+ repair programme",
+  "price_inr": "11800",
+  "price_type": "OFFICIAL_SCREEN_REPAIR_PROGRAM_PRICE_INR",
+  "includes": "Screen unit supplied and fitted within the Screen Fix+ programme; whether labour is separately itemised is not stated",
+  "tax_note": "Tax treatment not stated on the page",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://www.samsung.com/in/care-pack/smartphones-care-pack/",
+  "source_id": "S186",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "MEDIUM",
+  "research_notes": "Samsung India prices this screen at INR 11800 within Screen Fix+. This is higher than the screen repair price on Samsung's own repair cost page for the same model, which is recorded as a separate row in repair_prices rather than reconciled here."
+ },
+ {
+  "price_id": "PRC109",
+  "device_id": "DEV011",
+  "device_model": "Galaxy S23 Ultra",
+  "component_type": "DISPLAY",
+  "service_item": "Screen unit within the Samsung Screen Fix+ repair programme",
+  "price_inr": "19400",
+  "price_type": "OFFICIAL_SCREEN_REPAIR_PROGRAM_PRICE_INR",
+  "includes": "Screen unit supplied and fitted within the Screen Fix+ programme; whether labour is separately itemised is not stated",
+  "tax_note": "Tax treatment not stated on the page",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://www.samsung.com/in/care-pack/smartphones-care-pack/",
+  "source_id": "S186",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "MEDIUM",
+  "research_notes": "Samsung India prices this screen at INR 19400 within Screen Fix+. This is higher than the screen repair price on Samsung's own repair cost page for the same model, which is recorded as a separate row in repair_prices rather than reconciled here."
+ },
+ {
+  "price_id": "PRC110",
+  "device_id": "DEV012",
+  "device_model": "Galaxy S24 Ultra",
+  "component_type": "DISPLAY",
+  "service_item": "Screen unit within the Samsung Screen Fix+ repair programme",
+  "price_inr": "20300",
+  "price_type": "OFFICIAL_SCREEN_REPAIR_PROGRAM_PRICE_INR",
+  "includes": "Screen unit supplied and fitted within the Screen Fix+ programme; whether labour is separately itemised is not stated",
+  "tax_note": "Tax treatment not stated on the page",
+  "market": "India",
+  "currency": "INR",
+  "source_url": "https://www.samsung.com/in/care-pack/smartphones-care-pack/",
+  "source_id": "S186",
+  "date_researched": "2026-12-27",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "confidence": "MEDIUM",
+  "research_notes": "Samsung India prices this screen at INR 20300 within Screen Fix+. This is higher than the screen repair price on Samsung's own repair cost page for the same model, which is recorded as a separate row in repair_prices rather than reconciled here."
  }
 ]
