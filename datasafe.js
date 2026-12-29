@@ -25,8 +25,8 @@ function load() {
   if (db) return Promise.resolve();
   if (loading) return loading;
   failed = false;
-  loading = Promise.all(['intel/categories', 'intel/guides', 'intel/videos', 'intel/providers', 'db/brands'].map(function (n) { return T.json('data/' + n + '.json'); }))
-    .then(function (d) { db = { cats: d[0], guides: d[1], videos: d[2], providers: d[3], brands: d[4] }; })
+  loading = Promise.all(['intel/categories', 'intel/guides', 'intel/videos', 'intel/providers', 'db/brands', 'intel/matrix'].map(function (n) { return T.json('data/' + n + '.json'); }))
+    .then(function (d) { db = { cats: d[0], guides: d[1], videos: d[2], providers: d[3], brands: d[4], matrix: d[5] }; })
     .catch(function () { failed = true; }).then(function () { loading = null; });
   return loading;
 }
@@ -136,7 +136,19 @@ function guideBlock(g, r) {
   fields = [['Back up', g.backup_requirement], ['Accounts', g.account_removal]].concat(fields, [['Memory card', g.removable_storage_note], ['SIM and eSIM', g.sim_esim_note]]);
   return '<details open><summary>' + esc(g.manufacturer + ': ' + g.device_scope) + '</summary>' + fields.filter(function (x) { return good(x[1]); }).map(function (x) { return '<p><b>' + x[0] + ':</b> ' + esc(x[1]) + '</p>'; }).join('') + '</details>';
 }
-function results() {
+function scenario() {
+  var c = s.cond, a = s.ask;
+  if (s.cat !== 'smartphone') return null;
+  var id = c.swollen ? 'G' : c.water ? 'F' : c.dead || a.power === 'no' ? 'E' : c.locked || a.unlock === 'no' ? 'J' : c.screen && c.touch ? 'D' : c.screen ? 'C' : c.working && a.unlock === 'yes' ? 'A' : '';
+  return (db.matrix || []).filter(function (m) { return m.scenario_id === 'SCN-' + id; })[0];
+}
+function matrixCard() {
+  var m = scenario();
+  if (!m) return '';
+  return '<div class="card dirguide"><h2>' + esc(m.scenario_label) + '</h2>' + [['Safest route', m.safest_recommended_route], ['Before you start', m.prerequisites], ['Avoid', m.must_avoid], ['Can erasure be checked?', m.erasure_verifiable]].filter(function (x) { return good(x[1]); }).map(function (x) { return '<p><b>' + x[0] + ':</b> ' + esc(x[1]) + '</p>'; }).join('') + '</div>';
+}
+function results() { return results0() + matrixCard(); }
+function results0() {
   var o = out, r = o.route, info = ROUTES[r], self = r === 'self' || r === 'computer' || r === 'maker';
   var guides = o.guides, videos = self ? db.videos.filter(function (v) { return v.device_brand.toLowerCase() === s.brand.toLowerCase() && videoCats(v).indexOf(s.cat) >= 0 && !isRepair(v); }) : [];
   var warnings = [];

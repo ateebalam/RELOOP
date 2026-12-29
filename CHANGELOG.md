@@ -1,4 +1,7 @@
 # Changelog
+## 2.4 phase 1
+- New research merged, price comparison, condition matrix in DataSafe, filler text removed.
+
 ## 2.4
 - ReParts: all 34 categories grouped, model search, storage types, general checklist for unresearched categories, fuller component cards.
 - DataSafe: three-step form, search button with validation, six routes, filtered video list, saved handover record.

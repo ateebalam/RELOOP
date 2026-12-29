@@ -400,7 +400,7 @@ function header() {
     '<button type="button" class="cta" data-go="device">' + (state.a.device && !detailsComplete(state.a) ? 'Continue assessment' : 'Start assessment') + '</button></nav></div></header>';
 }
 function footer() {
-  return '<footer class="foot"><div class="wrap"><p><b>ReLoop</b> is a student design project from Jamia Millia Islamia. It gives general guidance only. It does not diagnose hardware, quote repair costs or certify recyclers, and assessment examples use demonstration data.</p><p>Give Your Old Technology a New Life.</p><p class="footnav">' + ['directory|Find a Service', 'reparts|ReParts', 'datasafe|DataSafe', 'learn|Learn', 'about|About'].map(function (x) { var v = x.split('|'); return '<button type="button" class="linkbtn" data-go="' + v[0] + '">' + v[1] + '</button>'; }).join('') + '</p></div></footer>';
+  return '<footer class="foot"><div class="wrap"><p><b>ReLoop</b> gives general guidance only. It does not diagnose hardware, quote repair costs or certify recyclers.</p><p>Give Your Old Technology a New Life.</p><p class="footnav">' + ['directory|Find a Service', 'reparts|ReParts', 'datasafe|DataSafe', 'learn|Learn', 'about|About'].map(function (x) { var v = x.split('|'); return '<button type="button" class="linkbtn" data-go="' + v[0] + '">' + v[1] + '</button>'; }).join('') + '</p></div></footer>';
 }
 
 function homeView() {
@@ -566,13 +566,11 @@ function learnView() {
 function aboutView() {
   var rows = [['Condition', 'Sets a starting score for each path. A working device favours resell and donate. A dead one favours recycling.'], ['Age', 'Newer devices favour repair and resale. Older ones favour reuse and recycling.'], ['Device type', 'For example, earphones are rarely repaired, and chargers make good spares.'], ['Main problem', 'Common faults such as screens and batteries favour repair. Liquid damage favours recycling.'], ['Battery safety', 'A swollen, hot or leaking battery makes recycling the safest route and rules out passing the device on.'], ['Your priority', 'Money, low effort, helping someone or keeping it in use longest nudge the order.']];
   return '<div class="page"><div class="wrap"><div class="prose"><span class="kicker">About</span><h1 style="font-size:clamp(2rem,4vw,3rem)" tabindex="-1" data-focus>About ReLoop</h1>' +
-    '<p style="font-size:1.1rem">ReLoop is a decision-support prototype that helps students and young adults choose a responsible next step for old electronics.</p>' +
+    '<p style="font-size:1.1rem">ReLoop helps you choose a responsible next step for old electronics.</p>' +
     '<h2>Mission</h2><p>Make the choice between repair, reuse, resell, donate and recycle clear, so fewer devices sit unused in drawers or end up in the wrong waste stream.</p>' +
     '<h2>How the options are ranked</h2><p>The ranking is a set of plain rules, not machine learning. Each answer adds or removes points for each path, and every card on the results page lists the reasons.</p>' +
     '<div class="tscroll"><table class="t"><thead><tr><th>Input</th><th>How it affects the ranking</th></tr></thead><tbody>' + rows.map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-    '<h2>What this prototype is</h2><ul><li>A clickable design prototype that runs in your browser, with nothing sent to a server.</li><li>Built with demonstration data. Resale values and repair costs are not included. Provider listings are kept separately under Find a Service.</li><li>A tool for education and guidance. It does not inspect devices.</li></ul>' +
-    '<h2>Research and validation</h2><p>The design draws on published secondary sources, listed on the Learn page. No interviews, surveys or usability tests were run for this prototype because of the project timeline. The ranking rules are design assumptions and should be validated with real users before any wider use.</p>' +
-    '<h2>Project</h2><p>An individual Design Thinking project by a first-year B.Tech Computer Science and Engineering (Data Science) student at Jamia Millia Islamia.</p>' +
+    '<h2>Good to know</h2><ul><li>Your assessment stays in this browser.</li><li>Prices and listings are not guaranteed. Confirm with the provider.</li></ul>' +
     '<p><button type="button" class="btn btn-primary" data-go="device">Start assessment ' + ico('arrow') + '</button></p></div></div></div>';
 }
 
@@ -603,7 +601,7 @@ function render() {
   app.innerHTML = header() + '<main id="main">' + body + '</main>' + footer();
   document.title = view === 'home' ? 'ReLoop' : 'ReLoop · ' + ({ device: 'Choose device', brand: 'Brand', model: 'Model', condition: 'Condition', details: 'Details', results: 'Your options', checklist: 'Checklist', learn: 'Learn', about: 'About', reparts: 'ReParts', datasafe: 'DataSafe', directory: 'Find a Service' })[view];
   if (view === 'checklist') { updateProgress(); }
-  if (view === 'reparts' && window.RePartsPage) { window.RePartsPage.mount(); }
+  if (view === 'reparts' && window.RePartsPage) { window.RePartsPage.mount(); window.ReLoopValue.mount(); }
   if (view === 'datasafe' && window.DataSafe) { window.DataSafe.mount(); }
   if (view === 'directory') { window.ReLoopDirectory.mount(); }
   var f = app.querySelector('[data-focus]');

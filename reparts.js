@@ -107,7 +107,7 @@ function compare(d, parts) {
   var box = function (k, t) { return '<label>' + t + ' (₹)<input data-rp="c.' + k + '" inputmode="decimal" value="' + esc(s.c[k]) + '"></label>'; };
   var name = d ? d.brand + ' ' + d.model : [s.brand, s.model, '(' + category().name + ')'].filter(Boolean).join(' ');
   var text = 'ReLoop ReParts enquiry\nDevice: ' + name + '\nBattery: ' + (unsafe ? 'UNSAFE' : s.a.battery || 'not applicable') + '\nPossible parts (untested): ' + (unsafe ? 'none offered' : good.map(function (p) { return p.name; }).join(', ') || 'none') + '\nPlease quote, and confirm how data will be handled.';
-  return '<div class="card dirguide"><h2>Compare your options</h2><p><b>Provisional suggestion: ' + head + '.</b> No resale prices are available, so money value is not compared.</p><div class="routes">' + rows.map(function (r) { return '<div class="route"><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('') + '</div>' + findButton() +
+  return '<div class="card dirguide"><h2>Compare your options</h2><p><b>Provisional suggestion: ' + head + '.</b> See “What is it worth?” below for stored prices.</p><div class="routes">' + rows.map(function (r) { return '<div class="route"><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('') + '</div>' + findButton() +
     '<h2>Net recovery calculator</h2><p>' + (n === null ? 'Market quotation required. Enter a quote you received.' : 'Estimated net from your figures: ₹' + n.toFixed(0)) + '</p><div class="filters">' + box('price', 'Quoted amount') + box('test', 'Testing') + box('remove', 'Dismantling') + box('repair', 'Repair') + box('transport', 'Transport') + box('fees', 'Fees') + '</div>' +
     '<h2>Your enquiry</h2><p>ReLoop does not send this. Copy it and send it to a business yourself.</p><textarea class="modelbox" rows="6" readonly>' + esc(text) + '</textarea></div>';
 }
@@ -164,7 +164,7 @@ function draw(bodyOnly) {
 }
 function view() {
   return '<div class="page"><div class="wrap"><span class="kicker">ReLoop ReParts</span><h1 tabindex="-1" data-focus>Which parts might still have value?</h1><p class="dirnote">Model-level component research covers a few smartphones. Other categories offer a clearly labelled general checklist. Buyer matching is not available yet.</p><div id="rp"></div>' +
-    '<div class="card dirguide"><h2>Data safety</h2><p>Back up, sign out and erase before handover. A phone that will not power on still holds data: ask for written proof of sanitisation or destruction, and agree to it first. Never share passwords, PINs or OTPs.</p><p><button type="button" class="btn btn-ghost" data-go="datasafe">Open DataSafe</button></p><h2>Batteries</h2><p>Do not charge, puncture or post a swollen or hot battery. Give it to a qualified handler.</p><h2>How ReLoop plans to earn</h2><p>Commission, business leads, subscriptions and diagnostic referrals. No payments are taken today, and ReLoop does not buy or store parts.</p></div></div></div>';
+    window.ReLoopValue.card + '</div></div>';
 }
 function reset() { s.a = {}; s.own = {}; s.c = {}; s.done = false; s.general = false; s.searched = false; }
 function change(e) {
