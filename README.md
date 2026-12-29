@@ -1,49 +1,53 @@
 # ReLoop
-A student prototype from Jamia Millia Islamia that helps people decide what to do with old electronics.
-
-## Problem
-Unused devices pile up because people are unsure whether to repair, reuse, resell, donate or recycle them, and where to go.
+ReLoop helps people decide what to do with old electronics: repair, reuse, resell, donate or recycle, and how to remove their data first.
 
 ## Features
-- Assessment by device, brand, model, condition and safety.
-- One suggested route with reasons, alternatives and a checklist.
-- Saved results and checklist ticks in your browser.
-- A Delhi NCR directory with search, filters and resale and donation guidance.
-
-## How it works
-Rule-based scoring ranks five routes. Unsafe or unsuitable routes are blocked. Scores are design assumptions, not measurements. The directory reads JSON files in `data/db/` and shows NCR listings by default.
+- Assessment by device, brand, model, condition and safety, with one suggested route, reasons and a checklist.
+- ReParts: find a model, check which parts may be reusable, see compatibility research, and compare five options with recorded prices or your own quotations.
+- DataSafe: a data-removal method for the device and its condition, manufacturer instructions, videos and a handover record.
+- Delhi NCR service directory with search and filters.
+- "Can’t find your device?" request, which the user sends as a GitHub issue, copy or download.
 
 ## Technology
-HTML, CSS, JavaScript and JSON. No backend or build step.
+HTML, CSS, JavaScript and JSON. No backend or build step. Answers and records stay in the browser.
 
 ## Structure
-- `index.html`, `styles.css`: page and styling
-- `app.js`, `flow.js`, `directory.js`: assessment, brand/model and guidance, directory
-- `data/`: datasets (`raw/` research input, `db/` what the app reads)
-- `scripts/import.py`: rebuilds `data/db/`
-- `tests/`: checks
-
-## Live prototype
-https://roaring-dolphin-e32a67.netlify.app/#home
+| Path | Purpose |
+|------|---------|
+| `index.html`, `styles.css` | Page and styling |
+| `app.js`, `flow.js`, `directory.js` | Assessment, brand and model steps, directory |
+| `reparts.js`, `reparts-engine.js`, `pricing.js` | ReParts and price comparison |
+| `datasafe.js`, `record.js`, `missing.js` | DataSafe, handover record, missing-device request |
+| `taxonomy.js` | Shared categories and model matching |
+| `data/research_2_4/` | Research files as supplied |
+| `data/v24/` | What the app reads, built by `scripts/import_24.py` |
+| `tests/` | Checks |
 
 ## Run locally
-`python3 -m http.server 8000`, then open `http://localhost:8000`.
-Tests need Playwright (`pip install playwright`, then `playwright install chromium`):
-`python3 tests/run.py`, `python3 tests/persistence.py`, `python3 tests/data_check.py`.
+    python3 -m http.server 8000
+Open `http://localhost:8000`. Opening `index.html` directly from disk does not work, because the data files are loaded over HTTP.
 
-## Contributing
-Work on a branch, run the tests and open a pull request. Include a source and date with any provider change.
+## Update the research data
+Edit the files in `data/research_2_4/`, then run:
+
+    python3 scripts/import_24.py
+    python3 scripts/validate_24.py
+
+## Tests
+Install Playwright once (`pip install playwright`, then `playwright install chromium`):
+
+    python3 tests/v24.py
+    python3 tests/run.py
+    python3 tests/persistence.py
+    python3 tests/reparts.py
+    python3 tests/data_check.py
+
+## Preview deployment
+In Vercel, deploy the branch `feature/reparts-2-2-unified` as a preview. Pushing to the branch creates a preview when the repository is connected. Do not promote it to production without review.
 
 ## Limitations
-- **Listings are not necessarily verified, operating or accepting your device.** Contact the provider first.
-- Records come from research datasets and published lists, some old or third-party.
-- A research date is not a verification date.
-- No pickup, booking or payment. Results stay in one browser (up to five completed).
-- The map is a regional overview without provider pins.
+- Prices are recorded quotes, estimates and asking prices with dates. They are not offers or completed sales.
+- Component results come from what the user reports. Nothing is tested.
+- Directory listings are not necessarily verified or operating. Contact the provider first.
 
-## ReParts (early)
-Preliminary component assessment for a few smartphones. Rebuild data with `python3 scripts/import_reparts.py`; to add devices, extend the CSVs in `data/reparts/raw/`. Records are only partly verified.
-
-See `AUDIT.md` for current data counts and known gaps.
-
-Run `python3 scripts/build_master.py` after changing any device list.
+See `AUDIT-2.4.md` for data counts and known gaps.

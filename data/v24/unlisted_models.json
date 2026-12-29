@@ -1,0 +1,72 @@
+[
+ {
+  "brand": "",
+  "model": "Motorola edge 60 pro",
+  "category": "smartphone"
+ },
+ {
+  "brand": "Apple",
+  "model": "iPhone 16",
+  "category": "smartphone"
+ },
+ {
+  "brand": "Apple",
+  "model": "iPhone 16 Pro Max",
+  "category": "smartphone"
+ },
+ {
+  "brand": "Apple",
+  "model": "iPhone 17",
+  "category": "smartphone"
+ },
+ {
+  "brand": "Apple",
+  "model": "iPhone 17 Pro",
+  "category": "smartphone"
+ },
+ {
+  "brand": "Samsung",
+  "model": "Galaxy S22 Plus",
+  "category": "smartphone"
+ },
+ {
+  "brand": "Samsung",
+  "model": "Galaxy S22 Ultra",
+  "category": "smartphone"
+ },
+ {
+  "brand": "Samsung",
+  "model": "Galaxy S23 FE",
+  "category": "smartphone"
+ },
+ {
+  "brand": "Samsung",
+  "model": "Galaxy S23 Plus",
+  "category": "smartphone"
+ },
+ {
+  "brand": "Samsung",
+  "model": "Galaxy S24 FE",
+  "category": "smartphone"
+ },
+ {
+  "brand": "Samsung",
+  "model": "Galaxy S24 Plus",
+  "category": "smartphone"
+ },
+ {
+  "brand": "Samsung",
+  "model": "Galaxy S25",
+  "category": "smartphone"
+ },
+ {
+  "brand": "Samsung",
+  "model": "Galaxy S25 Plus",
+  "category": "smartphone"
+ },
+ {
+  "brand": "Samsung",
+  "model": "Galaxy S25 Ultra",
+  "category": "smartphone"
+ }
+]

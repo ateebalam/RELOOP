@@ -3,9 +3,9 @@
 'use strict';
 var YN = [['ok', 'Yes'], ['bad', 'No'], ['unsure', 'Not sure']];
 var Q = [['power', 'Does it power on?', YN], ['screen', 'Is the screen intact and working?', YN], ['battery', 'Battery condition', [['ok', 'No swelling or overheating'], ['bad', 'Swollen, overheating, leaking or smells burnt'], ['unsure', 'Not sure']]],
-  ['water', 'Any water damage?', [['ok', 'No'], ['bad', 'Yes'], ['unsure', 'Not sure']]], ['port', 'Does the charging port work?', YN], ['camera', 'Do the cameras work?', YN], ['speaker', 'Do the speakers work?', YN],
+  ['water', 'Any water damage?', [['ok', 'No'], ['bad', 'Yes'], ['unsure', 'Not sure']]], ['port', 'Does the charging port work?', YN], ['health', 'Does the battery hold a reasonable charge?', YN], ['camera', 'Do the cameras work?', YN], ['speaker', 'Do the speakers work?', YN],
   ['board', 'Has a technician reported motherboard damage?', [['ok', 'No'], ['bad', 'Yes'], ['unsure', 'Not checked']]], ['cover', 'Is the body free of cracks and bends?', YN]];
-var LABEL = { reusable: 'Potentially reusable — user-reported, not tested', testing: 'Requires professional testing', damaged: 'Likely damaged — based on user-reported condition', missing: 'Missing', na: 'Not applicable', hold: 'Safety hold' };
+var LABEL = { reusable: 'Potentially reusable — not physically tested.', testing: 'Requires professional testing.', damaged: 'Likely damaged — based on reported condition.', missing: 'Missing.', na: 'Not applicable', hold: 'Safety hold' };
 function classify(part, a) {
   function r(s, why, conf) { return { status: s, label: LABEL[s], reason: why, confidence: conf || 'low' }; }
   var k = part.kind, unsafe = a.battery === 'bad';
@@ -13,6 +13,7 @@ function classify(part, a) {
   if (unsafe && (k === 'battery' || k === 'assembly-front')) return r('hold', 'Unsafe battery reported. Do not sell, charge or open it. Take it to a qualified handler.', 'medium');
   if (unsafe) return r('testing', 'The unsafe battery must be handled by a professional first.');
   var key = k === 'assembly-front' ? 'screen' : k;
+  if (k === 'battery' && a.health === 'bad') return r('damaged', 'You reported that it no longer holds a reasonable charge.', 'medium');
   if (a[key] === 'bad' && k !== 'battery') return r('damaged', 'You reported a fault in this area.', 'medium');
   if (k === 'board') return r('testing', 'Needs bench testing. It may hold personal data: do not sell it before sanitisation or destruction.');
   if (a.water !== 'ok') return r('testing', 'Water damage is possible; corrosion may be hidden.');

@@ -1,4 +1,4 @@
-/* ReLoop prototype. Vanilla JS, no backend. All guidance is rule-based and uses demonstration data. */
+/* ReLoop. Vanilla JS, no backend. Assessment guidance is rule-based. */
 (function () {
 'use strict';
 
@@ -100,7 +100,7 @@ var OPTIONS = {
   },
   resell: {
     pros: ['Can bring some money back', 'Extends the life of a working device', 'Helps another person afford a device'],
-    cons: ['Prices vary and ReLoop does not estimate them', 'Takes time to list, answer buyers and hand over', 'Faults and scratches must be described honestly'],
+    cons: ['Prices vary; ReParts lists recorded quotes for some models', 'Takes time to list, answer buyers and hand over', 'Faults and scratches must be described honestly'],
     prec: ['Back up, sign out of accounts and erase the device before handing it over', 'Confirm payment has arrived before you hand the device over', 'Meet in a public place or use a platform you trust', 'Keep a note of the buyer and the device identifier'],
     where: 'Trusted resale platforms or buy-back programmes, friends and campus groups, and local shops that buy used devices.',
     link: null
@@ -109,7 +109,7 @@ var OPTIONS = {
     pros: ['Puts a working device to use for someone else', 'Keeps it out of storage and out of the waste stream', 'Can support students and community groups'],
     cons: ['Only suitable for devices that work and are safe', 'Recipients may need a compatible charger or software', 'No money back, and not every group accepts every device type'],
     prec: ['Erase your data and sign out of all accounts first', 'Include the charger or cable if you have one', 'Check the group is genuine and ask what it accepts', 'Never donate a device with a swollen or damaged battery'],
-    where: 'Student clubs and campus drives, registered NGOs and community learning centres, or friends and family who need a spare.',
+    where: 'Registered NGOs, schools and community learning centres, or friends and family who need a spare.',
     link: null
   },
   recycle: {
@@ -297,7 +297,7 @@ function buildChecklist(path, a) {
     ].concat([]));
     sec('Protect your data', 'data', dataItems(a, 'donate'));
     sec('Find a genuine recipient', 'donate', [
-      { id: 'find', t: 'Choose a student club, school, NGO or community group', help: 'Ask what device types they accept and whether they need it erased.' },
+      { id: 'find', t: 'Choose a school, NGO or community group', help: 'Ask what device types they accept and whether they need it erased.' },
       { id: 'check', t: 'Check the group is genuine', help: 'Look for a known organisation and ask who will use the device.' },
       { id: 'ack', t: 'Hand it over in person and note down who received it', help: '' }
     ]);
@@ -318,7 +318,7 @@ function buildChecklist(path, a) {
 /* ---------- state ---------- */
 var state = { a: {}, path: null, checks: {} };
 var view = 'home';
-var VIEWS = ['home', 'device', 'brand', 'model', 'condition', 'details', 'results', 'checklist', 'learn', 'about', 'directory', 'reparts', 'datasafe'];
+var VIEWS = ['home', 'device', 'brand', 'model', 'condition', 'details', 'results', 'checklist', 'learn', 'about', 'directory', 'reparts', 'datasafe', 'missing'];
 var learnTab = 'phone';
 var toastTimer = null;
 
@@ -391,32 +391,37 @@ var LOGO = '<svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width
 
 /* ---------- views ---------- */
 function header() {
-  var cur = (view === 'learn' || view === 'about' || view === 'directory' || view === 'reparts' || view === 'datasafe') ? view : (view === 'home' ? 'home' : 'assess');
+  var cur = /^(learn|about|directory|reparts|datasafe|home|missing)$/.test(view) ? view : 'assess';
   function nb(v, label, extra) { return '<button type="button" data-go="' + v + '"' + (cur === (extra || v) ? ' aria-current="page"' : '') + '>' + label + '</button>'; }
   return '<a class="skip" href="#main" data-skip>Skip to content</a><header class="top"><div class="wrap">' +
     '<button type="button" class="brand" data-go="home" aria-label="ReLoop home">' + LOGO + 'ReLoop</button>' +
     '<button type="button" class="menu" data-menu aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button>' +
-    '<nav class="nav" id="mainnav" aria-label="Main">' + nb('home', 'Home') + nb('directory', 'Find a Service') + nb('reparts', 'ReParts') + nb('datasafe', 'DataSafe') + nb('learn', 'Learn') + nb('about', 'About') +
-    '<button type="button" class="cta" data-go="device">' + (state.a.device && !detailsComplete(state.a) ? 'Continue assessment' : 'Start assessment') + '</button></nav></div></header>';
+    '<nav class="nav" id="mainnav" aria-label="Main">' + nb('home', 'Home') + nb('reparts', 'ReParts') + nb('datasafe', 'DataSafe') + nb('directory', 'Service Directory') + nb('learn', 'Learn') + nb('about', 'About') +
+    '<button type="button" class="cta" data-go="device">' + (state.a.device && !detailsComplete(state.a) ? 'Continue assessment' : 'Assessment') + '</button></nav></div></header>';
 }
 function footer() {
-  return '<footer class="foot"><div class="wrap"><p><b>ReLoop</b> gives general guidance only. It does not diagnose hardware, quote repair costs or certify recyclers.</p><p>Give Your Old Technology a New Life.</p><p class="footnav">' + ['directory|Find a Service', 'reparts|ReParts', 'datasafe|DataSafe', 'learn|Learn', 'about|About'].map(function (x) { var v = x.split('|'); return '<button type="button" class="linkbtn" data-go="' + v[0] + '">' + v[1] + '</button>'; }).join('') + '</p></div></footer>';
+  return '<footer class="foot"><div class="wrap"><p><b>ReLoop</b> gives general guidance. It does not inspect your device, guarantee a price or certify any provider.</p><p>Give Your Old Technology a New Life.</p><p class="footnav">' + ['reparts|ReParts', 'datasafe|DataSafe', 'directory|Service Directory', 'missing|Can’t find your device?', 'learn|Learn', 'about|About'].map(function (x) { var v = x.split('|'); return '<button type="button" class="linkbtn" data-go="' + v[0] + '">' + v[1] + '</button>'; }).join('') + '</p></div></footer>';
 }
 
 function homeView() {
-  var sample = assess(sampleAnswers());
-  var best = sample.rows[0].id;
-  var fitMap = {}; sample.rows.forEach(function (r) { fitMap[r.id] = r.score; });
   var tiles = PATHS.map(function (p) {
     return '<div class="path-tile"><div class="iconbadge lime">' + ico(p) + '</div><h3>' + PATH_NAME[p] + '</h3><p>' + PATH_ONE[p] + '</p></div>';
   }).join('');
+  var pick = DEVICES.map(function (d) {
+    return '<button type="button" class="devtile" data-device="' + d.id + '"><span class="iconbadge">' + ico(d.icon) + '</span><b>' + d.name + '</b><span>' + d.hint + '</span></button>';
+  }).join('');
+  var tool = function (view, icon, name, text, cta) { return '<div class="card toolcard"><div class="iconbadge">' + ico(icon) + '</div><h3>' + name + '</h3><p>' + text + '</p><button type="button" class="btn btn-primary btn-sm" data-go="' + view + '">' + cta + ' ' + ico('arrow') + '</button></div>'; };
   return '<section class="hero"><div class="wrap"><div>' +
     '<span class="eyebrow">' + ico('leaf') + 'E-waste decision support</span>' +
     '<h1>Give Your Old Technology a <em>New Life.</em></h1>' +
-    '<p class="lead">Not sure whether to repair, reuse, resell, donate or recycle that old phone or laptop? Answer a few questions and get a clear next step, with a checklist you can act on today.</p>' +
-    '<div class="actions"><button type="button" class="btn btn-lime" data-action="restart">' + (state.done && state.done.length ? 'Start new assessment ' : 'Start assessment ') + ico('arrow') + '</button>' + homeButtons() + '<button type="button" class="btn btn-ghost-light" data-scroll="how">How it works</button></div>' +
-    '<p class="note">' + ico('shield') + 'Takes about two minutes. Nothing is uploaded or stored on a server.</p></div>' +
-    '<div class="ringbox"><span class="tag">Sample preview</span>' + ring({ dark: true, best: best, fit: fitMap }) + '</div></div></section>' +
+    '<p class="lead">Decide what to do with an old device: repair, reuse, resell, donate or recycle it. Check what its parts and resale may be worth, and remove your data before it leaves your hands.</p>' +
+    '<div class="actions"><button type="button" class="btn btn-lime" data-action="restart">' + (state.done && state.done.length ? 'Start new assessment ' : 'Start assessment ') + ico('arrow') + '</button>' + homeButtons() + '<button type="button" class="btn btn-ghost-light" data-go="reparts">Check parts and prices</button><button type="button" class="btn btn-ghost-light" data-go="datasafe">Remove my data</button></div>' +
+    '<p class="note">' + ico('shield') + 'Your answers stay in this browser.</p></div>' +
+    '<div class="ringbox">' + ring({ dark: true }) + '</div></div></section>' +
+
+    '<section class="block"><div class="wrap"><div class="sec-head"><span class="kicker">Start here</span><h2>Which device are you deciding about?</h2></div><div class="devgrid">' + pick + '</div>' +
+    '<div class="grid2 tools">' + tool('reparts', 'repair', 'ReParts', 'Find your model, check which parts may be reusable, see compatibility research, and compare repair, resale and recycling with recorded prices.', 'Open ReParts') +
+    tool('datasafe', 'shield', 'DataSafe', 'Get a data removal method that fits your device and its condition, the maker’s instructions, and a handover record to keep.', 'Open DataSafe') + '</div></div></section>' +
 
     '<section class="block" id="how"><div class="wrap"><div class="sec-head"><span class="kicker">How it works</span><h2>From a drawer full of devices to one clear next step</h2><p>ReLoop turns an unfamiliar decision into three short steps.</p></div>' +
     '<div class="grid3">' +
@@ -431,8 +436,8 @@ function homeView() {
     '<div class="stats"><div class="stat"><b>62 Mt</b><span>of e-waste generated worldwide in 2022, a record.</span></div><div class="stat"><b>22.3%</b><span>of it documented as formally collected and recycled.</span></div><div class="stat"><b>82 Mt</b><span>projected for 2030 on current trends.</span></div></div>' +
     '<p class="src">Source: UNITAR and ITU, <a href="https://unitar.org/about/news-stories/press/global-e-waste-monitor-2024-electronic-waste-rising-five-times-faster-documented-e-waste-recycling" target="_blank" rel="noopener">Global E-waste Monitor 2024</a> (Mt = million tonnes). See the Learn page for more sources.</p></div></section>' +
 
-    '<section class="block"><div class="wrap"><div class="two"><div class="card"><div class="iconbadge">' + ico('check') + '</div><h3 style="margin-top:16px;font-size:1.3rem">What ReLoop does</h3><ul class="is-list"><li>' + ico('check') + 'Compares repair, reuse, resell, donate and recycle for your device</li><li>' + ico('check') + 'Explains advantages, considerations and precautions</li><li>' + ico('check') + 'Builds a checklist for the path you choose</li><li>' + ico('check') + 'Reminds you to protect your data first</li></ul></div>' +
-    '<div class="card"><div class="iconbadge" style="background:var(--warn-bg);color:var(--warn)">' + ico('info') + '</div><h3 style="margin-top:16px;font-size:1.3rem">What it does not do</h3><ul class="not-list"><li>' + ico('info') + 'Diagnose hardware faults or guarantee repair costs</li><li>' + ico('info') + 'Value your device, sell it or process payments</li><li>' + ico('info') + 'Book repairs or certify any recycler</li><li>' + ico('info') + 'Replace advice from the manufacturer or a qualified technician</li></ul></div></div>' +
+    '<section class="block"><div class="wrap"><div class="two"><div class="card"><div class="iconbadge">' + ico('check') + '</div><h3 style="margin-top:16px;font-size:1.3rem">What ReLoop does</h3><ul class="is-list"><li>' + ico('check') + 'Compares repair, reuse, resell, donate and recycle for your device</li><li>' + ico('check') + 'Explains advantages, considerations and precautions</li><li>' + ico('check') + 'Builds a checklist for the path you choose</li><li>' + ico('check') + 'Shows recorded prices with their source and date</li><li>' + ico('check') + 'Reminds you to protect your data first</li></ul></div>' +
+    '<div class="card"><div class="iconbadge" style="background:var(--warn-bg);color:var(--warn)">' + ico('info') + '</div><h3 style="margin-top:16px;font-size:1.3rem">What it does not do</h3><ul class="not-list"><li>' + ico('info') + 'Diagnose hardware faults or guarantee repair costs</li><li>' + ico('info') + 'Guarantee a price, buy your device or process payments</li><li>' + ico('info') + 'Book repairs or certify any recycler</li><li>' + ico('info') + 'Replace advice from the manufacturer or a qualified technician</li></ul></div></div>' +
     '<div class="ctaband" style="margin-top:40px"><div><h2>Ready to decide what to do with yours?</h2><p>Two minutes, five questions or fewer.</p></div><button type="button" class="btn btn-lime" data-go="device">Start assessment ' + ico('arrow') + '</button></div></div></section>';
 }
 
@@ -509,7 +514,7 @@ function resultsView() {
     alert + '<div class="best">' + bestCard + '<div class="loopcard">' + ring({ best: best.id, fit: fitMap }) + '<small>Brighter circles fit your answers better. Guidance, not a measurement.</small></div></div>' +
     window.ReLoopFlow.next(a, best.id, r.rows) +
     (opts ? '<h2 style="font-size:1.5rem;margin:24px 0 14px">Alternative options</h2><div class="optlist">' + opts + '</div>' : '') +
-    '<details class="card"><summary>Why not the others?</summary><ul>' + r.rows.slice(1).map(function (x) { return '<li><b>' + PATH_NAME[x.id] + ':</b> ' + esc(x.blocked || (x.neg[0] && x.neg[0].text) || 'Possible, but fits your answers less well.') + '</li>'; }).join('') + '</ul></details>' + '<div class="disclaimer">' + ico('info') + '<p>These rankings come from simple rules built on design assumptions. ReLoop does not inspect your device, estimate its value, quote repair costs or certify any recycler. Check details with the manufacturer or a qualified technician.</p></div></div></div>';
+    '<details class="card"><summary>Why not the others?</summary><ul>' + r.rows.slice(1).map(function (x) { return '<li><b>' + PATH_NAME[x.id] + ':</b> ' + esc(x.blocked || (x.neg[0] && x.neg[0].text) || 'Possible, but fits your answers less well.') + '</li>'; }).join('') + '</ul></details>' + '<div class="disclaimer">' + ico('info') + '<p>These rankings come from fixed rules applied to your answers. ReLoop does not inspect your device or certify any recycler. See ReParts for recorded prices. Check details with the manufacturer or a qualified technician.</p></div></div></div>';
 }
 
 function checklistView() {
@@ -552,7 +557,7 @@ function learnView() {
     '<h2 id="paths">The five paths</h2><div class="def">' + defs + '</div>' +
     '<h2 id="data">Protect your data before you hand a device over</h2><p>Erase personal data and sign out of accounts for any device that stores them, even if you plan to recycle it. Methods differ by device, so use the maker\'s own instructions.</p><div class="tabs" role="tablist">' + tabBtns + '</div>' + stepsHtml +
     '<h2 id="battery">Battery safety</h2><p>Phones, laptops, tablets, earphones and watches contain lithium-ion batteries. A bulging case, a lifting screen, heat, a sweet chemical smell or leaking fluid are warning signs.</p><ul><li>Stop charging and using the device.</li><li>Do not press, puncture, bend or open it.</li><li>Keep it away from heat and flammable items, on a hard non-flammable surface.</li><li>Take it to an authorised recycler or service centre and say the battery is damaged.</li></ul><p><a href="' + LINKS.battery.u + '" target="_blank" rel="noopener">' + LINKS.battery.t + '</a></p>' +
-    '<h2 id="facts">Facts and sources</h2><p>These published figures explain why the decision matters. ReLoop itself has not measured anything.</p></div>' +
+    '<h2 id="facts">Facts and sources</h2><p>These published figures explain why the decision matters.</p></div>' +
     '<div class="factgrid">' +
     '<div class="fact"><b>62 Mt</b><p>of e-waste generated worldwide in 2022, with 22.3% documented as formally collected and recycled.</p><a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-e-waste-monitor-2024.aspx" target="_blank" rel="noopener">UNITAR and ITU, Global E-waste Monitor 2024</a></div>' +
     '<div class="fact"><b>82 Mt</b><p>projected for 2030. E-waste is rising about five times faster than documented recycling.</p><a href="https://unitar.org/about/news-stories/press/global-e-waste-monitor-2024-electronic-waste-rising-five-times-faster-documented-e-waste-recycling" target="_blank" rel="noopener">UNITAR press release, 2024</a></div>' +
@@ -566,11 +571,12 @@ function learnView() {
 function aboutView() {
   var rows = [['Condition', 'Sets a starting score for each path. A working device favours resell and donate. A dead one favours recycling.'], ['Age', 'Newer devices favour repair and resale. Older ones favour reuse and recycling.'], ['Device type', 'For example, earphones are rarely repaired, and chargers make good spares.'], ['Main problem', 'Common faults such as screens and batteries favour repair. Liquid damage favours recycling.'], ['Battery safety', 'A swollen, hot or leaking battery makes recycling the safest route and rules out passing the device on.'], ['Your priority', 'Money, low effort, helping someone or keeping it in use longest nudge the order.']];
   return '<div class="page"><div class="wrap"><div class="prose"><span class="kicker">About</span><h1 style="font-size:clamp(2rem,4vw,3rem)" tabindex="-1" data-focus>About ReLoop</h1>' +
-    '<p style="font-size:1.1rem">ReLoop helps you choose a responsible next step for old electronics.</p>' +
-    '<h2>Mission</h2><p>Make the choice between repair, reuse, resell, donate and recycle clear, so fewer devices sit unused in drawers or end up in the wrong waste stream.</p>' +
-    '<h2>How the options are ranked</h2><p>The ranking is a set of plain rules, not machine learning. Each answer adds or removes points for each path, and every card on the results page lists the reasons.</p>' +
+    '<p style="font-size:1.1rem">ReLoop helps you choose a responsible next step for old electronics, so fewer devices sit unused in drawers or end up in the wrong waste stream.</p>' +
+    '<h2>How the options are ranked</h2><p>The ranking is a set of plain rules. Each answer adds or removes points for each path, and the results page lists the reasons.</p>' +
     '<div class="tscroll"><table class="t"><thead><tr><th>Input</th><th>How it affects the ranking</th></tr></thead><tbody>' + rows.map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-    '<h2>Good to know</h2><ul><li>Your assessment stays in this browser.</li><li>Prices and listings are not guaranteed. Confirm with the provider.</li></ul>' +
+    '<h2>Where the information comes from</h2><p>Device, price, compatibility and data-removal records are researched from manufacturer pages, standards bodies and market listings. Each carries its source and a verification label. A record that is not researched says so.</p>' +
+    '<h2>What to keep in mind</h2><ul><li>Prices are recorded quotes and asking prices, not offers. Check the date and source.</li><li>Directory listings marked pending have not been confirmed. Contact the provider first.</li><li>Nothing here tests your device. A technician has to confirm the condition of any part.</li></ul>' +
+    '<h2>Your privacy</h2><p>Assessments and records are kept in this browser. ReLoop has no account system and does not upload your answers.</p>' +
     '<p><button type="button" class="btn btn-primary" data-go="device">Start assessment ' + ico('arrow') + '</button></p></div></div></div>';
 }
 
@@ -597,13 +603,14 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setM
 function render() {
   view = guard(view);
   var app = document.getElementById('app');
-  var body = ({ home: homeView, device: deviceView, brand: function () { return window.ReLoopFlow.brand(state.a, stepper(2)); }, model: function () { return window.ReLoopFlow.model(state.a, stepper(3)); }, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, learn: learnView, about: aboutView, reparts: window.RePartsPage ? window.RePartsPage.view : missing, datasafe: window.DataSafe ? window.DataSafe.view : missing, directory: window.ReLoopDirectory.view })[view]();
+  var body = ({ home: homeView, device: deviceView, brand: function () { return window.ReLoopFlow.brand(state.a, stepper(2)); }, model: function () { return window.ReLoopFlow.model(state.a, stepper(3)); }, condition: conditionView, details: detailsView, results: resultsView, checklist: checklistView, learn: learnView, about: aboutView, reparts: window.RePartsPage ? window.RePartsPage.view : missing, datasafe: window.DataSafe && window.ReLoopRecord ? window.DataSafe.view : missing, directory: window.ReLoopDirectory.view, missing: window.ReLoopMissing ? window.ReLoopMissing.view : missing })[view]();
   app.innerHTML = header() + '<main id="main">' + body + '</main>' + footer();
-  document.title = view === 'home' ? 'ReLoop' : 'ReLoop · ' + ({ device: 'Choose device', brand: 'Brand', model: 'Model', condition: 'Condition', details: 'Details', results: 'Your options', checklist: 'Checklist', learn: 'Learn', about: 'About', reparts: 'ReParts', datasafe: 'DataSafe', directory: 'Find a Service' })[view];
+  document.title = view === 'home' ? 'ReLoop' : 'ReLoop · ' + ({ device: 'Choose device', brand: 'Brand', model: 'Model', condition: 'Condition', details: 'Details', results: 'Your options', checklist: 'Checklist', learn: 'Learn', about: 'About', reparts: 'ReParts', datasafe: 'DataSafe', directory: 'Service Directory', missing: 'Missing device' })[view];
   if (view === 'checklist') { updateProgress(); }
-  if (view === 'reparts' && window.RePartsPage) { window.RePartsPage.mount(); window.ReLoopValue.mount(); }
+  if (view === 'reparts' && window.RePartsPage) { window.RePartsPage.mount(); }
   if (view === 'datasafe' && window.DataSafe) { window.DataSafe.mount(); }
   if (view === 'directory') { window.ReLoopDirectory.mount(); }
+  if (view === 'missing' && window.ReLoopMissing) { window.ReLoopMissing.mount(); }
   var f = app.querySelector('[data-focus]');
   if (f && window.__navigated) { try { f.focus({ preventScroll: true }); } catch (e) {} }
   if (window.__navigated) { window.scrollTo(0, 0); }
@@ -649,11 +656,14 @@ document.addEventListener('click', function (e) {
   var mb = e.target.closest('[data-menu]');
   if (mb) { setMenu(mb.getAttribute('aria-expanded') !== 'true'); return; }
   if (e.target.closest('#mainnav [data-go]') || !e.target.closest('#mainnav')) setMenu(false);
-  var t = e.target.closest('[data-go],[data-path],[data-action],[data-scroll],[data-tab],[data-open],[data-skip]');
+  var t = e.target.closest('[data-go],[data-path],[data-action],[data-scroll],[data-tab],[data-open],[data-skip],[data-device]');
   if (!t) return;
   window.__navigated = true;
   if (t.hasAttribute('data-skip')) { e.preventDefault(); var m = document.getElementById('main'); if (m) { m.setAttribute('tabindex', '-1'); m.focus(); } return; }
   if (t.hasAttribute('data-go')) { e.preventDefault(); if (t.disabled) return; go(t.getAttribute('data-go')); return; }
+  /* a home page device tile starts a fresh assessment with that device chosen */
+  if (t.hasAttribute('data-device')) { if (state.a.device && !isDone(state.a)) state.last = { id: state.id, a: state.a, path: state.path, checks: state.checks };
+    state = { a: { device: t.getAttribute('data-device') }, path: null, checks: {}, last: state.last, done: state.done }; save(); go('brand'); return; }
   if (t.hasAttribute('data-path')) { state.path = t.getAttribute('data-path'); save(); go('checklist'); return; }
   if (t.hasAttribute('data-open')) { var d = document.getElementById('opt-' + t.getAttribute('data-open')); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
   if (t.hasAttribute('data-scroll')) { e.preventDefault(); var el = document.getElementById(t.getAttribute('data-scroll')); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -664,6 +674,8 @@ document.addEventListener('click', function (e) {
   if (t.getAttribute('data-action') === 'resume' && state.last) { openSaved(state.last); return; }
   if (t.getAttribute('data-action') === 'find') { window.ReLoopDirectory.prefill(t.getAttribute('data-for'), state.a, window.ReLoopFlow.pin()); go('directory'); return; }
   if (t.getAttribute('data-action') === 'model') { state.a.model = t.getAttribute('data-value'); save(); go('condition'); return; }
+  if (t.getAttribute('data-action') === 'parts' && window.RePartsPage) { window.RePartsPage.prefill(t.getAttribute('data-category'), state.a.brand, t.getAttribute('data-model')); go('reparts'); return; }
+  if (t.getAttribute('data-action') === 'missing' && window.ReLoopMissing) { window.ReLoopMissing.prefill({ category: { phone: 'smartphone', watch: 'smartwatch', audio: 'headphones' }[state.a.device] || state.a.device, brand: /^(Other|I don)/.test(state.a.brand || '') ? '' : state.a.brand, model: state.a.model }); go('missing'); return; }
   if (t.getAttribute('data-action') === 'copy') { copyChecklist(); return; }
 });
 document.addEventListener('change', function (e) {
@@ -695,7 +707,7 @@ function start(data) {
   state.a = {}; state.path = null; save();
   view = parseHash();
   var nav = window.performance && performance.getEntriesByType('navigation')[0];
-  if ((nav && nav.type === 'reload') || ['learn', 'about', 'directory', 'reparts', 'datasafe'].indexOf(view) < 0) { view = 'home'; try { history.replaceState(null, '', '#home'); } catch (e) {} }
+  if ((nav && nav.type === 'reload') || ['learn', 'about', 'directory', 'reparts', 'datasafe', 'missing'].indexOf(view) < 0) { view = 'home'; try { history.replaceState(null, '', '#home'); } catch (e) {} }
   render();
   window.__navigated = true;
 }

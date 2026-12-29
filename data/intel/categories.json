@@ -320,6 +320,16 @@
   "repartsApplies": true
  },
  {
+  "id": "memory-card",
+  "name": "Memory cards",
+  "parent": "Storage",
+  "components": "Card",
+  "hasBattery": false,
+  "dataBearing": true,
+  "dataSafeApplies": true,
+  "repartsApplies": true
+ },
+ {
   "id": "ups",
   "name": "UPS systems",
   "parent": "Power",

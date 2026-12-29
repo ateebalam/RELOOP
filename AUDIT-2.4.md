@@ -23,3 +23,35 @@ A deployment without the script was therefore most likely built from one of the 
 
 ## Checked and working
 All data files referenced by the scripts exist. ReParts and DataSafe already load the same taxonomy (data/intel/categories.json, 34 IDs). data/reparts/categories.json is an older 5-item list that the app loads but then replaces. The assessment, saved history, checklists and directory pass their tests.
+
+# Second pass: functional repair and data integration
+
+## Confirmed problems and fixes
+| # | Problem found | Fix |
+|---|---------------|-----|
+| 1 | ReParts was still tied to smartphones | Driven by the device database and category part lists |
+| 2 | Compatibility research was not used | Shown on each result and part card |
+| 3 | No comparison of repair, resale and recycling prices | Five-way comparison with sources and dates |
+| 4 | The app read only the older five-device data | Reads data/v24 |
+| 5 | DataSafe used its own hardcoded routes | Uses datasafe_condition_matrix.json |
+| 6 | An official Samsung reset video was hidden because "mail-in repair" matched the repair filter | Filter fixed |
+| 7 | Handover record was thin | Ten explained fields, seven results |
+| 8 | Missing-model link was easy to miss | Own page, linked from ReParts, DataSafe, assessment and footer |
+| 9 | Earnings, authorship and prototype wording was visible | Removed |
+| 10 | Google and Google Pixel appeared as two brands | Merged |
+
+## Data
+44 unified device records. 14 more models have prices or compatibility rows but no device record.
+`scripts/validate_24.py`: 0 errors, 66 warnings (7 source addresses are not https; 59 records name a model with no device record).
+
+## Research gaps
+- No completed-sale prices. Resale and repair prices exist for only some models.
+- Most part numbers were not found.
+- No Kobo guide. No data-erasure videos for Windows laptops or Macs.
+- The condition matrix was written for smartphones; other devices are labelled accordingly.
+- iQOO and Lava guides were not found; the Micromax guide is out of date.
+- Video candidates checked and not added: Dell "How to Reset Windows 11" (demonstrates keeping files, which does not erase them);
+  Apple "How to erase and reset your Mac to factory settings" (youtube.com/watch?v=5ZK3KD3hmiI; channel not confirmed).
+
+## Not tested
+External source links, web fonts, video thumbnails, the map, a Vercel deployment and a real print dialog.

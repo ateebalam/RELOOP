@@ -1,7 +1,12 @@
 # Changelog
-## 2.4 phase 1
-- New research merged, price comparison, condition matrix in DataSafe, filler text removed.
-
+## 2.4.1
+- One device database (data/v24) from the supplied 2.4 research, used by the assessment, ReParts and DataSafe.
+- ReParts: data-driven for every category with a component list, exact model and model-number search, compatibility records, five-way price comparison, your own quotations.
+- DataSafe: method chosen from the supplied condition matrix, video filters, ten-field handover record with print, copy and download.
+- "Can't find your device?" page. Nothing is sent automatically.
+- Removed earnings, authorship, student and prototype wording from the site and README.
+- New scripts/import_24.py, scripts/validate_24.py and tests/v24.py.
+- Not done: new videos, per-part images.
 ## 2.4
 - ReParts: all 34 categories grouped, model search, storage types, general checklist for unresearched categories, fuller component cards.
 - DataSafe: three-step form, search button with validation, six routes, filtered video list, saved handover record.
