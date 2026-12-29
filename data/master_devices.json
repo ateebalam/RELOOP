@@ -794,6 +794,256 @@
   ]
  },
  {
+  "id": "dev-apple-iphone-15-plus",
+  "brand": "Apple",
+  "model": "iPhone 15 Plus",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-apple-iphone-15-pro-max",
+  "brand": "Apple",
+  "model": "iPhone 15 Pro Max",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-google-pixel-9a",
+  "brand": "Google",
+  "model": "Pixel 9a",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-s23-ultra",
+  "brand": "Samsung",
+  "model": "Galaxy S23 Ultra",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-s24-ultra",
+  "brand": "Samsung",
+  "model": "Galaxy S24 Ultra",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-oneplus-oneplus-13",
+  "brand": "OnePlus",
+  "model": "OnePlus 13",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-xiaomi-redmi-note-13-5g",
+  "brand": "Xiaomi",
+  "model": "Redmi Note 13 5G",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-realme-realme-gt-7-pro-5g",
+  "brand": "Realme",
+  "model": "Realme GT 7 Pro 5G",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-vivo-vivo-x200",
+  "brand": "Vivo",
+  "model": "Vivo X200",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-nothing-nothing-phone-2a",
+  "brand": "Nothing",
+  "model": "Nothing Phone (2a)",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-google-pixel-9-pro-xl",
+  "brand": "Google",
+  "model": "Pixel 9 Pro XL",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-oppo-oppo-reno-10",
+  "brand": "Oppo",
+  "model": "Oppo Reno 10",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-apple-ipad-9th-generation-10-2-inch",
+  "brand": "Apple",
+  "model": "iPad (9th generation, 10.2 inch)",
+  "category": "tablet",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-apple-ipad-8th-generation-10-2-inch",
+  "brand": "Apple",
+  "model": "iPad (8th generation, 10.2 inch)",
+  "category": "tablet",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-samsung-galaxy-tab-s6-lite",
+  "brand": "Samsung",
+  "model": "Galaxy Tab S6 Lite",
+  "category": "tablet",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-dell-latitude-5420",
+  "brand": "Dell",
+  "model": "Latitude 5420",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-lenovo-thinkpad-t480",
+  "brand": "Lenovo",
+  "model": "ThinkPad T480",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-hp-elitebook-840-g8",
+  "brand": "HP",
+  "model": "EliteBook 840 G8",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-apple-macbook-air-m1-2020",
+  "brand": "Apple",
+  "model": "MacBook Air (M1, 2020)",
+  "category": "laptop",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-motorola-edge-70-pro",
+  "brand": "Motorola",
+  "model": "edge 70 pro+",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-motorola-edge-60-pro",
+  "brand": "Motorola",
+  "model": "edge 60 pro",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-motorola-razr-60",
+  "brand": "Motorola",
+  "model": "razr 60",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-motorola-moto-g85-5g",
+  "brand": "Motorola",
+  "model": "Moto g85 5G",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-motorola-moto-g45-5g",
+  "brand": "Motorola",
+  "model": "Moto g45 5G",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
+  "id": "dev-motorola-moto-g34-5g",
+  "brand": "Motorola",
+  "model": "Moto g34 5G",
+  "category": "phone",
+  "repartsId": null,
+  "sources": [
+   "app"
+  ]
+ },
+ {
   "id": "dev-apple-iphone-all-models",
   "brand": "Apple",
   "model": "iPhone (all models)",
