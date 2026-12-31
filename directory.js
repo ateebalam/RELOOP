@@ -70,6 +70,11 @@ function draw() {
   if (old.length) ph += '<h2>Expired verification</h2>' + grid(old);
   html += '<details class="dirnote"><summary>What do the statuses mean?</summary><p><b>Verified:</b> checked against an official source in the past year. <b>Pending:</b> taken from a published list but not yet confirmed. <b>Expired verification:</b> expired, or last checked over a year ago.</p></details>';
   html += vh + ph;
+  if (f.pin) {
+    var pin = f.pin.trim();
+    if (!/^\d{6}$/.test(pin)) html = '<p class="alert warn" role="alert">Enter a valid 6-digit PIN code.</p>';
+    else if (rows.length && !rows.some(function (p) { return [p.pincode, p.collectionAddress].join(' ').indexOf(pin) >= 0; })) html = '<p role="status"><b>No shown listing is in PIN ' + pin + '.</b> These share its first three digits. They are not sorted by distance.</p>' + html;
+  }
   if (loc.length) html += '<h2>Official manufacturer service locators</h2><p>Search your area or PIN code on the maker’s own site.</p><p class="plinks">' + loc.map(function (l) { return link(l.url, esc(l.brand)); }).join('') + '</p>';
   if (!rows.length && !loc.length) html += '<h2>No matching results</h2><p>Clear the filters or try another tab.</p>';
   html += '<h2>Official information</h2><p class="plinks">' + link('https://eprewaste.cpcb.gov.in/', 'CPCB portal') + link('https://dpcc.delhi.gov.in/dpcc/e-wastes', 'DPCC e-waste page') + '</p>';

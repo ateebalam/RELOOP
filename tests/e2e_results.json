@@ -1,0 +1,884 @@
+[
+ {
+  "area": "Route",
+  "name": "home at 1440",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "device at 1440",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "learn at 1440",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "about at 1440",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "directory at 1440",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "reparts at 1440",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "datasafe at 1440",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "missing at 1440",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "brand at 1440",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "model at 1440",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "condition at 1440",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "details at 1440",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "results at 1440",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "checklist at 1440",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "home at 1280",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "device at 1280",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "learn at 1280",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "about at 1280",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "directory at 1280",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "reparts at 1280",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "datasafe at 1280",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "missing at 1280",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "brand at 1280",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "model at 1280",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "condition at 1280",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "details at 1280",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "results at 1280",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "checklist at 1280",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "home at 768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "device at 768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "learn at 768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "about at 768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "directory at 768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "reparts at 768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "datasafe at 768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "missing at 768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "brand at 768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "model at 768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "condition at 768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "details at 768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "results at 768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "checklist at 768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "home at 390",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "device at 390",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "learn at 390",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "about at 390",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "directory at 390",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "reparts at 390",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "datasafe at 390",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "missing at 390",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "brand at 390",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "model at 390",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "condition at 390",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "details at 390",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "results at 390",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "checklist at 390",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "home at 360",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "device at 360",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "learn at 360",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "about at 360",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "directory at 360",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "reparts at 360",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "datasafe at 360",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "missing at 360",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "brand at 360",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "model at 360",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "condition at 360",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "details at 360",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "results at 360",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Route",
+  "name": "checklist at 360",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Buttons",
+  "name": "home: 20 buttons click without errors",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Buttons",
+  "name": "learn: 11 buttons click without errors",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Buttons",
+  "name": "about: 9 buttons click without errors",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Buttons",
+  "name": "directory: 15 buttons click without errors",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Buttons",
+  "name": "reparts: 12 buttons click without errors",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Buttons",
+  "name": "datasafe: 16 buttons click without errors",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Buttons",
+  "name": "missing: 9 buttons click without errors",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "phone selectable",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "phone requires brand",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "phone requires details",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "phone result",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "laptop selectable",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "laptop requires brand",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "laptop requires details",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "laptop result",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "tablet selectable",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "tablet requires brand",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "tablet requires details",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "tablet result",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "audio selectable",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "audio requires brand",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "audio requires details",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "audio result",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "watch selectable",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "watch requires brand",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "watch requires details",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "watch result",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "charger selectable",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "charger requires brand",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "charger requires details",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "charger result",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "back returns to details",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Assessment",
+  "name": "refresh goes home with saved result",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "DataSafe",
+  "name": "rejects working + dead",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "DataSafe",
+  "name": "rejects dead + screen",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "DataSafe",
+  "name": "rejects dead + touch",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "DataSafe",
+  "name": "rejects working + nodisplay",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "DataSafe",
+  "name": "rejects unknown + working",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "DataSafe",
+  "name": "rejects removed + soldered",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "DataSafe",
+  "name": "independent faults accepted",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "DataSafe",
+  "name": "swollen battery safety",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "DataSafe",
+  "name": "working phone result",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "ReParts",
+  "name": "known model found",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "ReParts",
+  "name": "unsupported model explained",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Directory",
+  "name": "PIN with providers",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Directory",
+  "name": "empty PIN shows nearby alternatives automatically",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Directory",
+  "name": "says when the exact PIN has no listing",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Directory",
+  "name": "invalid PIN is rejected with a message",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Directory",
+  "name": "alternatives sorted by distance",
+  "status": "BLOCKED",
+  "note": "no coordinates in provider data and no distance feature"
+ },
+ {
+  "area": "Directory",
+  "name": "unverified listings labelled",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Directory",
+  "name": "no false verified badge",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Directory",
+  "name": "authorised or ReLoop-verified provider display",
+  "status": "BLOCKED",
+  "note": "no record is verified"
+ },
+ {
+  "area": "Calculator",
+  "name": "missing value is not invented",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Calculator",
+  "name": "gain range",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Calculator",
+  "name": "loss wording",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Calculator",
+  "name": "mixed range",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Calculator",
+  "name": "six device scenarios verified through the UI",
+  "status": "BLOCKED",
+  "note": "not scripted in this run"
+ },
+ {
+  "area": "Data",
+  "name": "unique device IDs",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Data",
+  "name": "component_prices: device references",
+  "status": "FAIL",
+  "note": "55 of 110 rows have no device record"
+ },
+ {
+  "area": "Data",
+  "name": "component_prices: https source",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Data",
+  "name": "component_prices: min not above max",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Data",
+  "name": "component_resale_prices: device references",
+  "status": "FAIL",
+  "note": "23 of 31 rows have no device record"
+ },
+ {
+  "area": "Data",
+  "name": "component_resale_prices: https source",
+  "status": "FAIL",
+  "note": "1 rows"
+ },
+ {
+  "area": "Data",
+  "name": "component_resale_prices: min not above max",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Data",
+  "name": "device_resale_prices: device references",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Data",
+  "name": "device_resale_prices: https source",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Data",
+  "name": "device_resale_prices: min not above max",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Data",
+  "name": "repair_prices: device references",
+  "status": "FAIL",
+  "note": "5 of 41 rows have no device record"
+ },
+ {
+  "area": "Data",
+  "name": "repair_prices: https source",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Data",
+  "name": "repair_prices: min not above max",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Data",
+  "name": "device_components: device references",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Data",
+  "name": "device_components: https source",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Data",
+  "name": "device_components: min not above max",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Data",
+  "name": "unique provider IDs",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "area": "Data",
+  "name": "every provider has phone",
+  "status": "FAIL",
+  "note": "8 missing"
+ },
+ {
+  "area": "Data",
+  "name": "providers have coordinates",
+  "status": "FAIL",
+  "note": "none"
+ },
+ {
+  "area": "Data",
+  "name": "device model numbers present",
+  "status": "FAIL",
+  "note": "30 of 44 missing"
+ }
+]

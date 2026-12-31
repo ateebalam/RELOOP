@@ -59,6 +59,8 @@ function validate() {
   if (!s.brand) e.push('Choose a manufacturer (or “Other”).');
   if (!chosen.length) e.push('Select at least one condition.');
   if (c.working && chosen.some(function (k) { return k !== 'working' && k !== 'soldered' && !MORE[k]; })) e.push('“Fully working” cannot be combined with a fault.');
+  if (c.dead && (c.screen || c.touch)) e.push('“Cannot power on” cannot be combined with a screen or touch fault seen while powered on.');
+  if (c.working && (c.nodisplay || c.loop)) e.push('“Fully working” cannot be combined with a blank screen or a restart fault.');
   if (c.removed && c.soldered) e.push('Soldered storage cannot also be removed. Choose one.');
   if (!s.ask.power) e.push(isStorage(s.cat) ? 'Say whether the drive or card can be read or powered.' : 'Say whether the device can power on.');
   if (c.dead && s.ask.power === 'yes') e.push('You selected “Cannot power on” but also answered that it powers on.');
